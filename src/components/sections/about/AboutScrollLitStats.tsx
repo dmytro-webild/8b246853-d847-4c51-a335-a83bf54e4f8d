@@ -67,7 +67,7 @@ export default function AboutScrollLitStats({
 
   return (
     <section ref={rootRef} aria-label={label} style={{ backgroundImage: RAMP }} className={`relative z-[1] ${className}`}>
-      <div className="px-[var(--gutter)] pt-[42vh] pb-[16vh] md:pt-[55vh] md:pb-[22vh]">
+      <div className="px-[var(--gutter)] pt-[14vh] pb-[16vh] md:pt-[20vh] md:pb-[22vh]">
         <div className="w-full">
           <BlurReveal y={0} blurAmount={14} duration={1} ease={EASE_OUT} delay={0.3} className="mb-[26px]">
             <p className="text-[length:var(--text-label)] tracking-[0.3em] text-deep-foreground/70 uppercase">{label}</p>
