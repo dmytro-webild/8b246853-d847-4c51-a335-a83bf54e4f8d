@@ -145,7 +145,7 @@ export default function HomePage() {
               note: "Diagnostic",
               title: "Analyse du bâtiment",
               description: "On fait le portrait complet de votre immeuble : consommation, équipements, financement. Vous savez exactement où se cache la valeur.",
-              imageSrc: "https://img.b2bpic.net/free-photo/coworkers-office-with-architecture-plans-computer_329181-12026.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797203775304-pvi5rd5y.png",
               imageAlt: "Coworkers at office with architecture plans and a computer"
             },
             {
@@ -153,7 +153,7 @@ export default function HomePage() {
               note: "Aides",
               title: "Subventions",
               description: "On repère les programmes en efficacité énergétique auxquels votre immeuble a droit, et on vous accompagne dans les demandes.",
-              imageSrc: "https://img.b2bpic.net/free-photo/building-pattern_74190-2716.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797203793612-40euu5u0.png",
               imageAlt: "Building pattern"
             },
             {
@@ -161,7 +161,7 @@ export default function HomePage() {
               note: "SCHL",
               title: "Points APH Select",
               description: "On vise les points d'optimisation du programme APH Select de la SCHL. Plus de points, de meilleures conditions de financement.",
-              imageSrc: "https://img.b2bpic.net/free-photo/front-view-people-working-together_23-2150290084.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797203805888-vf1ihsnd.png",
               imageAlt: "Front view people working together"
             },
             {
@@ -169,7 +169,7 @@ export default function HomePage() {
               note: "Travaux",
               title: "Systèmes haute efficacité",
               description: "Des thermopompes haute efficacité admissibles aux subventions, installées par des entrepreneurs qualifiés. On coordonne, vous voyez la valeur monter.",
-              imageSrc: "https://img.b2bpic.net/free-photo/close-up-feet-getting-warm-near-heater_23-2149308974.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797203905970-mstzsvaw.png",
               imageAlt: "Close up feet getting warm near heater"
             }
           ]}
