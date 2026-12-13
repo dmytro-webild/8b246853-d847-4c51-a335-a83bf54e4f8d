@@ -27,7 +27,7 @@ export default function HomePage() {
 
         <div id="hero" data-webild-section="HeroCabinWindow" data-webild-section-id="HeroCabinWindow-1" data-section="hero">
           <HeroCabinWindow
-            title="plus de valeur,"
+            title="plus de valeur"
             titleEnd="IMMEUBLE PAR IMMEUBLE"
             subtitle="VALORISATION D'IMMEUBLES LOCATIFS"
             description="On analyse votre immeuble, on va chercher les subventions éco-énergétiques et les points SCHL, puis on coordonne les travaux. Vous, vous voyez la valeur de votre bâtiment monter."

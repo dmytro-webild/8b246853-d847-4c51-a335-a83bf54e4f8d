@@ -14,7 +14,7 @@ export default function Layout() {
               href: "#about"
             },
             {
-              text: "NOTRE DÉMARCHE",
+              text: "DÉMARCHE",
               href: "#fleet"
             },
             {
