@@ -7,7 +7,7 @@ export default function Layout() {
     <div className="relative isolate min-h-svh flex flex-col bg-night text-deep-foreground">
       <header data-webild-section="Header">
         <NavbarRisingLogo
-          brand="MAPLESTONE"
+          brand="Altavento"
           links={[
             {
               text: "About",
@@ -47,7 +47,7 @@ export default function Layout() {
       </main>
       <footer data-webild-section="Footer" data-section="footer">
         <FooterMarkColumnsBar
-          brand="MAPLESTONE"
+          brand="Altavento"
           columns={[
             {
               title: "Aircraft",
@@ -117,7 +117,7 @@ export default function Layout() {
               ]
             }
           ]}
-          legal="© MAPLESTONE"
+          legal="© Altavento concept"
           credit="Design by Webild"
         />
       </footer>

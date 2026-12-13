@@ -22,7 +22,7 @@ type LoaderGradientMaskWipeProps = {
 const GRADIENT = "linear-gradient(135deg, var(--loader-1), var(--loader-2))";
 const MASK = "linear-gradient(180deg, black 0%, black 52%, color-mix(in srgb, black 63%, transparent) 70%, color-mix(in srgb, black 11%, transparent) 90%, transparent 100%)";
 
-export default function LoaderGradientMaskWipe({ brand = "MAPLESTONE", tagline = "Ultra-long-range private aviation", onComplete }: LoaderGradientMaskWipeProps) {
+export default function LoaderGradientMaskWipe({ brand = "Altavento", tagline = "Ultra-long-range private aviation", onComplete }: LoaderGradientMaskWipeProps) {
   const reduce = useReducedMotion();
   const lenis = useLenis();
   const [playing] = useState(() => {

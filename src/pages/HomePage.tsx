@@ -16,7 +16,7 @@ export default function HomePage() {
   return (
     <>
       <LoaderGradientMaskWipe
-        brand="MAPLESTONE"
+        brand="Altavento"
         tagline="Ultra-long-range private aviation"
       />
 
@@ -58,8 +58,8 @@ export default function HomePage() {
                 value: "Up to 19"
               }
             ]}
-            imageSrc="https://img.b2bpic.net/free-photo/luxurious-villa-with-modern-architectural-design_23-2151694087.jpg"
-            imageAlt="Luxurious villa with modern architectural design"
+            imageSrc="https://storage.googleapis.com/webild/default/templates/private-jets/jet.webp"
+            imageAlt="Altavento V700 in flight"
             blurImageSrc="https://storage.googleapis.com/webild/default/templates/private-jets/jet-blur.webp"
             cloudsSrc="https://storage.googleapis.com/webild/default/templates/private-jets/clouds-soft.webp"
           />
@@ -102,7 +102,7 @@ export default function HomePage() {
           titleStart="Room to"
           titleEnd="breathe"
           subtitle="The most spacious cabin in business aviation"
-          brand="MAPLESTONE"
+          brand="Altavento"
           model="V700"
           description="Twenty panoramic oval windows, up to five living areas and a dedicated crew rest, carried at Mach 0.90 to the other side of the world."
           specs={[
@@ -149,8 +149,8 @@ export default function HomePage() {
           asideTitle="Ultra-long-range aircraft"
           asideLabel="Direct access to anywhere"
           asideDescription="Club seating, a dining table for six, a full-length divan and a private stateroom with shower, laid out over the largest cabin Altavento has ever built."
-          imageSrc="https://img.b2bpic.net/free-photo/couch-with-cushion_1203-9.jpg"
-          imageAlt="Couch with a cushion"
+          imageSrc="https://storage.googleapis.com/webild/default/templates/private-jets/jet-top.webp"
+          imageAlt="Altavento V700 seen from above"
           planSrc="https://storage.googleapis.com/webild/default/templates/private-jets/blueprint.webp"
           planAlt="Cabin plan of the V700: club seating, dining, divan, stateroom and aft lavatory"
           items={[
@@ -159,32 +159,32 @@ export default function HomePage() {
               note: "Seats 4",
               title: "Club suite",
               description: "Four club seats face each other at the front of the cabin, the place to work, talk or watch the sky go by.",
-              imageSrc: "https://img.b2bpic.net/free-photo/modern-dining-room-with-outdoor-patio-pool_23-2152008246.jpg",
-              imageAlt: "Modern dining room with outdoor patio and pool"
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/zone-club.webp",
+              imageAlt: "Four ivory leather club seats facing each other by the oval windows"
             },
             {
               number: "02",
               note: "Seats 6",
               title: "Dining & conference",
               description: "A full dining table for six that sets for dinner at altitude or clears for a meeting over the Atlantic.",
-              imageSrc: "https://img.b2bpic.net/free-photo/modern-kitchen-design-interior_23-2150954770.jpg",
-              imageAlt: "Modern kitchen design interior"
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/zone-dining.webp",
+              imageAlt: "A walnut dining table set for six with white flowers and crystal"
             },
             {
               number: "03",
               note: "Seats 3 · sleeps 2",
               title: "Entertainment suite",
               description: "A long divan, a large screen and room to stretch out; it makes up into a bed for the night.",
-              imageSrc: "https://img.b2bpic.net/free-photo/still-life-yoga-equipment_23-2151725305.jpg",
-              imageAlt: "Still life of yoga equipment"
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/zone-divan.webp",
+              imageAlt: "A long ivory leather divan with linen cushions in the entertainment suite"
             },
             {
               number: "04",
               note: "Sleeps 2",
               title: "Principal suite",
               description: "A private stateroom at the rear with a full bed and its own shower, so you land rested.",
-              imageSrc: "https://img.b2bpic.net/free-photo/small-bedroom-design-with-double-bed-white-linen-window_1262-12487.jpg",
-              imageAlt: "Small bedroom design with double bed, white linen and window."
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/zone-suite.webp",
+              imageAlt: "The principal stateroom with a made bed and a stone shower beyond"
             }
           ]}
         />
@@ -209,7 +209,7 @@ export default function HomePage() {
           pass={{
             number: "1958",
             label: "First flight, Altavento I",
-            brand: "MAPLESTONE",
+            brand: "Altavento",
             description: "From the first Altavento I to the V800, every aircraft has carried the same promise: further, faster and quieter than anything else in the sky."
           }}
           route={{
@@ -270,8 +270,8 @@ export default function HomePage() {
               tag: "Ultra-long-range",
               description: "The world's longest-range business jet.",
               meta: "Range 8,200 nm · High-speed cruise Mach 0.90",
-              imageSrc: "https://img.b2bpic.net/free-photo/modern-artsy-tall-architecture-piece_181624-569.jpg",
-              imageAlt: "Modern artsy tall architecture piece",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/fleet-1.webp",
+              imageAlt: "Altavento V800 over emerald water",
               focus: "48% 50%",
               href: "#contact"
             },
@@ -280,8 +280,8 @@ export default function HomePage() {
               tag: "Ultra-long-range",
               description: "Business aviation's most spacious cabin.",
               meta: "Range 7,750 nm · High-speed cruise Mach 0.90",
-              imageSrc: "https://img.b2bpic.net/free-photo/vertical-shot-armchairs-around-table-windows_181624-28629.jpg",
-              imageAlt: "Vertical shot of armchairs around the table behind the windows",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/fleet-2.webp",
+              imageAlt: "Altavento V700 over a braided river",
               focus: "58% 50%",
               href: "#contact"
             },
@@ -290,8 +290,8 @@ export default function HomePage() {
               tag: "Large cabin",
               description: "Award-winning style and technology.",
               meta: "Range 6,600 nm · High-speed cruise Mach 0.90",
-              imageSrc: "https://img.b2bpic.net/free-photo/poolside-relaxation-with-oranges-wine_23-2151993042.jpg",
-              imageAlt: "Poolside relaxation with oranges and wine",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/fleet-3.webp",
+              imageAlt: "Altavento V600 over rippled sand flats",
               focus: "46% 50%",
               href: "#contact"
             },
@@ -300,8 +300,8 @@ export default function HomePage() {
               tag: "Large cabin",
               description: "Next-generation performance and efficiency.",
               meta: "Range 5,300 nm · High-speed cruise Mach 0.90",
-              imageSrc: "https://img.b2bpic.net/free-photo/view-luxurious-hotel-interior-space_23-2150683411.jpg",
-              imageAlt: "View of luxurious hotel interior space",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/fleet-4.webp",
+              imageAlt: "Altavento V500 over the coastline",
               focus: "55% 50%",
               href: "#contact"
             },
@@ -310,8 +310,8 @@ export default function HomePage() {
               tag: "Large cabin",
               description: "A breakthrough of speed and efficiency.",
               meta: "Range 4,200 nm · High-speed cruise Mach 0.88",
-              imageSrc: "https://img.b2bpic.net/free-photo/ai-generated-modern-styled-entryway_23-2150692341.jpg",
-              imageAlt: "Ai generated of modern styled entryway",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/fleet-5.webp",
+              imageAlt: "Altavento V400 over a mountain range",
               focus: "40% 50%",
               href: "#contact"
             },
@@ -320,8 +320,8 @@ export default function HomePage() {
               tag: "Super-midsize",
               description: "Super-midsize flight, elevated.",
               meta: "Range 3,600 nm · High-speed cruise Mach 0.84",
-              imageSrc: "https://img.b2bpic.net/free-photo/modern-interior-design-interior_23-2151929542.jpg",
-              imageAlt: "Modern interior design interior",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/fleet-6.webp",
+              imageAlt: "Altavento V300 over open water",
               focus: "62% 50%",
               href: "#contact"
             }
@@ -348,7 +348,7 @@ export default function HomePage() {
               value: "Up to 19"
             }
           ]}
-          videoSrc="https://videos.pexels.com/video-files/39003902/16596264_1280_720_25fps.mp4"
+          videoSrc="https://storage.googleapis.com/webild/default/templates/private-jets/reach.mp4"
           hevcSrc="https://storage.googleapis.com/webild/default/templates/private-jets/reach-hevc.mp4"
           posterSrc="https://storage.googleapis.com/webild/default/templates/private-jets/reach-poster.jpg"
         />
@@ -377,8 +377,8 @@ export default function HomePage() {
               description: "100% fresh air, never recirculated."
             }
           ]}
-          imageSrc="https://img.b2bpic.net/free-photo/side-view-realtor-shaking-hands-with-couple-new-house_23-2148895496.jpg"
-          imageAlt="Side view of realtor shaking hands with couple for new house"
+          imageSrc="https://storage.googleapis.com/webild/default/templates/private-jets/craft.webp"
+          imageAlt="A craftsman hand-stitching ivory leather on a cabin seat"
         />
       </div>
 
@@ -393,32 +393,32 @@ export default function HomePage() {
               tag: "On the way",
               title: "Field teams",
               description: "Flown to your aircraft, wherever it is.",
-              imageSrc: "https://img.b2bpic.net/free-photo/creative-designers-working-project-together_58466-11708.jpg",
-              imageAlt: "Creative designers working in a project together",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/support-1.webp",
+              imageAlt: "A field team walking to an aircraft",
               focus: "50% 40%"
             },
             {
               tag: "Worldwide",
               title: "Service centres",
               description: "Company-owned, on every continent.",
-              imageSrc: "https://img.b2bpic.net/free-photo/smiling-real-estate-agent-talking-with-couple-interested-buying-new-home_637285-6081.jpg",
-              imageAlt: "Smiling real estate agent talking with a couple interested in buying a new home",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/support-2.webp",
+              imageAlt: "A business jet in a bright service hangar",
               focus: "72% 50%"
             },
             {
               tag: "24 / 7",
               title: "Technical operations",
               description: "Engineers on call, day and night.",
-              imageSrc: "https://img.b2bpic.net/free-photo/business-people-looking-plans-office_23-2148017110.jpg",
-              imageAlt: "Business people looking at plans in office",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/support-3.webp",
+              imageAlt: "A technician walking an owner through a service report",
               focus: "45% 50%"
             },
             {
               tag: "In service",
               title: "A global fleet",
               description: "Thousands of aircraft flying today.",
-              imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-couple-holding-small-house_23-2148889746.jpg",
-              imageAlt: "Medium shot couple holding small house",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/support-4.webp",
+              imageAlt: "A row of business jets on an apron below snowy mountains",
               focus: "50% 60%"
             }
           ]}
