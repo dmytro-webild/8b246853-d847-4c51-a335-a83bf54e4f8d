@@ -7,45 +7,23 @@ import { useInView } from "motion/react";
 import BlurReveal from "@/components/kit/BlurReveal";
 import SplitReveal, { EASE_OUT } from "@/components/kit/SplitReveal";
 import { localMediaSrc } from "@/components/kit/mediaSrc";
+import LiquidGlassCarousel from "@/components/library/osmo/sliders/LiquidGlassCarousel";
 
 gsap.registerPlugin(ScrollTrigger, CustomEase, useGSAP);
 const IN = CustomEase.create("aviation-in", "0.5,0,0.75,0");
 
 type Spec = { label: string; value: string };
 
-export type PrincipalSuiteSlot = {
-  number?: string;
-  note?: string;
-  title?: string;
-  subtitle?: string;
-  description?: string;
-  imageSrc?: string;
-  imageAlt?: string;
-  features?: string[];
-};
-
 type FeaturesJetFlybyProps = {
   titleStart?: string;
   titleEnd?: string;
   subtitle?: string;
   specs?: Spec[];
-  principalSuite?: PrincipalSuiteSlot;
   cloudsSrc?: string;
   className?: string;
 };
 
 const media = "https://storage.googleapis.com/webild/default/templates/private-jets";
-
-const DEFAULT_PRINCIPAL_SUITE: PrincipalSuiteSlot = {
-  number: "04",
-  note: "Sleeps 2",
-  title: "Principale Suite",
-  subtitle: "Private Stateroom with En-Suite Shower",
-  description: "A private stateroom at the rear with a full bed and its own shower, so you land rested.",
-  imageSrc: `${media}/zone-suite.webp`,
-  imageAlt: "The principal stateroom with a made bed and a stone shower beyond",
-  features: ["Private Stateroom", "Full Bed", "En-Suite Shower"],
-};
 
 export default function FeaturesJetFlyby({
   titleStart = "Born to",
@@ -56,7 +34,6 @@ export default function FeaturesJetFlyby({
     { label: "High-speed cruise", value: "Mach 0.90" },
     { label: "Passengers", value: "Up to 19" },
   ],
-  principalSuite = DEFAULT_PRINCIPAL_SUITE,
   cloudsSrc = `${media}/clouds-soft.webp`,
   className = "",
 }: FeaturesJetFlybyProps) {
@@ -72,8 +49,6 @@ export default function FeaturesJetFlyby({
   const titlesOn = useInView(rootRef, { once: true, margin: "0px 0px -65% 0px" });
   const botOn = useInView(rootRef, { once: true, margin: "0px 0px -80% 0px" });
   const subLines = subtitle.split(/(?<=,)\s+/);
-
-  const suite = { ...DEFAULT_PRINCIPAL_SUITE, ...principalSuite };
 
   useGSAP(
     () => {
@@ -120,49 +95,9 @@ export default function FeaturesJetFlyby({
 
           <div
             ref={jetRef}
-            className="absolute top-[42vh] sm:top-[44vh] left-1/2 z-[1] w-full max-w-5xl -translate-x-1/2 -translate-y-1/2 px-4 will-change-transform md:px-8 pointer-events-auto"
+            className="absolute top-[42vh] sm:top-[44vh] left-1/2 z-[1] w-full max-w-6xl -translate-x-1/2 -translate-y-1/2 px-4 will-change-transform md:px-8 pointer-events-auto"
           >
-            <div className="relative mx-auto flex flex-col md:flex-row items-center justify-center gap-6 sm:gap-8 lg:gap-12 p-2 sm:p-4">
-              <div className="group relative w-full max-w-sm sm:max-w-md lg:max-w-lg aspect-[4/3] rounded-2xl md:rounded-3xl overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.5)] border border-white/20 transition-transform duration-500 hover:scale-[1.02]">
-                <img
-                  src={localMediaSrc(suite.imageSrc)}
-                  alt={suite.imageAlt}
-                  loading="lazy"
-                  decoding="async"
-                  className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60" />
-              </div>
-
-              <div className="flex flex-col items-center md:items-start text-center md:text-left max-w-md gap-3 sm:gap-4">
-                <div className="flex items-center gap-2">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-mono tracking-widest text-white/90 backdrop-blur-md uppercase">
-                    {suite.number} · {suite.note}
-                  </span>
-                </div>
-
-                <h3 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-[200] tracking-[0.06em] text-white uppercase drop-shadow-lg leading-tight">
-                  {suite.title}
-                </h3>
-
-                <p className="text-sm sm:text-base text-white/85 leading-relaxed font-light drop-shadow max-w-sm">
-                  {suite.description}
-                </p>
-
-                {suite.features && suite.features.length > 0 && (
-                  <div className="flex flex-wrap justify-center md:justify-start gap-2 pt-1">
-                    {suite.features.map((feat, idx) => (
-                      <span
-                        key={idx}
-                        className="rounded-full border border-white/15 bg-black/15 px-3 py-0.5 text-[11px] uppercase tracking-wider text-white/75 backdrop-blur-sm"
-                      >
-                        {feat}
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
+            <LiquidGlassCarousel className="w-full h-[50vh] min-h-[350px] bg-transparent" />
           </div>
 
           <div ref={fgRef} aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-[-12vh] z-[2] h-[70vh] will-change-transform">
