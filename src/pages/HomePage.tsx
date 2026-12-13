@@ -148,10 +148,10 @@ export default function HomePage() {
           asideTitle="Ultra-long-range aircraft"
           asideLabel="Direct access to anywhere"
           asideDescription="Club seating, a dining table for six, a full-length divan and a private stateroom with shower, laid out over the largest cabin Altavento has ever built."
-          imageSrc="https://storage.googleapis.com/webild/default/templates/private-jets/jet-top.webp"
-          imageAlt="Altavento V700 seen from above"
-          planSrc="https://storage.googleapis.com/webild/default/templates/private-jets/blueprint.webp"
-          planAlt="Cabin plan of the V700: club seating, dining, divan, stateroom and aft lavatory"
+          imageSrc="https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797195539239-2eol1nsu.png"
+          imageAlt="Building facade view"
+          planSrc="https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797195539241-p0vm1x66.png"
+          planAlt="Apartment floor plan"
           items={[
             {
               number: "01",
