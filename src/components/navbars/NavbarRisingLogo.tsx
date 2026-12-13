@@ -25,7 +25,7 @@ type NavbarRisingLogoProps = {
 const fit = (min: number, vw: number, max: number) => () => `${Math.min(max, Math.max(min, (innerWidth * vw) / 100))}px`;
 
 export default function NavbarRisingLogo({
-  brand = "Altavento",
+  brand = "MAPLESTONE",
   links = [
     { text: "About", href: "#about" },
     { text: "Our Fleet", href: "#fleet" },

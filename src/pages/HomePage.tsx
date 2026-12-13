@@ -16,7 +16,7 @@ export default function HomePage() {
   return (
     <>
       <LoaderGradientMaskWipe
-        brand="Altavento"
+        brand="MAPLESTONE"
         tagline="Ultra-long-range private aviation"
       />
 
@@ -102,7 +102,7 @@ export default function HomePage() {
           titleStart="Room to"
           titleEnd="breathe"
           subtitle="The most spacious cabin in business aviation"
-          brand="Altavento"
+          brand="MAPLESTONE"
           model="V700"
           description="Twenty panoramic oval windows, up to five living areas and a dedicated crew rest, carried at Mach 0.90 to the other side of the world."
           specs={[
@@ -209,7 +209,7 @@ export default function HomePage() {
           pass={{
             number: "1958",
             label: "First flight, Altavento I",
-            brand: "Altavento",
+            brand: "MAPLESTONE",
             description: "From the first Altavento I to the V800, every aircraft has carried the same promise: further, faster and quieter than anything else in the sky."
           }}
           route={{
