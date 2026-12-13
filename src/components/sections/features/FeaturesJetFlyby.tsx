@@ -42,6 +42,10 @@ export default function FeaturesJetFlyby({
   const [controlledIndex, setControlledIndex] = useState(0);
   const [navToneLight, setNavToneLight] = useState(false);
 
+  const targetIndexRef = useRef(0);
+  const currentIndexRef = useRef(0);
+  const transitionLockRef = useRef(false);
+
   useGSAP(
     () => {
       const area = areaRef.current;
@@ -61,6 +65,32 @@ export default function FeaturesJetFlyby({
         return;
       }
 
+      const stepTransition = () => {
+        const target = targetIndexRef.current;
+        const current = currentIndexRef.current;
+
+        if (target === current) return;
+
+        const next = target > current ? current + 1 : current - 1;
+        currentIndexRef.current = next;
+        setControlledIndex(next);
+        transitionLockRef.current = true;
+
+        setTimeout(() => {
+          transitionLockRef.current = false;
+          if (targetIndexRef.current !== currentIndexRef.current) {
+            stepTransition();
+          }
+        }, 600);
+      };
+
+      const updateSlideIndex = (targetIdx: number) => {
+        targetIndexRef.current = targetIdx;
+        if (!transitionLockRef.current) {
+          stepTransition();
+        }
+      };
+
       // Main scroll timeline controlling the sequence inside the pinned stage
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -71,26 +101,26 @@ export default function FeaturesJetFlyby({
           onUpdate: (self) => {
             const p = self.progress;
 
-            // Header tone control: dark text when beige background is active (p >= 0.35)
+            // Header tone control: dark text when light background is active (p >= 0.30)
             const navEl = document.querySelector<HTMLElement>(".group\\/nav");
             if (navEl) {
-              if (p >= 0.35 && p < 0.98) {
+              if (p >= 0.30 && p < 0.99) {
                 navEl.dataset.tone = "light";
               } else {
                 delete navEl.dataset.tone;
               }
             }
-            setNavToneLight(p >= 0.35);
+            setNavToneLight(p >= 0.30);
 
-            // Step 5: Advance slide 1..7 driven by scroll between progress 0.45 and 0.90
-            if (p < 0.45) {
-              setControlledIndex(0);
-            } else if (p >= 0.90) {
-              setControlledIndex(6);
+            // Step 5: Advance slide 1..7 driven by 7 discrete scroll steps between p=0.35 and p=0.98
+            if (p < 0.35) {
+              updateSlideIndex(0);
+            } else if (p >= 0.98) {
+              updateSlideIndex(6);
             } else {
-              const slideProgress = (p - 0.45) / 0.45; // 0.0 to 1.0
-              const idx = Math.min(6, Math.floor(slideProgress * 7));
-              setControlledIndex(idx);
+              const slideProgress = (p - 0.35) / 0.63; // 0.0 to 1.0
+              const idx = Math.min(6, Math.max(0, Math.floor(slideProgress * 7)));
+              updateSlideIndex(idx);
             }
           },
           onLeave: () => {
@@ -112,20 +142,20 @@ export default function FeaturesJetFlyby({
         0,
       );
 
-      // 2) Slogan holds full screen (0.20 to 0.28)
+      // 2) Slogan holds full screen (0.20 to 0.25)
 
-      // 3) Slogan exits screen by the sides (0.28 to 0.38)
-      tl.to(line1, { x: "-100vw", opacity: 0, duration: 0.1, ease: EASE_OUT }, 0.28);
-      tl.to(line2, { x: "100vw", opacity: 0, duration: 0.1, ease: EASE_OUT }, 0.28);
-      tl.to(sloganContainer, { opacity: 0, duration: 0.05 }, 0.35);
+      // 3) Slogan exits screen by the sides (0.25 to 0.32)
+      tl.to(line1, { x: "-100vw", opacity: 0, duration: 0.08, ease: EASE_OUT }, 0.25);
+      tl.to(line2, { x: "100vw", opacity: 0, duration: 0.08, ease: EASE_OUT }, 0.25);
+      tl.to(sloganContainer, { opacity: 0, duration: 0.05 }, 0.30);
 
-      // 4) Background shifts to beige & Carousel takes over full screen (0.32 to 0.45)
-      tl.fromTo(bgOverlay, { opacity: 0 }, { opacity: 1, duration: 0.1 }, 0.32);
+      // 4) Background shifts to soft vertical gradient from #F2F5FD to #F6F4F0 & Carousel takes over full screen (0.28 to 0.35)
+      tl.fromTo(bgOverlay, { opacity: 0 }, { opacity: 1, duration: 0.07 }, 0.28);
       tl.fromTo(
         carouselWrap,
         { opacity: 0, scale: 0.92 },
-        { opacity: 1, scale: 1, duration: 0.12, ease: "power2.out" },
-        0.34,
+        { opacity: 1, scale: 1, duration: 0.08, ease: "power2.out" },
+        0.30,
       );
     },
     { scope: rootRef },
@@ -138,32 +168,32 @@ export default function FeaturesJetFlyby({
       data-nav-tone={navToneLight ? "light" : undefined}
       className={`relative z-[1] ${className}`}
     >
-      {/* Scroll area for pinned sticky section */}
-      <div ref={areaRef} className="relative h-[360vh]">
+      {/* Scroll area for pinned sticky section (~700vh for 7 slides + slogan phase = 950vh) */}
+      <div ref={areaRef} className="relative h-[950vh]">
         <div ref={stageRef} data-flight className="sticky top-0 h-[100vh] w-full overflow-hidden">
-          {/* Beige background overlay */}
+          {/* Light vertical gradient background overlay (#F2F5FD to #F6F4F0) */}
           <div
             ref={bgOverlayRef}
-            className="absolute inset-0 z-0 bg-background transition-colors duration-500 pointer-events-none"
+            className="absolute inset-0 z-0 bg-[linear-gradient(180deg,#F2F5FD_0%,#F6F4F0_100%)] transition-opacity duration-500 pointer-events-none"
             style={{ opacity: 0 }}
           />
 
-          {/* Step 1 & 2 & 3: Centered Grand Slogan */}
+          {/* Step 1 & 2 & 3: Centered Grand Slogan in Dark Navy #0F1B2F */}
           <div
             ref={sloganContainerRef}
             className="absolute inset-0 z-10 flex flex-col items-center justify-center px-6 text-center pointer-events-none"
             style={{ "--reveal-pct": "0%" } as React.CSSProperties}
           >
-            <h2 className="flex flex-col items-center gap-2 text-[length:clamp(2.5rem,8vw,6.5rem)] font-[200] leading-tight tracking-[0.05em] uppercase">
+            <h2 className="flex flex-col items-center gap-2 text-[length:clamp(2.5rem,8vw,6.5rem)] font-[200] leading-tight tracking-[0.05em] uppercase text-[#0F1B2F]">
               <div
                 ref={line1Ref}
-                className="inline-block whitespace-nowrap will-change-transform bg-[linear-gradient(90deg,var(--deep-foreground)_0%,var(--deep-foreground)_calc(var(--reveal-pct)-15%),color-mix(in_srgb,var(--deep-foreground)_20%,transparent)_calc(var(--reveal-pct)+10%))] bg-clip-text text-transparent"
+                className="inline-block whitespace-nowrap will-change-transform bg-[linear-gradient(90deg,#0F1B2F_0%,#0F1B2F_calc(var(--reveal-pct)-15%),color-mix(in_srgb,#0F1B2F_18%,transparent)_calc(var(--reveal-pct)+10%))] bg-clip-text text-transparent"
               >
                 {line1Text}
               </div>
               <div
                 ref={line2Ref}
-                className="inline-block whitespace-nowrap will-change-transform bg-[linear-gradient(90deg,var(--deep-foreground)_0%,var(--deep-foreground)_calc(var(--reveal-pct)-15%),color-mix(in_srgb,var(--deep-foreground)_20%,transparent)_calc(var(--reveal-pct)+10%))] bg-clip-text text-transparent"
+                className="inline-block whitespace-nowrap will-change-transform bg-[linear-gradient(90deg,#0F1B2F_0%,#0F1B2F_calc(var(--reveal-pct)-15%),color-mix(in_srgb,#0F1B2F_18%,transparent)_calc(var(--reveal-pct)+10%))] bg-clip-text text-transparent"
               >
                 {line2Text}
               </div>
