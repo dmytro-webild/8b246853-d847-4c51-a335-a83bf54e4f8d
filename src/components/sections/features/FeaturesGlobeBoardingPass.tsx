@@ -3,7 +3,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CustomEase } from "gsap/CustomEase";
 import { useGSAP } from "@gsap/react";
-import SplitReveal from "@/components/kit/SplitReveal";
 import DottedGlobe from "@/components/kit/DottedGlobe";
 
 gsap.registerPlugin(ScrollTrigger, CustomEase, useGSAP);
@@ -46,12 +45,6 @@ export default function FeaturesGlobeBoardingPass({
     ],
     description: "Breakfast in Manhattan, dinner in Mayfair, and enough range left over to keep going.",
   },
-  description = "Wherever you are headed, nonstop, in total comfort",
-  links = [
-    { text: "Savannah, Georgia", href: "#contact" },
-    { text: "Contact us", href: "#contact" },
-  ],
-  note = "For inquiries",
   className = "",
 }: FeaturesGlobeBoardingPassProps) {
   const root = useRef<HTMLElement>(null);
@@ -64,7 +57,6 @@ export default function FeaturesGlobeBoardingPass({
   const passWrap = useRef<HTMLDivElement>(null);
   const passCard = useRef<HTMLElement>(null);
   const routeCard = useRef<HTMLElement>(null);
-  const bot = useRef<HTMLDivElement>(null);
   const n = cities.length;
   const rows = [...cities, ...cities, ...cities];
 
@@ -82,7 +74,7 @@ export default function FeaturesGlobeBoardingPass({
         .timeline({ scrollTrigger: { trigger: area.current, start: "top top", end: "+=140%", scrub: true } })
         .fromTo(wordRef.current, { y: "40vh" }, { y: "0vh", ease: "none" }, 0)
         .fromTo(globe.current, { yPercent: 135, scale: 2 }, { yPercent: 0, scale: 1, ease: "none" }, 0);
-      gsap.fromTo(stage.current, { "--gx-fade": 0 }, { "--gx-fade": 1, ease: "none", scrollTrigger: { trigger: bot.current, start: "top bottom", end: "bottom bottom", scrub: true } });
+      gsap.fromTo(stage.current, { "--gx-fade": 0 }, { "--gx-fade": 1, ease: "none", scrollTrigger: { trigger: routeCard.current, start: "top center", end: "bottom top", scrub: true } });
       gsap.to(city.current, { autoAlpha: 0, y: "-8vh", ease: "none", scrollTrigger: { trigger: passWrap.current, start: "top 60%", end: "top top", scrub: true } });
       gsap.from(passCard.current, { rotate: -4, y: "10vh", ease: "none", scrollTrigger: { trigger: passWrap.current, start: "top bottom", end: "center center", scrub: true } });
       gsap.from(routeCard.current, { rotate: 4, y: "14vh", ease: "none", scrollTrigger: { trigger: routeCard.current, start: "top bottom", end: "center 55%", scrub: true } });
@@ -184,21 +176,6 @@ export default function FeaturesGlobeBoardingPass({
             </dl>
             <p className="m-0 text-[length:var(--text-note)] leading-[1.45] text-muted-foreground [font-variation-settings:normal]">{route.description}</p>
           </article>
-        </div>
-
-        <div ref={bot} className="relative z-[3] flex h-screen flex-col items-start justify-center gap-[40px] px-[var(--gutter)] lg:flex-row lg:items-center lg:justify-between lg:gap-0">
-          <SplitReveal text={description} mode="lines" as="h3" className="max-w-[460px] text-[length:var(--text-body-lg)] leading-[1.2] md:text-[length:var(--text-lead)] font-normal tracking-[var(--lead-tracking)] uppercase" />
-          <div className="flex w-full flex-col gap-[6px] lg:w-[min(420px,30vw)]">
-            {links.map((l) => (
-              <a key={l.text} href={l.href} className="text-[length:var(--text-link-lg)] font-light tracking-[0.04em] uppercase">
-                {l.text}
-              </a>
-            ))}
-            <div className="mt-[60px] flex items-end justify-between text-[color-mix(in_srgb,var(--deep-foreground)_70%,transparent)]">
-              <div className="h-px w-[34px] bg-[color-mix(in_srgb,var(--deep-foreground)_60%,transparent)]" />
-              <p className="w-min text-right text-[length:var(--text-label)] tracking-[0.3em] uppercase">{note}</p>
-            </div>
-          </div>
         </div>
       </div>
     </section>
