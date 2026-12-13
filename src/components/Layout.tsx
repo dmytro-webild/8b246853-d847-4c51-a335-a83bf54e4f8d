@@ -10,19 +10,19 @@ export default function Layout() {
           brand="subco"
           links={[
             {
-              text: "About",
+              text: "À PROPOS",
               href: "#about"
             },
             {
-              text: "Our Fleet",
+              text: "NOTRE DÉMARCHE",
               href: "#fleet"
             },
             {
-              text: "The Cabin",
+              text: "PARTENAIRES",
               href: "#cabin"
             },
             {
-              text: "Global",
+              text: "sub",
               href: "#global"
             }
           ]}
