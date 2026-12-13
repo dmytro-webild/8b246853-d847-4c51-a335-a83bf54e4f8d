@@ -62,6 +62,8 @@ export default function FeaturesJetFlyby({
       }
 
       // Main scroll timeline controlling the sequence inside the pinned stage
+      const FADE_END = 2 / 9;
+
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: area,
@@ -71,23 +73,23 @@ export default function FeaturesJetFlyby({
           onUpdate: (self) => {
             const p = self.progress;
 
-            // Header tone control: dark text when light background is active (p >= 0.30)
+            // Header tone control: dark text when light background is active (p >= 0.18)
             const navEl = document.querySelector<HTMLElement>(".group\\/nav");
             if (navEl) {
-              if (p >= 0.30 && p < 0.99) {
+              if (p >= 0.18 && p <= 1.0) {
                 navEl.dataset.tone = "light";
               } else {
                 delete navEl.dataset.tone;
               }
             }
-            setNavToneLight(p >= 0.30);
+            setNavToneLight(p >= 0.18);
 
-            // Keep on slide 1 (idx 0) while carousel is entering the screen (p < 0.35).
-            // Slide transitions occur only once section is fully pinned and visible on screen (p >= 0.35).
-            if (p < 0.35) {
+            // Keep on slide 1 (idx 0) while carousel opacity is below 100% (p < FADE_END).
+            // Slide transitions start only once carousel is 100% visible (p >= FADE_END).
+            if (p < FADE_END) {
               setControlledIndex(0);
             } else {
-              const activeProgress = (p - 0.35) / (1 - 0.35);
+              const activeProgress = (p - FADE_END) / (1 - FADE_END);
               const idx = Math.min(6, Math.max(0, Math.floor(activeProgress * 7)));
               setControlledIndex(idx);
             }
@@ -103,28 +105,28 @@ export default function FeaturesJetFlyby({
         },
       });
 
-      // 1) Slogan reveals left-to-right via gradient & opacity sweep (0.0 to 0.20)
+      // 1) Slogan reveals left-to-right via gradient & opacity sweep (0.0 to 0.14)
       tl.fromTo(
         sloganContainer,
         { "--reveal-pct": "0%", opacity: 0.2 },
-        { "--reveal-pct": "120%", opacity: 1, duration: 0.2, ease: "none" },
+        { "--reveal-pct": "120%", opacity: 1, duration: 0.14, ease: "none" },
         0,
       );
 
-      // 2) Slogan holds full screen (0.20 to 0.25)
+      // 2) Slogan holds full screen (0.14 to 0.17)
 
-      // 3) Slogan exits screen by the sides (0.25 to 0.32)
-      tl.to(line1, { x: "-100vw", opacity: 0, duration: 0.08, ease: EASE_OUT }, 0.25);
-      tl.to(line2, { x: "100vw", opacity: 0, duration: 0.08, ease: EASE_OUT }, 0.25);
-      tl.to(sloganContainer, { opacity: 0, duration: 0.05 }, 0.30);
+      // 3) Slogan exits screen by the sides (0.17 to 0.2222)
+      tl.to(line1, { x: "-100vw", opacity: 0, duration: 0.0522, ease: EASE_OUT }, 0.17);
+      tl.to(line2, { x: "100vw", opacity: 0, duration: 0.0522, ease: EASE_OUT }, 0.17);
+      tl.to(sloganContainer, { opacity: 0, duration: 0.0322 }, 0.19);
 
-      // 4) Background shifts to soft vertical gradient from #F2F5FD to #F6F4F0 & Carousel takes over full screen (0.28 to 0.35)
-      tl.fromTo(bgOverlay, { opacity: 0 }, { opacity: 1, duration: 0.07 }, 0.28);
+      // 4) Background shifts to soft vertical gradient from #F2F5FD to #F6F4F0 & Carousel takes over full screen (0.18 to 0.2222)
+      tl.fromTo(bgOverlay, { opacity: 0 }, { opacity: 1, duration: 0.0422 }, 0.18);
       tl.fromTo(
         carouselWrap,
         { opacity: 0, scale: 0.92 },
-        { opacity: 1, scale: 1, duration: 0.08, ease: "power2.out" },
-        0.30,
+        { opacity: 1, scale: 1, duration: 0.0422, ease: "power2.out" },
+        0.18,
       );
     },
     { scope: rootRef },
@@ -137,8 +139,8 @@ export default function FeaturesJetFlyby({
       data-nav-tone={navToneLight ? "light" : undefined}
       className={`relative z-[1] ${className}`}
     >
-      {/* Scroll area for pinned sticky section (~700vh for 7 slides + slogan phase = 950vh) */}
-      <div ref={areaRef} className="relative h-[950vh]">
+      {/* Scroll area for pinned sticky section (200vh slogan+fade phase + 700vh slide phase = 900vh scroll + 100vh viewport = 1000vh) */}
+      <div ref={areaRef} className="relative h-[1000vh]">
         <div ref={stageRef} data-flight className="sticky top-0 h-[100vh] w-full overflow-hidden">
           {/* Light vertical gradient background overlay (#F2F5FD to #F6F4F0) */}
           <div
