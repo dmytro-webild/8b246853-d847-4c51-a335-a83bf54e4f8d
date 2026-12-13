@@ -33,7 +33,7 @@ export default function Layout() {
             }
           ]}
           button={{
-            text: "Book Your Flight",
+            text: "PRENDRE RENDEZ-VOUS",
             href: "#contact"
           }}
         />
