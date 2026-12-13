@@ -36,8 +36,8 @@ export default function AboutMaplestone() {
               >
                 <div className="aspect-[4/5] relative">
                   <Media
-                    src="photo://architectural detail stone facade building texture"
-                    alt="Maplestone Real Estate Investment architecture"
+                    src="https://img.b2bpic.net/free-photo/modern-stone-brick-wall-background-with-green-plant-stone-texture-with-copy-space_158595-6354.jpg"
+                    alt="Modern stone brick wall background with a green plant. Stone texture with copy space"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#030C10] via-transparent to-transparent" />
