@@ -32,13 +32,13 @@ type FeaturesJetFlybyProps = {
 const media = "https://storage.googleapis.com/webild/default/templates/private-jets";
 
 const DEFAULT_PARTNER_LOGOS: PartnerLogoSlot[] = [
-  { id: 1, imageSrc: "photo://partner logo 1", imageAlt: "Partner Logo 1" },
-  { id: 2, imageSrc: "photo://partner logo 2", imageAlt: "Partner Logo 2" },
-  { id: 3, imageSrc: "photo://partner logo 3", imageAlt: "Partner Logo 3" },
-  { id: 4, imageSrc: "photo://partner logo 4", imageAlt: "Partner Logo 4" },
-  { id: 5, imageSrc: "photo://partner logo 5", imageAlt: "Partner Logo 5" },
-  { id: 6, imageSrc: "photo://partner logo 6", imageAlt: "Partner Logo 6" },
-  { id: 7, imageSrc: "photo://partner logo 7", imageAlt: "Partner Logo 7" },
+  { id: 1, imageSrc: "https://img.b2bpic.net/free-vector/sacred-religious-shape-poster_1017-2708.jpg", imageAlt: "Sacred religious shape poster" },
+  { id: 2, imageSrc: "https://img.b2bpic.net/free-vector/black-white-logo-with-black-background_698780-944.jpg", imageAlt: "A black and white logo with a black background" },
+  { id: 3, imageSrc: "https://img.b2bpic.net/free-vector/line-style-simple-business-logotype-template-set_1017-51615.jpg", imageAlt: "line style simple business logotype template in set" },
+  { id: 4, imageSrc: "https://img.b2bpic.net/free-vector/line-style-abstract-corporate-symbol-template-set-six_1017-53032.jpg", imageAlt: "line style abstract corporate symbol template in set of six" },
+  { id: 5, imageSrc: "https://img.b2bpic.net/free-vector/modern-logo-with-hexagon-red-purple_698780-1043.jpg", imageAlt: "A modern logo with a hexagon in red and purple" },
+  { id: 6, imageSrc: "https://img.b2bpic.net/free-vector/flat-design-minimal-business-card_23-2149291181.jpg", imageAlt: "Flat design minimal business card" },
+  { id: 7, imageSrc: "https://img.b2bpic.net/free-vector/elegant-black-f-logo_23-2149480962.jpg", imageAlt: "Elegant black f logo" },
 ];
 
 export default function FeaturesJetFlyby({
