@@ -13,10 +13,15 @@ const IN = CustomEase.create("aviation-in", "0.5,0,0.75,0");
 
 type Spec = { label: string; value: string };
 
-export type PartnerLogoSlot = {
-  id?: number | string;
-  imageSrc: string;
-  imageAlt: string;
+export type PrincipalSuiteSlot = {
+  number?: string;
+  note?: string;
+  title?: string;
+  subtitle?: string;
+  description?: string;
+  imageSrc?: string;
+  imageAlt?: string;
+  features?: string[];
 };
 
 type FeaturesJetFlybyProps = {
@@ -24,22 +29,23 @@ type FeaturesJetFlybyProps = {
   titleEnd?: string;
   subtitle?: string;
   specs?: Spec[];
-  partnerLogos?: PartnerLogoSlot[];
+  principalSuite?: PrincipalSuiteSlot;
   cloudsSrc?: string;
   className?: string;
 };
 
 const media = "https://storage.googleapis.com/webild/default/templates/private-jets";
 
-const DEFAULT_PARTNER_LOGOS: PartnerLogoSlot[] = [
-  { id: 1, imageSrc: "https://img.b2bpic.net/free-vector/sacred-religious-shape-poster_1017-2708.jpg", imageAlt: "Sacred religious shape poster" },
-  { id: 2, imageSrc: "https://img.b2bpic.net/free-vector/black-white-logo-with-black-background_698780-944.jpg", imageAlt: "A black and white logo with a black background" },
-  { id: 3, imageSrc: "https://img.b2bpic.net/free-vector/line-style-simple-business-logotype-template-set_1017-51615.jpg", imageAlt: "line style simple business logotype template in set" },
-  { id: 4, imageSrc: "https://img.b2bpic.net/free-vector/line-style-abstract-corporate-symbol-template-set-six_1017-53032.jpg", imageAlt: "line style abstract corporate symbol template in set of six" },
-  { id: 5, imageSrc: "https://img.b2bpic.net/free-vector/modern-logo-with-hexagon-red-purple_698780-1043.jpg", imageAlt: "A modern logo with a hexagon in red and purple" },
-  { id: 6, imageSrc: "https://img.b2bpic.net/free-vector/flat-design-minimal-business-card_23-2149291181.jpg", imageAlt: "Flat design minimal business card" },
-  { id: 7, imageSrc: "https://img.b2bpic.net/free-vector/elegant-black-f-logo_23-2149480962.jpg", imageAlt: "Elegant black f logo" },
-];
+const DEFAULT_PRINCIPAL_SUITE: PrincipalSuiteSlot = {
+  number: "04",
+  note: "Sleeps 2",
+  title: "Principale Suite",
+  subtitle: "Private Stateroom with En-Suite Shower",
+  description: "A private stateroom at the rear with a full bed and its own shower, so you land rested.",
+  imageSrc: `${media}/zone-suite.webp`,
+  imageAlt: "The principal stateroom with a made bed and a stone shower beyond",
+  features: ["Private Stateroom", "Full Bed", "En-Suite Shower"],
+};
 
 export default function FeaturesJetFlyby({
   titleStart = "Born to",
@@ -50,7 +56,7 @@ export default function FeaturesJetFlyby({
     { label: "High-speed cruise", value: "Mach 0.90" },
     { label: "Passengers", value: "Up to 19" },
   ],
-  partnerLogos = DEFAULT_PARTNER_LOGOS,
+  principalSuite = DEFAULT_PRINCIPAL_SUITE,
   cloudsSrc = `${media}/clouds-soft.webp`,
   className = "",
 }: FeaturesJetFlybyProps) {
@@ -67,7 +73,7 @@ export default function FeaturesJetFlyby({
   const botOn = useInView(rootRef, { once: true, margin: "0px 0px -80% 0px" });
   const subLines = subtitle.split(/(?<=,)\s+/);
 
-  const activeLogos = partnerLogos && partnerLogos.length > 0 ? partnerLogos.slice(0, 7) : DEFAULT_PARTNER_LOGOS;
+  const suite = { ...DEFAULT_PRINCIPAL_SUITE, ...principalSuite };
 
   useGSAP(
     () => {
@@ -114,23 +120,48 @@ export default function FeaturesJetFlyby({
 
           <div
             ref={jetRef}
-            className="absolute top-[42vh] sm:top-[44vh] left-1/2 z-[1] w-full max-w-5xl -translate-x-1/2 -translate-y-1/2 px-4 will-change-transform md:px-8"
+            className="absolute top-[42vh] sm:top-[44vh] left-1/2 z-[1] w-full max-w-5xl -translate-x-1/2 -translate-y-1/2 px-4 will-change-transform md:px-8 pointer-events-auto"
           >
-            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 lg:gap-8">
-              {activeLogos.map((logo, i) => (
-                <div
-                  key={logo.id ?? i}
-                  className="group relative flex h-20 sm:h-24 md:h-28 lg:h-32 w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-1rem)] lg:w-[calc(25%-1.5rem)] items-center justify-center rounded-[var(--radius-card,18px)] border border-white/10 bg-black/20 p-3 sm:p-4 backdrop-blur-md transition-all duration-300 hover:border-white/25 hover:bg-black/30"
-                >
-                  <img
-                    src={localMediaSrc(logo.imageSrc)}
-                    alt={logo.imageAlt}
-                    loading="lazy"
-                    decoding="async"
-                    className="max-h-full max-w-full object-contain filter drop-shadow opacity-90 transition-opacity duration-300 group-hover:opacity-100"
-                  />
+            <div className="relative mx-auto flex flex-col md:flex-row items-center justify-center gap-6 sm:gap-8 lg:gap-12 p-2 sm:p-4">
+              <div className="group relative w-full max-w-sm sm:max-w-md lg:max-w-lg aspect-[4/3] rounded-2xl md:rounded-3xl overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.5)] border border-white/20 transition-transform duration-500 hover:scale-[1.02]">
+                <img
+                  src={localMediaSrc(suite.imageSrc)}
+                  alt={suite.imageAlt}
+                  loading="lazy"
+                  decoding="async"
+                  className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60" />
+              </div>
+
+              <div className="flex flex-col items-center md:items-start text-center md:text-left max-w-md gap-3 sm:gap-4">
+                <div className="flex items-center gap-2">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-mono tracking-widest text-white/90 backdrop-blur-md uppercase">
+                    {suite.number} · {suite.note}
+                  </span>
                 </div>
-              ))}
+
+                <h3 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-[200] tracking-[0.06em] text-white uppercase drop-shadow-lg leading-tight">
+                  {suite.title}
+                </h3>
+
+                <p className="text-sm sm:text-base text-white/85 leading-relaxed font-light drop-shadow max-w-sm">
+                  {suite.description}
+                </p>
+
+                {suite.features && suite.features.length > 0 && (
+                  <div className="flex flex-wrap justify-center md:justify-start gap-2 pt-1">
+                    {suite.features.map((feat, idx) => (
+                      <span
+                        key={idx}
+                        className="rounded-full border border-white/15 bg-black/15 px-3 py-0.5 text-[11px] uppercase tracking-wider text-white/75 backdrop-blur-sm"
+                      >
+                        {feat}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
           </div>
 
