@@ -10,13 +10,13 @@ type FooterMarkColumnsBarProps = {
 };
 
 export default function FooterMarkColumnsBar({
-  brand = "Altavento",
+  brand = "MAPLESTONE",
   columns = [
     { title: "Aircraft", items: ["V800", "V700", "V600", "V500", "V400", "V300"].map((text) => ({ text, href: "#fleet" })) },
     { title: "Company", items: ["Our story", "Customer support", "Sustainability", "Careers", "News"].map((text) => ({ text, href: "#support" })) },
     { title: "Contact", items: [{ text: "Savannah, Georgia", href: "#contact" }, { text: "Contact us", href: "#contact" }] },
   ],
-  legal = "© Altavento concept",
+  legal = "© MAPLESTONE",
   credit = "Design by Webild",
   className = "",
 }: FooterMarkColumnsBarProps) {
