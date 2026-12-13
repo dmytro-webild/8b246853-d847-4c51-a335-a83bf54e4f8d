@@ -27,8 +27,8 @@ export default function HomePage() {
 
         <div id="hero" data-webild-section="HeroCabinWindow" data-webild-section-id="HeroCabinWindow-1" data-section="hero">
           <HeroCabinWindow
-            title="Further, faster"
-            titleEnd="Quietly extraordinary"
+            title="plus de valeur,"
+            titleEnd="IMMEUBLE PAR IMMEUBLE"
             subtitle="Your cabin, at altitude"
             description="Every flight is shaped around your time, your comfort and the people you travel with, so the only thing left to think about is where you land."
             scrollLabel="Scroll down"
