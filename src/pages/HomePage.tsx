@@ -15,8 +15,8 @@ export default function HomePage() {
   return (
     <>
       <LoaderGradientMaskWipe
-        brand="Altavento"
-        tagline="Ultra-long-range private aviation"
+        brand="SUBCO"
+        tagline="VALORISATION D'IMMEUBLES LOCATIFS"
       />
 
       <SkyIntro
@@ -40,23 +40,8 @@ export default function HomePage() {
 
         <div id="flight" data-webild-section="FeaturesJetFlyby" data-webild-section-id="FeaturesJetFlyby-1" data-section="features">
           <FeaturesJetFlyby
-            sloganLine1="ENGINEERED FOR"
-            sloganLine2="UNLIMITED HORIZONS"
-            subtitle="The V700, ultra-long-range"
-            specs={[
-              {
-                label: "Range",
-                value: "7,750 nm"
-              },
-              {
-                label: "High-speed cruise",
-                value: "Mach 0.90"
-              },
-              {
-                label: "Passengers",
-                value: "Up to 19"
-              }
-            ]}
+            sloganLine1="UNE RELATION"
+            sloganLine2="QUI RAPPORTE."
           />
         </div>
 
@@ -66,25 +51,25 @@ export default function HomePage() {
 
         <div id="about" data-webild-section="AboutScrollLitStats" data-webild-section-id="AboutScrollLitStats-1" data-section="about">
           <AboutScrollLitStats
-            label="About Altavento"
-            description="Six decades building aircraft that fly further, climb higher and land quieter than anything else in the sky."
+            label="À propos de Subco"
+            description="SUBCO, UNE DIVISION DE MAPLESTONE, BÂTIT DES RELATIONS À LONG TERME AVEC LES PROPRIÉTAIRES DE MULTILOGEMENTS EN FAISANT MONTER LA VALEUR DE LEURS IMMEUBLES."
             stats={[
               {
-                value: "1958",
-                label: "First flight, Altavento I"
+                value: "4",
+                label: "Stratégies pour faire monter la valeur"
               },
               {
-                value: "06",
-                label: "Aircraft in today's family"
+                value: "07",
+                label: "Partenaires qui nous font confiance"
               },
               {
-                value: "8,200",
-                unit: "nm",
-                label: "Longest range, V800"
+                value: "10 À 250",
+                unit: "portes",
+                label: "Les immeubles qu'on accompagne"
               }
             ]}
             primaryButton={{
-              text: "Explore the fleet",
+              text: "Découvrir notre démarche",
               href: "#fleet"
             }}
           />
@@ -98,56 +83,58 @@ export default function HomePage() {
 
       <div id="cabin" data-webild-section="FeaturesPlanWipe" data-webild-section-id="FeaturesPlanWipe-1" data-section="features" data-bg="--sky-1,--sky-3,--background,--background" data-bg-edge="hard" data-nav-tone="light">
         <FeaturesPlanWipe
-          titleStart="Room to"
-          titleEnd="breathe"
-          subtitle="The most spacious cabin in business aviation"
-          brand="Altavento"
-          model="V700"
-          description="Twenty panoramic oval windows, up to five living areas and a dedicated crew rest, carried at Mach 0.90 to the other side of the world."
+          titleStart="CHAQUE PORTE"
+          titleEnd="COMPTE"
+          subtitle="On optimise l'immeuble au complet, logement par logement"
+          brand="Subco"
+          model="La démarche"
+          specBrand="Logement type"
+          specModel="4½"
+          description="On part de votre immeuble tel qu'il est aujourd'hui. On analyse chaque logement, on trouve où se cache la valeur, puis on met en place les stratégies pour aller la chercher."
           specs={[
             {
-              label: "Range",
-              value: "7,750 nm"
+              label: "Chauffage",
+              value: "Haute efficacité"
             },
             {
-              label: "High-speed cruise",
-              value: "Mach 0.90"
+              label: "Climatisation",
+              value: "Incluse"
             },
             {
-              label: "Passengers",
-              value: "Up to 19"
+              label: "Consommation",
+              value: "À la baisse"
             },
             {
-              label: "Living areas",
-              value: "Up to 5"
+              label: "Subventions",
+              value: "Admissibilité"
             },
             {
-              label: "Max altitude",
-              value: "51,000 ft"
+              label: "Financement",
+              value: "Points SCHL"
             },
             {
-              label: "Panoramic windows",
-              value: "20"
+              label: "Valeur",
+              value: "À la hausse"
             }
           ]}
-          cabinLabel="Cabin"
+          cabinLabel="Le logement type"
           cabin={[
             {
-              label: "Length",
-              value: "56 ft 11 in"
+              label: "Chambres",
+              value: "2"
             },
             {
-              label: "Width",
-              value: "8 ft 2 in"
+              label: "Salle de bain",
+              value: "1"
             },
             {
-              label: "Height",
-              value: "6 ft 3 in"
+              label: "Pièces",
+              value: "4½"
             }
           ]}
-          asideTitle="Ultra-long-range aircraft"
-          asideLabel="Direct access to anywhere"
-          asideDescription="Club seating, a dining table for six, a full-length divan and a private stateroom with shower, laid out over the largest cabin Altavento has ever built."
+          asideTitle="Valorisation immobilière"
+          asideLabel="Un seul interlocuteur"
+          asideDescription="Analyse énergétique, subventions, points SCHL, coordination des travaux : tout ce qui fait monter la valeur de votre immeuble passe par une seule équipe."
           imageSrc="https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797195539239-2eol1nsu.png"
           imageAlt="Building facade view"
           planSrc="https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797195539241-p0vm1x66.png"

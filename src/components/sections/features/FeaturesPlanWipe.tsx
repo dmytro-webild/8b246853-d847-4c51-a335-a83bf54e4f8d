@@ -20,6 +20,8 @@ type FeaturesPlanWipeProps = {
   subtitle?: string;
   brand?: string;
   model?: string;
+  specBrand?: string;
+  specModel?: string;
   description?: string;
   specs?: Spec[];
   cabinLabel?: string;
@@ -94,6 +96,8 @@ export default function FeaturesPlanWipe({
   subtitle = "The most spacious cabin in business aviation",
   brand = "Altavento",
   model = "V700",
+  specBrand,
+  specModel,
   description = "Twenty panoramic oval windows, up to five living areas and a dedicated crew rest, carried at Mach 0.90 to the other side of the world.",
   specs = defaultSpecs,
   cabinLabel = "Cabin",
@@ -217,10 +221,10 @@ export default function FeaturesPlanWipe({
           <div ref={leftRef} className="flex w-full flex-col rounded-[18px] bg-[color-mix(in_srgb,var(--background)_88%,transparent)] p-[18px] md:w-[min(460px,100%)] lg:w-[min(380px,28vw)] lg:rounded-none lg:bg-transparent lg:p-0">
             <BlurReveal y={0} blurAmount={14} duration={1} ease={EASE_OUT} delay={0.3} show={leftOn} className="h-px bg-border" />
             <BlurReveal as="p" y={0} blurAmount={14} duration={1} ease={EASE_OUT} delay={0.4} show={leftOn} className="mt-[14px] mb-[18px] text-[length:var(--text-body-lg)] leading-[1.5] font-normal tracking-[var(--lead-tracking)] text-foreground uppercase">
-              {brand}
+              {specBrand || brand}
             </BlurReveal>
             <BlurReveal as="p" y={0} blurAmount={14} duration={1} ease={EASE_OUT} delay={0.5} show={leftOn} className="mb-[18px] text-[length:var(--text-h1)] leading-none font-[200] tracking-[0.05em] text-foreground uppercase lg:mb-auto">
-              {model}
+              {specModel || model}
             </BlurReveal>
             <BlurReveal y={0} blurAmount={14} duration={1} ease={EASE_OUT} delay={0.6} show={leftOn}>
               <dl className="m-0 mb-[26px] grid grid-cols-2 gap-x-[20px] gap-y-[22px] pt-[18px] text-[length:var(--text-label)] tracking-[0.3em] uppercase">
