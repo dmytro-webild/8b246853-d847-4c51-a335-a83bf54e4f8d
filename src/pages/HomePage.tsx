@@ -58,9 +58,15 @@ export default function HomePage() {
                 value: "Up to 19"
               }
             ]}
-            imageSrc="https://storage.googleapis.com/webild/default/templates/private-jets/jet.webp"
-            imageAlt="Altavento V700 in flight"
-            blurImageSrc="https://storage.googleapis.com/webild/default/templates/private-jets/jet-blur.webp"
+            partnerLogos={[
+              { id: 1, imageSrc: "photo://partner logo 1", imageAlt: "Partner Logo 1" },
+              { id: 2, imageSrc: "photo://partner logo 2", imageAlt: "Partner Logo 2" },
+              { id: 3, imageSrc: "photo://partner logo 3", imageAlt: "Partner Logo 3" },
+              { id: 4, imageSrc: "photo://partner logo 4", imageAlt: "Partner Logo 4" },
+              { id: 5, imageSrc: "photo://partner logo 5", imageAlt: "Partner Logo 5" },
+              { id: 6, imageSrc: "photo://partner logo 6", imageAlt: "Partner Logo 6" },
+              { id: 7, imageSrc: "photo://partner logo 7", imageAlt: "Partner Logo 7" },
+            ]}
             cloudsSrc="https://storage.googleapis.com/webild/default/templates/private-jets/clouds-soft.webp"
           />
         </div>

@@ -13,21 +13,33 @@ const IN = CustomEase.create("aviation-in", "0.5,0,0.75,0");
 
 type Spec = { label: string; value: string };
 
+export type PartnerLogoSlot = {
+  id?: number | string;
+  imageSrc: string;
+  imageAlt: string;
+};
+
 type FeaturesJetFlybyProps = {
   titleStart?: string;
   titleEnd?: string;
   subtitle?: string;
   specs?: Spec[];
-  imageSrc?: string;
-  imageAlt?: string;
-  blurImageSrc?: string;
+  partnerLogos?: PartnerLogoSlot[];
   cloudsSrc?: string;
   className?: string;
 };
 
 const media = "https://storage.googleapis.com/webild/default/templates/private-jets";
-const GLINT = "linear-gradient(100deg, color-mix(in srgb, var(--deep-foreground) 0%, transparent) 0%, color-mix(in srgb, var(--deep-foreground) 4%, transparent) 22%, color-mix(in srgb, var(--deep-foreground) 16%, transparent) 38%, color-mix(in srgb, var(--deep-foreground) 28%, transparent) 50%, color-mix(in srgb, var(--deep-foreground) 16%, transparent) 62%, color-mix(in srgb, var(--deep-foreground) 4%, transparent) 78%, color-mix(in srgb, var(--deep-foreground) 0%, transparent) 100%)";
-const FLARE = "radial-gradient(40% 32% at 18% 22%, color-mix(in srgb, var(--deep-foreground) 90%, transparent), color-mix(in srgb, color-mix(in srgb, var(--shade) 40%, var(--deep-foreground)) 35%, transparent) 45%, transparent 75%), radial-gradient(120% 90% at 20% 20%, color-mix(in srgb, color-mix(in srgb, var(--shade) 25%, var(--deep-foreground)) 35%, transparent), transparent 60%)";
+
+const DEFAULT_PARTNER_LOGOS: PartnerLogoSlot[] = [
+  { id: 1, imageSrc: "photo://partner logo 1", imageAlt: "Partner Logo 1" },
+  { id: 2, imageSrc: "photo://partner logo 2", imageAlt: "Partner Logo 2" },
+  { id: 3, imageSrc: "photo://partner logo 3", imageAlt: "Partner Logo 3" },
+  { id: 4, imageSrc: "photo://partner logo 4", imageAlt: "Partner Logo 4" },
+  { id: 5, imageSrc: "photo://partner logo 5", imageAlt: "Partner Logo 5" },
+  { id: 6, imageSrc: "photo://partner logo 6", imageAlt: "Partner Logo 6" },
+  { id: 7, imageSrc: "photo://partner logo 7", imageAlt: "Partner Logo 7" },
+];
 
 export default function FeaturesJetFlyby({
   titleStart = "Born to",
@@ -38,9 +50,7 @@ export default function FeaturesJetFlyby({
     { label: "High-speed cruise", value: "Mach 0.90" },
     { label: "Passengers", value: "Up to 19" },
   ],
-  imageSrc = `${media}/jet.webp`,
-  imageAlt = "Altavento V700 in flight",
-  blurImageSrc = `${media}/jet-blur.webp`,
+  partnerLogos = DEFAULT_PARTNER_LOGOS,
   cloudsSrc = `${media}/clouds-soft.webp`,
   className = "",
 }: FeaturesJetFlybyProps) {
@@ -48,10 +58,6 @@ export default function FeaturesJetFlyby({
   const areaRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const jetRef = useRef<HTMLDivElement>(null);
-  const imgRef = useRef<HTMLImageElement>(null);
-  const blurRef = useRef<HTMLImageElement>(null);
-  const glintRef = useRef<HTMLDivElement>(null);
-  const flareRef = useRef<HTMLDivElement>(null);
   const fgRef = useRef<HTMLDivElement>(null);
   const fgListRef = useRef<HTMLDivElement>(null);
   const leftRef = useRef<HTMLDivElement>(null);
@@ -60,13 +66,14 @@ export default function FeaturesJetFlyby({
   const titlesOn = useInView(rootRef, { once: true, margin: "0px 0px -65% 0px" });
   const botOn = useInView(rootRef, { once: true, margin: "0px 0px -80% 0px" });
   const subLines = subtitle.split(/(?<=,)\s+/);
-  const jetMask = `url("${localMediaSrc(imageSrc)}") center / 100% 100% no-repeat`;
+
+  const activeLogos = partnerLogos && partnerLogos.length > 0 ? partnerLogos.slice(0, 7) : DEFAULT_PARTNER_LOGOS;
 
   useGSAP(
     () => {
-      const els = [areaRef, stageRef, jetRef, imgRef, blurRef, glintRef, flareRef, fgRef, fgListRef, leftRef, rightRef, botRef].map((r) => r.current);
+      const els = [areaRef, stageRef, jetRef, fgRef, fgListRef, leftRef, rightRef, botRef].map((r) => r.current);
       if (els.some((el) => !el)) return;
-      const [area, stage, jet, img, blur, glint, flare, fg, fgList, left, right, bot] = els as HTMLElement[];
+      const [area, stage, jet, fg, fgList, left, right, bot] = els as HTMLElement[];
 
       ScrollTrigger.create({
         trigger: area,
@@ -78,21 +85,15 @@ export default function FeaturesJetFlyby({
       });
 
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        gsap.set(jet, { x: "1vw", y: "3vh", scale: 0.94, rotate: -2.5 });
+        gsap.set(jet, { opacity: 1, scale: 1 });
         return;
       }
 
       gsap
         .timeline({ scrollTrigger: { trigger: area, start: "top top", end: "bottom bottom", scrub: true } })
-        .fromTo(jet, { x: "22vw", y: "46vh", scale: 0.1, rotate: 7 }, { x: "1vw", y: "3vh", scale: 0.94, rotate: -2.5, ease: "power3.out", duration: 0.32 }, 0)
-        .fromTo(img, { opacity: 0 }, { opacity: 1, ease: "power1.out", duration: 0.12 }, 0.02)
-        .to(jet, { x: "-2vw", y: "1vh", scale: 1.04, rotate: -4, ease: "none", duration: 0.3 }, 0.32)
-        .fromTo(glint, { xPercent: -100 }, { xPercent: 150, ease: "sine.inOut", duration: 0.26 }, 0.34)
-        .to(jet, { x: "-175vw", y: "-85vh", scale: 2.6, rotate: -12, ease: "power3.in", duration: 0.38 }, 0.62)
-        .to(blur, { opacity: 1, ease: "power2.in", duration: 0.14 }, 0.66)
-        .to(img, { opacity: 0, ease: "power2.in", duration: 0.12 }, 0.72)
-        .to(flare, { keyframes: { opacity: [0, 0.65, 0] }, ease: "none", duration: 0.16 }, 0.72)
-        .to(stage, { keyframes: { x: [0, -7, 5, -4, 2, 0], y: [0, 4, -5, 3, -1, 0] }, ease: "none", duration: 0.12 }, 0.76)
+        .fromTo(jet, { opacity: 0, scale: 0.8, y: "15vh" }, { opacity: 1, scale: 1, y: "0vh", ease: "power2.out", duration: 0.35 }, 0)
+        .to(jet, { opacity: 0.95, scale: 1.03, ease: "none", duration: 0.3 }, 0.35)
+        .to(stage, { keyframes: { x: [0, -2, 2, -1, 0], y: [0, 1, -1, 0] }, ease: "none", duration: 0.12 }, 0.76)
         .fromTo(fg, { y: "40vh" }, { y: "-25vh", ease: "none", duration: 1 }, 0)
         .to(left, { x: "-50vw", ease: IN, duration: 0.3 }, 0.7)
         .to(right, { x: "50vw", ease: IN, duration: 0.3 }, 0.7)
@@ -113,20 +114,23 @@ export default function FeaturesJetFlyby({
 
           <div
             ref={jetRef}
-            style={{ margin: "calc(var(--jw) * -0.1728) 0 0 calc(var(--jw) / -2)" } as CSSProperties}
-            className="absolute top-1/2 left-1/2 z-[1] w-[var(--jw)] [--jw:104vw] will-change-transform md:[--jw:78vw]"
+            className="absolute top-1/2 left-1/2 z-[1] w-full max-w-5xl -translate-x-1/2 -translate-y-1/2 px-4 will-change-transform md:px-8"
           >
-            <img
-              ref={imgRef}
-              src={localMediaSrc(imageSrc)}
-              alt={imageAlt}
-              loading="lazy"
-              decoding="async"
-              className="block h-auto w-full drop-shadow-[0_3vw_4vw_color-mix(in_srgb,var(--sky-7)_25%,transparent)]"
-            />
-            <img ref={blurRef} src={localMediaSrc(blurImageSrc)} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full opacity-0" />
-            <div aria-hidden="true" style={{ mask: jetMask, WebkitMask: jetMask }} className="pointer-events-none absolute inset-0 overflow-hidden">
-              <div ref={glintRef} style={{ backgroundImage: GLINT, transform: "translateX(-100%)" }} className="absolute top-[-20%] bottom-[-20%] left-0 w-[70%] mix-blend-screen will-change-transform" />
+            <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 lg:gap-8">
+              {activeLogos.map((logo, i) => (
+                <div
+                  key={logo.id ?? i}
+                  className="group relative flex h-24 w-[calc(50%-0.75rem)] items-center justify-center rounded-[var(--radius-card,18px)] border border-white/10 bg-black/20 p-4 backdrop-blur-md transition-all duration-300 hover:border-white/25 hover:bg-black/30 sm:h-28 sm:w-[calc(33.333%-1rem)] lg:h-32 lg:w-[calc(25%-1.5rem)]"
+                >
+                  <img
+                    src={localMediaSrc(logo.imageSrc)}
+                    alt={logo.imageAlt}
+                    loading="lazy"
+                    decoding="async"
+                    className="max-h-full max-w-full object-contain filter drop-shadow opacity-90 transition-opacity duration-300 group-hover:opacity-100"
+                  />
+                </div>
+              ))}
             </div>
           </div>
 
@@ -138,15 +142,13 @@ export default function FeaturesJetFlyby({
             </div>
           </div>
 
-          <div ref={flareRef} aria-hidden="true" style={{ backgroundImage: FLARE }} className="pointer-events-none absolute inset-0 z-[2] opacity-0" />
-
-          <div className="absolute inset-0 z-[3] px-[var(--gutter)]">
+          <div className="absolute inset-0 z-[3] px-[var(--gutter)] pointer-events-none">
             <div className="absolute inset-x-[var(--gutter)] top-[15.5vh] flex items-start justify-end">
               <div ref={rightRef} className="absolute top-[46vh] right-0">
                 <SplitReveal text={titleEnd} mode="chars" as="h2" className="text-right text-[length:var(--text-h1)] font-[200] leading-none tracking-[0.05em] whitespace-nowrap uppercase" delay={0} show={titlesOn} />
               </div>
             </div>
-            <div ref={botRef} className="absolute inset-x-[var(--gutter)] bottom-[7vh] flex flex-col items-start gap-[22px] md:flex-row md:items-end md:justify-between md:gap-0">
+            <div ref={botRef} className="absolute inset-x-[var(--gutter)] bottom-[7vh] flex flex-col items-start gap-[22px] md:flex-row md:items-end md:justify-between md:gap-0 pointer-events-auto">
               <BlurReveal as="h3" y={0} blurAmount={14} duration={1} ease={EASE_OUT} show={botOn} className="text-[length:var(--text-body-lg)] leading-[1.5] tracking-[var(--lead-tracking)] uppercase">
                 {subLines.map((line, i) => (
                   <div key={i}>{line}</div>
