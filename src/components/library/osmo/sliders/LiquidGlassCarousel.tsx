@@ -756,7 +756,7 @@ export default function LiquidGlassCarousel({
   useEffect(() => {
     const el = captionRef.current;
     if (!el || !canvasOn) return;
-    const tween = gsap.fromTo(el, { yPercent: 20, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.6, ease: "power2.out" });
+    const tween = gsap.fromTo(el, { yPercent: 20, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.8, ease: "power2.out" });
     return () => {
       tween.kill();
     };
@@ -817,7 +817,7 @@ export default function LiquidGlassCarousel({
       {canvasOn && current && (
         <>
           <div ref={captionRef} aria-live="polite" className="pointer-events-none absolute left-1/2 top-[10%] sm:top-[12%] -translate-x-1/2 px-4 text-center z-10 w-full max-w-2xl">
-            <p className="text-[length:var(--text-label)] tracking-[0.3em] text-[#0F1B2F]/60 uppercase mb-2">Liquid Glass Lens</p>
+            <p className="text-[length:var(--text-label)] tracking-[0.3em] text-[#0F1B2F]/60 uppercase mb-2">Fleet &amp; Interior</p>
             <h3 className="text-[length:var(--text-h3)] font-[250] leading-none tracking-[0.05em] uppercase text-[#0F1B2F]">{current.title}</h3>
             {current.subtitle && <p className="mt-2 text-[length:var(--text-body-lg)] tracking-[var(--lead-tracking)] text-[#0F1B2F]/75 uppercase">{current.subtitle}</p>}
           </div>
