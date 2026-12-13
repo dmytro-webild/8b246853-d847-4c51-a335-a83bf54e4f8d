@@ -13,7 +13,7 @@ const OUT = CustomEase.create("aviation-out", "0.25,1,0.5,1");
 
 const media = "https://storage.googleapis.com/webild/default/templates/private-jets";
 
-type FleetItem = { title: string; tag: string; description: string; meta: string; imageSrc: string; imageAlt: string; focus?: string; href?: string };
+type FleetItem = { title: string; tag: string; description: string; meta: string; imageSrc: string; imageAlt: string; focus?: string; href?: string; linkText?: string };
 
 type ProductFleetBentoCardsProps = {
   label?: string;
@@ -97,7 +97,7 @@ export default function ProductFleetBentoCards({
                 <p className="col-start-1 mb-[4px] rounded-full bg-[color-mix(in_srgb,var(--deep-foreground)_20%,transparent)] px-[11px] py-[5px] text-[length:var(--text-chip)] leading-[1.2] text-deep-foreground">{item.tag}</p>
                 <p className="col-start-1 text-[length:var(--text-card-body)] leading-[1.3] text-deep-foreground">{item.description}</p>
                 <p className="col-start-1 text-[length:var(--text-card-meta)] text-[color-mix(in_srgb,var(--deep-foreground)_70%,transparent)]">{item.meta}</p>
-                <a href={item.href ?? "#"} aria-label={`Explore the ${item.title}`} className="col-start-2 row-span-3 row-start-1 grid size-[36px] place-items-center self-end rounded-full bg-[color-mix(in_srgb,var(--deep-foreground)_18%,transparent)] text-deep-foreground transition-colors duration-300 group-hover:bg-deep-foreground group-hover:text-deep">
+                <a href={item.href ?? "#"} aria-label={item.linkText ?? `Explore ${item.title}`} className="col-start-2 row-span-3 row-start-1 grid size-[36px] place-items-center self-end rounded-full bg-[color-mix(in_srgb,var(--deep-foreground)_18%,transparent)] text-deep-foreground transition-colors duration-300 group-hover:bg-deep-foreground group-hover:text-deep">
                   <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
                     <path d="M5 12h13m-5-6 6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
