@@ -25,15 +25,15 @@ type FeaturesSupportPhotoCardsProps = {
 const MEDIA = "https://storage.googleapis.com/webild/default/templates/private-jets";
 
 export default function FeaturesSupportPhotoCards({
-  label = "Customer support",
-  note = "Wherever you land",
-  title = "Never far from home",
-  description = "Technicians, parts and engineers on call around the clock, so an aircraft on the other side of the world is looked after as if it never left Savannah.",
+  label = "Notre équipe",
+  note = "Une division de Maplestone",
+  title = "Derrière chaque porte",
+  description = "Une équipe serrée, un seul interlocuteur. Vous parlez directement aux gens qui analysent votre immeuble, bâtissent votre stratégie et suivent les résultats.",
   items = [
-    { tag: "On the way", title: "Field teams", description: "Flown to your aircraft, wherever it is.", imageSrc: `${MEDIA}/support-1.webp`, imageAlt: "A field team walking to an aircraft", focus: "50% 40%" },
-    { tag: "Worldwide", title: "Service centres", description: "Company-owned, on every continent.", imageSrc: `${MEDIA}/support-2.webp`, imageAlt: "A business jet in a bright service hangar", focus: "72% 50%" },
-    { tag: "24 / 7", title: "Technical operations", description: "Engineers on call, day and night.", imageSrc: `${MEDIA}/support-3.webp`, imageAlt: "A technician walking an owner through a service report", focus: "45% 50%" },
-    { tag: "In service", title: "A global fleet", description: "Thousands of aircraft flying today.", imageSrc: `${MEDIA}/support-4.webp`, imageAlt: "A row of business jets on an apron below snowy mountains", focus: "50% 60%" },
+    { tag: "[RÔLE]", title: "Marc-André Pilon", description: "Direction et stratégie", imageSrc: `${MEDIA}/support-1.webp`, imageAlt: "Marc-André Pilon - Direction et stratégie", focus: "50% 40%" },
+    { tag: "[RÔLE]", title: "Jacob Fradette", description: "Relations avec les partenaires", imageSrc: `${MEDIA}/support-2.webp`, imageAlt: "Jacob Fradette - Relations avec les partenaires", focus: "72% 50%" },
+    { tag: "[RÔLE]", title: "Jean-Sebastien Bergeron", description: "Financement et points SCHL", imageSrc: `${MEDIA}/support-3.webp`, imageAlt: "Jean-Sebastien Bergeron - Financement et points SCHL", focus: "45% 50%" },
+    { tag: "[RÔLE]", title: "Benjamin Bourdeau", description: "Direction", imageSrc: `${MEDIA}/support-4.webp`, imageAlt: "Benjamin Bourdeau - Direction", focus: "50% 60%" },
   ],
   className = "",
 }: FeaturesSupportPhotoCardsProps) {

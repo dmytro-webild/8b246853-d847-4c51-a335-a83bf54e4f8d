@@ -10,13 +10,13 @@ type FooterMarkColumnsBarProps = {
 };
 
 export default function FooterMarkColumnsBar({
-  brand = "Altavento",
+  brand = "SUBCO",
   columns = [
-    { title: "Aircraft", items: ["V800", "V700", "V600", "V500", "V400", "V300"].map((text) => ({ text, href: "#fleet" })) },
-    { title: "Company", items: ["Our story", "Customer support", "Sustainability", "Careers", "News"].map((text) => ({ text, href: "#support" })) },
-    { title: "Contact", items: [{ text: "Savannah, Georgia", href: "#contact" }, { text: "Contact us", href: "#contact" }] },
+    { title: "Profils", items: ["Portefeuilles", "100 à 250 portes", "50 à 99 portes", "25 à 49 portes", "10 à 24 portes", "Gestionnaires"].map((text) => ({ text, href: "#fleet" })) },
+    { title: "Subco", items: ["À propos", "Notre équipe", "Notre démarche", "Partenaires", "Stratégies"].map((text) => ({ text, href: "#support" })) },
+    { title: "Contact", items: [{ text: "Québec, Canada", href: "#contact" }, { text: "Nous joindre", href: "#contact" }] },
   ],
-  legal = "© Altavento concept",
+  legal = "© SUBCO",
   credit = "Design by Webild",
   className = "",
 }: FooterMarkColumnsBarProps) {

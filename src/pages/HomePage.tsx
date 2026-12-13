@@ -245,7 +245,7 @@ export default function HomePage() {
               meta: "Un partenaire pour tous vos immeubles",
               linkText: "Parlons de vos immeubles",
               imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/fleet-6.webp",
-              imageAlt: "Altavento V300 over open water",
+              imageAlt: "Gestion d'immeubles locatifs",
               focus: "62% 50%",
               href: "#contact"
             }
@@ -286,35 +286,35 @@ export default function HomePage() {
           description="Une équipe serrée, un seul interlocuteur. Vous parlez directement aux gens qui analysent votre immeuble, bâtissent votre stratégie et suivent les résultats."
           items={[
             {
-              tag: "On the way",
-              title: "Field teams",
-              description: "Flown to your aircraft, wherever it is.",
+              tag: "[RÔLE]",
+              title: "Marc-André Pilon",
+              description: "Direction et stratégie",
               imageSrc: "https://img.b2bpic.net/free-photo/male-real-estate-agent-doing-business-showing-house-potential-buying-couple_23-2150164709.jpg",
-              imageAlt: "Male real estate agent doing business and showing house to potential buying couple",
+              imageAlt: "Marc-André Pilon - Direction et stratégie",
               focus: "50% 40%"
             },
             {
-              tag: "Worldwide",
-              title: "Service centres",
-              description: "Company-owned, on every continent.",
+              tag: "[RÔLE]",
+              title: "Jacob Fradette",
+              description: "Relations avec les partenaires",
               imageSrc: "https://img.b2bpic.net/free-photo/group-engineers-discussing-project_23-2147704206.jpg",
-              imageAlt: "Group of engineers discussing project",
+              imageAlt: "Jacob Fradette - Relations avec les partenaires",
               focus: "72% 50%"
             },
             {
-              tag: "24 / 7",
-              title: "Technical operations",
-              description: "Engineers on call, day and night.",
+              tag: "[RÔLE]",
+              title: "Jean-Sebastien Bergeron",
+              description: "Financement et points SCHL",
               imageSrc: "https://img.b2bpic.net/free-photo/nobody-office-lobby-with-wooden-bench_1262-3579.jpg",
-              imageAlt: "Nobody in office lobby with wooden bench",
+              imageAlt: "Jean-Sebastien Bergeron - Financement et points SCHL",
               focus: "45% 50%"
             },
             {
-              tag: "In service",
-              title: "A global fleet",
-              description: "Thousands of aircraft flying today.",
+              tag: "[RÔLE]",
+              title: "Benjamin Bourdeau",
+              description: "Direction",
               imageSrc: "https://img.b2bpic.net/free-photo/female-realtor-handshaking-couple-congratulate-them-their-new-house_23-2148895484.jpg",
-              imageAlt: "Female realtor handshaking couple to congratulate them on their new house",
+              imageAlt: "Benjamin Bourdeau - Direction",
               focus: "50% 60%"
             }
           ]}
@@ -323,10 +323,14 @@ export default function HomePage() {
 
       <div id="contact" data-webild-section="ContactOvalSkyForm" data-webild-section-id="ContactOvalSkyForm-1" data-section="contact" data-bg="--background" data-bg-edge="hard" data-nav-tone="light">
         <ContactOvalSkyForm
-          label="Private enquiries"
-          title="Begin the journey"
-          description="Tell us where you would like to go. A member of our sales team replies personally, in confidence."
-          buttonText="Send enquiry"
+          label="Nous joindre"
+          title="Parlons de votre immeuble"
+          description="Parlez-nous un peu de votre immeuble. Un membre de notre équipe vous rappelle personnellement, en toute confidentialité."
+          nameLabel="Nom complet"
+          emailLabel="Courriel"
+          fromLabel="Téléphone"
+          toLabel="Nombre de portes"
+          buttonText="Envoyer ma demande"
           skySrc="https://storage.googleapis.com/webild/default/templates/private-jets/sky.jpg"
           cloudsSrc="https://storage.googleapis.com/webild/default/templates/private-jets/clouds.webp"
         />

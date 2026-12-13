@@ -43,58 +43,58 @@ export default function Layout() {
       </main>
       <footer data-webild-section="Footer" data-section="footer">
         <FooterMarkColumnsBar
-          brand="Altavento"
+          brand="SUBCO"
           columns={[
             {
-              title: "Aircraft",
+              title: "Profils",
               items: [
                 {
-                  text: "V800",
+                  text: "Portefeuilles",
                   href: "#fleet"
                 },
                 {
-                  text: "V700",
+                  text: "100 à 250 portes",
                   href: "#fleet"
                 },
                 {
-                  text: "V600",
+                  text: "50 à 99 portes",
                   href: "#fleet"
                 },
                 {
-                  text: "V500",
+                  text: "25 à 49 portes",
                   href: "#fleet"
                 },
                 {
-                  text: "V400",
+                  text: "10 à 24 portes",
                   href: "#fleet"
                 },
                 {
-                  text: "V300",
+                  text: "Gestionnaires",
                   href: "#fleet"
                 }
               ]
             },
             {
-              title: "Company",
+              title: "Subco",
               items: [
                 {
-                  text: "Our story",
+                  text: "À propos",
                   href: "#support"
                 },
                 {
-                  text: "Customer support",
+                  text: "Notre équipe",
                   href: "#support"
                 },
                 {
-                  text: "Sustainability",
+                  text: "Notre démarche",
                   href: "#support"
                 },
                 {
-                  text: "Careers",
+                  text: "Partenaires",
                   href: "#support"
                 },
                 {
-                  text: "News",
+                  text: "Stratégies",
                   href: "#support"
                 }
               ]
@@ -103,17 +103,17 @@ export default function Layout() {
               title: "Contact",
               items: [
                 {
-                  text: "Savannah, Georgia",
+                  text: "Québec, Canada",
                   href: "#contact"
                 },
                 {
-                  text: "Contact us",
+                  text: "Nous joindre",
                   href: "#contact"
                 }
               ]
             }
           ]}
-          legal="© Altavento concept"
+          legal="© SUBCO"
           credit="Design by Webild"
         />
       </footer>
