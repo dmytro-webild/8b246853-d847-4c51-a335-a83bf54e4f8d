@@ -40,8 +40,8 @@ export default function HomePage() {
 
         <div id="flight" data-webild-section="FeaturesJetFlyby" data-webild-section-id="FeaturesJetFlyby-1" data-section="features">
           <FeaturesJetFlyby
-            sloganLine1="UNE RELATION"
-            sloganLine2="QUI RAPPORTE."
+            sloganLine1="COMMENÇONS NOTRE RELATION"
+            sloganLine2="EN CRÉANT DE LA VALEUR"
           />
         </div>
 

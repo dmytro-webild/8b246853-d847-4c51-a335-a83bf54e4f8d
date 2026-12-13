@@ -27,8 +27,8 @@ export default function FeaturesJetFlyby({
   titleEnd,
   className = "",
 }: FeaturesJetFlybyProps) {
-  const line1Text = sloganLine1 || titleStart || "ENGINEERED FOR";
-  const line2Text = sloganLine2 || titleEnd || "UNLIMITED HORIZONS";
+  const line1Text = sloganLine1 || titleStart || "COMMENÇONS NOTRE RELATION";
+  const line2Text = sloganLine2 || titleEnd || "EN CRÉANT DE LA VALEUR";
   const rootRef = useRef<HTMLElement>(null);
   const areaRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -92,7 +92,7 @@ export default function FeaturesJetFlyby({
             className="absolute inset-0 z-10 flex flex-col items-center justify-center px-6 text-center pointer-events-none"
             style={{ "--reveal-pct": "0%" } as React.CSSProperties}
           >
-            <h2 className="flex flex-col items-center gap-2 text-[length:clamp(2.5rem,8vw,6.5rem)] font-[200] leading-tight tracking-[0.05em] uppercase text-[#0F1B2F]">
+            <h2 className="flex flex-col items-center gap-2 text-[length:clamp(1.1rem,5vw,5.8rem)] font-[200] leading-tight tracking-[0.03em] sm:tracking-[0.05em] uppercase text-[#0F1B2F] max-w-full px-4">
               <div
                 ref={line1Ref}
                 className="inline-block whitespace-nowrap will-change-transform bg-[linear-gradient(90deg,#0F1B2F_0%,#0F1B2F_calc(var(--reveal-pct)-15%),color-mix(in_srgb,#0F1B2F_18%,transparent)_calc(var(--reveal-pct)+10%))] bg-clip-text text-transparent"
