@@ -5,10 +5,11 @@ import gsap from "gsap";
 import * as THREE from "three";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { localMediaSrc } from "@/components/kit/mediaSrc";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-interface LiquidGlassItem {
+export interface LiquidGlassItem {
   image: string;
   title: string;
   subtitle?: string;
@@ -16,7 +17,7 @@ interface LiquidGlassItem {
   href?: string;
 }
 
-interface LiquidGlassCarouselProps {
+export interface LiquidGlassCarouselProps {
   items?: LiquidGlassItem[];
   wheel?: "horizontal" | "all" | "off";
   lensColor?: string;
@@ -24,13 +25,48 @@ interface LiquidGlassCarouselProps {
 }
 
 const defaultItems: LiquidGlassItem[] = [
-  { image: "https://images.pexels.com/photos/31783554/pexels-photo-31783554.jpeg?auto=compress&cs=tinysrgb&w=1200", title: "Northbound", subtitle: "Fjord Route Field Guide" },
-  { image: "https://images.pexels.com/photos/8112139/pexels-photo-8112139.jpeg?auto=compress&cs=tinysrgb&w=800", title: "Field Notes", subtitle: "Moving Weather Study" },
-  { image: "https://images.pexels.com/photos/35899861/pexels-photo-35899861.jpeg?auto=compress&cs=tinysrgb&w=1200", title: "Granite", subtitle: "Vertical Face Record" },
-  { image: "https://images.pexels.com/photos/6684785/pexels-photo-6684785.jpeg?auto=compress&cs=tinysrgb&w=1200", title: "Long Road", subtitle: "Horizon Line Journal" },
-  { image: "https://images.pexels.com/photos/18087454/pexels-photo-18087454.jpeg?auto=compress&cs=tinysrgb&w=800", title: "Shoreline", subtitle: "Dusk Coast Editorial" },
-  { image: "https://images.pexels.com/photos/8112139/pexels-photo-8112139.jpeg?auto=compress&cs=tinysrgb&w=1200", title: "Whiteout", subtitle: "Summit Approach Set" },
-  { image: "https://images.pexels.com/photos/6388466/pexels-photo-6388466.jpeg?auto=compress&cs=tinysrgb&w=1200", title: "Still Water", subtitle: "Ridge Reflection" },
+  {
+    image: "https://storage.googleapis.com/webild/default/templates/private-jets/fleet-1.webp",
+    title: "Altavento V800",
+    subtitle: "Ultra-long-range · 8,200 nm · Mach 0.90",
+    alt: "Altavento V800 over emerald water",
+  },
+  {
+    image: "https://storage.googleapis.com/webild/default/templates/private-jets/fleet-2.webp",
+    title: "Altavento V700",
+    subtitle: "Spacious Cabin · Panoramic Windows",
+    alt: "Altavento V700 over a braided river",
+  },
+  {
+    image: "https://storage.googleapis.com/webild/default/templates/private-jets/zone-club.webp",
+    title: "Club Suite",
+    subtitle: "Hand-Stitched Ivory Leather Interior",
+    alt: "Four ivory leather club seats by oval windows",
+  },
+  {
+    image: "https://storage.googleapis.com/webild/default/templates/private-jets/zone-dining.webp",
+    title: "Dining & Conference",
+    subtitle: "Full Dining Table for Six at Altitude",
+    alt: "Walnut dining table set for six",
+  },
+  {
+    image: "https://storage.googleapis.com/webild/default/templates/private-jets/zone-suite.webp",
+    title: "Principal Suite",
+    subtitle: "Private Stateroom with En-Suite Shower",
+    alt: "Principal stateroom with full bed",
+  },
+  {
+    image: "https://storage.googleapis.com/webild/default/templates/private-jets/fleet-3.webp",
+    title: "Altavento V600",
+    subtitle: "Large Cabin · 6,600 nm Range",
+    alt: "Altavento V600 over rippled sand flats",
+  },
+  {
+    image: "https://storage.googleapis.com/webild/default/templates/private-jets/fleet-5.webp",
+    title: "Altavento V400",
+    subtitle: "Super-Midsize · High-Speed Cruise",
+    alt: "Altavento V400 over a mountain range",
+  },
 ];
 
 const vertexShader = `
@@ -173,10 +209,15 @@ const backgroundOf = (element: HTMLElement) => {
     if (color && color !== "transparent" && color !== "rgba(0, 0, 0, 0)") return color;
     node = node.parentElement;
   }
-  return "#ffffff";
+  return "#040f22";
 };
 
-const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensColor, className }: LiquidGlassCarouselProps) => {
+export default function LiquidGlassCarousel({
+  items = defaultItems,
+  wheel = "horizontal",
+  lensColor = "#4d8dca",
+  className,
+}: LiquidGlassCarouselProps) {
   const wrapperRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const captionRef = useRef<HTMLDivElement>(null);
@@ -232,7 +273,7 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
       }
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(W, H, false);
-      renderer.setClearColor(toColor(backgroundOf(wrapper), "#ffffff"), 1);
+      renderer.setClearColor(toColor(backgroundOf(wrapper), "#040f22"), 1);
       const scene = new THREE.Scene();
       const camera = new THREE.OrthographicCamera(-W / 2, W / 2, H / 2, -H / 2, -100, 100);
       camera.position.z = 10;
@@ -308,7 +349,8 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
       let lastCenter = -1;
 
       items.forEach((item, i) => {
-        loader.load(item.image, (tex) => {
+        const resolvedSrc = localMediaSrc(item.image);
+        loader.load(resolvedSrc, (tex) => {
           if (disposed) {
             tex.dispose();
             return;
@@ -387,7 +429,7 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
         uRimTangential: { value: 0.3 },
         uRimFreq1: { value: 2 },
         uRimFreq2: { value: 1 },
-        uBlueColor: { value: toColor(ringColor || "#009dff", "#009dff") },
+        uBlueColor: { value: toColor(ringColor || "#4d8dca", "#4d8dca") },
         uRimLine: { value: 1 },
         uRimLinePos: { value: 0.488 },
         uRimLineWidth: { value: 0.003 },
@@ -400,7 +442,7 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
       lensScene.add(lensQuad);
 
       const applyLook = () => {
-        renderer.setClearColor(toColor(backgroundOf(wrapper), "#ffffff"), 1);
+        renderer.setClearColor(toColor(backgroundOf(wrapper), "#040f22"), 1);
         const current = sourceIndex(scroll);
         measurePanel();
         recomputeTotal();
@@ -710,7 +752,7 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
   return (
     <section
       ref={wrapperRef}
-      className={cn("relative flex min-h-svh items-center justify-center overflow-clip bg-background text-foreground", className)}
+      className={cn("relative flex h-[80vh] min-h-[600px] w-full items-center justify-center overflow-hidden bg-night text-deep-foreground", className)}
     >
       <canvas
         ref={canvasRef}
@@ -726,10 +768,10 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
         {items.map((item, i) => {
           const body = (
             <>
-              <img src={item.image} alt={item.alt ?? item.title} crossOrigin="anonymous" draggable={false} className="block h-[35svh] w-auto object-cover" />
-              <div className="mt-3">
-                <p className="text-base leading-tight">{item.title}</p>
-                {item.subtitle && <p className="text-base leading-tight opacity-60">{item.subtitle}</p>}
+              <img src={localMediaSrc(item.image)} alt={item.alt ?? item.title} crossOrigin="anonymous" draggable={false} className="block h-[35svh] w-auto object-cover rounded-[var(--radius-card)]" />
+              <div className="mt-3 text-center">
+                <p className="text-[length:var(--text-card-title)] font-[250] tracking-[0.05em] uppercase">{item.title}</p>
+                {item.subtitle && <p className="text-[length:var(--text-label)] tracking-[0.2em] text-soft uppercase mt-1">{item.subtitle}</p>}
               </div>
             </>
           );
@@ -759,31 +801,38 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
       </div>
       {canvasOn && current && (
         <>
-          <div ref={captionRef} aria-live="polite" className="pointer-events-none absolute left-1/2 top-[15%] -translate-x-1/2 px-4 text-center">
-            <p className="text-base leading-tight">{current.title}</p>
-            {current.subtitle && <p className="text-base leading-tight opacity-60">{current.subtitle}</p>}
+          <div ref={captionRef} aria-live="polite" className="pointer-events-none absolute left-1/2 top-[10%] sm:top-[12%] -translate-x-1/2 px-4 text-center z-10 w-full max-w-2xl">
+            <p className="text-[length:var(--text-label)] tracking-[0.3em] text-soft uppercase mb-2">Liquid Glass Lens</p>
+            <h3 className="text-[length:var(--text-h3)] font-[250] leading-none tracking-[0.05em] uppercase text-deep-foreground">{current.title}</h3>
+            {current.subtitle && <p className="mt-2 text-[length:var(--text-body-lg)] tracking-[var(--lead-tracking)] text-soft uppercase">{current.subtitle}</p>}
           </div>
-          <div className="absolute bottom-[12%] left-1/2 flex -translate-x-1/2 items-center gap-[0.75em]">
-            <button type="button" aria-label="Previous slide" onClick={() => goRef.current(-1)} className="group/ctrl -scale-x-100 cursor-pointer rounded-full">
-              <div className="relative flex h-[3em] w-[3em] flex-none items-center justify-center rounded-full bg-muted text-foreground transition-transform duration-300 ease-[ease] group-hover/ctrl:-translate-y-[0.25em]">
-                <svg viewBox="0 0 18 18" fill="none" aria-hidden className="w-[40%]">
-                  <path d="M2 9h13M10 4l5 5-5 5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </div>
+          <div className="absolute bottom-[8%] sm:bottom-[10%] left-1/2 flex -translate-x-1/2 items-center gap-4 z-10">
+            <button
+              type="button"
+              aria-label="Previous slide"
+              onClick={() => goRef.current(-1)}
+              className="group/ctrl cursor-pointer rounded-full border border-white/15 bg-black/40 backdrop-blur-md p-3 text-white transition-all duration-300 hover:border-white/40 hover:bg-black/60 active:scale-95"
+            >
+              <svg viewBox="0 0 18 18" fill="none" aria-hidden className="w-5 h-5 -scale-x-100">
+                <path d="M2 9h13M10 4l5 5-5 5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
             </button>
-            <p className="min-w-[4em] text-center text-base tabular-nums">{`${String(active + 1).padStart(2, "0")}/${String(items.length).padStart(2, "0")}`}</p>
-            <button type="button" aria-label="Next slide" onClick={() => goRef.current(1)} className="group/ctrl cursor-pointer rounded-full">
-              <div className="relative flex h-[3em] w-[3em] flex-none items-center justify-center rounded-full bg-foreground text-background transition-transform duration-300 ease-[ease] group-hover/ctrl:-translate-y-[0.25em]">
-                <svg viewBox="0 0 18 18" fill="none" aria-hidden className="w-[40%]">
-                  <path d="M2 9h13M10 4l5 5-5 5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </div>
+            <p className="min-w-[5em] text-center text-[length:var(--text-body-lg)] tracking-[0.2em] uppercase font-mono tabular-nums text-soft">
+              {`${String(active + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}`}
+            </p>
+            <button
+              type="button"
+              aria-label="Next slide"
+              onClick={() => goRef.current(1)}
+              className="group/ctrl cursor-pointer rounded-full border border-white/15 bg-black/40 backdrop-blur-md p-3 text-white transition-all duration-300 hover:border-white/40 hover:bg-black/60 active:scale-95"
+            >
+              <svg viewBox="0 0 18 18" fill="none" aria-hidden className="w-5 h-5">
+                <path d="M2 9h13M10 4l5 5-5 5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
             </button>
           </div>
         </>
       )}
     </section>
   );
-};
-
-export default LiquidGlassCarousel;
+}
