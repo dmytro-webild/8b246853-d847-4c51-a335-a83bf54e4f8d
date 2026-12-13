@@ -40,8 +40,8 @@ export default function HomePage() {
 
         <div id="flight" data-webild-section="FeaturesJetFlyby" data-webild-section-id="FeaturesJetFlyby-1" data-section="features">
           <FeaturesJetFlyby
-            sloganLine1="COMMENÇONS NOTRE RELATION"
-            sloganLine2="EN CRÉANT DE LA VALEUR"
+            sloganLine1="VOUS POSSÉDEZ."
+            sloganLine2="ON VALORISE."
             subtitle="The V700, ultra-long-range"
             specs={[
               {
