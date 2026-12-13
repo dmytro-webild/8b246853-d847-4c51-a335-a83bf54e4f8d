@@ -142,33 +142,33 @@ export default function HomePage() {
           items={[
             {
               number: "01",
-              note: "Seats 4",
-              title: "Club suite",
-              description: "Four club seats face each other at the front of the cabin, the place to work, talk or watch the sky go by.",
+              note: "Diagnostic",
+              title: "Analyse du bâtiment",
+              description: "On fait le portrait complet de votre immeuble : consommation, équipements, financement. Vous savez exactement où se cache la valeur.",
               imageSrc: "https://img.b2bpic.net/free-photo/coworkers-office-with-architecture-plans-computer_329181-12026.jpg",
               imageAlt: "Coworkers at office with architecture plans and a computer"
             },
             {
               number: "02",
-              note: "Seats 6",
-              title: "Dining & conference",
-              description: "A full dining table for six that sets for dinner at altitude or clears for a meeting over the Atlantic.",
+              note: "Aides",
+              title: "Subventions",
+              description: "On repère les programmes en efficacité énergétique auxquels votre immeuble a droit, et on vous accompagne dans les demandes.",
               imageSrc: "https://img.b2bpic.net/free-photo/building-pattern_74190-2716.jpg",
               imageAlt: "Building pattern"
             },
             {
               number: "03",
-              note: "Seats 3 · sleeps 2",
-              title: "Entertainment suite",
-              description: "A long divan, a large screen and room to stretch out; it makes up into a bed for the night.",
+              note: "SCHL",
+              title: "Points APH Select",
+              description: "On vise les points d'optimisation du programme APH Select de la SCHL. Plus de points, de meilleures conditions de financement.",
               imageSrc: "https://img.b2bpic.net/free-photo/front-view-people-working-together_23-2150290084.jpg",
               imageAlt: "Front view people working together"
             },
             {
               number: "04",
-              note: "Sleeps 2",
-              title: "Principal suite",
-              description: "A private stateroom at the rear with a full bed and its own shower, so you land rested.",
+              note: "Travaux",
+              title: "Systèmes haute efficacité",
+              description: "Des thermopompes haute efficacité admissibles aux subventions, installées par des entrepreneurs qualifiés. On coordonne, vous voyez la valeur monter.",
               imageSrc: "https://img.b2bpic.net/free-photo/close-up-feet-getting-warm-near-heater_23-2149308974.jpg",
               imageAlt: "Close up feet getting warm near heater"
             }
@@ -178,66 +178,72 @@ export default function HomePage() {
 
       <div id="fleet" data-webild-section="ProductFleetBentoCards" data-webild-section-id="ProductFleetBentoCards-1" data-section="product" data-bg="--deep">
         <ProductFleetBentoCards
-          label="The fleet"
-          count="06 aircraft"
-          title="Sky leaders"
-          description="Six aircraft, one family. Built on the same technology and the same cabin language, so whichever you choose, it already feels familiar."
+          label="Les immeubles"
+          count="06 profils"
+          title="Trouvez votre profil"
+          description="Un immeuble de 10 portes ou un portefeuille complet : la démarche s'adapte à votre réalité. Trouvez votre profil et parlons de votre immeuble."
           items={[
             {
-              title: "V800",
-              tag: "Ultra-long-range",
-              description: "The world's longest-range business jet.",
-              meta: "Range 8,200 nm · High-speed cruise Mach 0.90",
+              title: "Portefeuilles",
+              tag: "Plusieurs immeubles",
+              description: "Une stratégie d'ensemble pour tout votre portefeuille.",
+              meta: "Analyse immeuble par immeuble · Un seul interlocuteur",
+              linkText: "Parlons de votre portefeuille",
               imageSrc: "https://img.b2bpic.net/free-photo/exterior-building-residential-area_23-2147694690.jpg",
               imageAlt: "Exterior of building residential area",
               focus: "48% 50%",
               href: "#contact"
             },
             {
-              title: "V700",
-              tag: "Ultra-long-range",
-              description: "Business aviation's most spacious cabin.",
-              meta: "Range 7,750 nm · High-speed cruise Mach 0.90",
+              title: "100 à 250 portes",
+              tag: "Grand immeuble",
+              description: "Là où chaque optimisation pèse le plus.",
+              meta: "Subventions · Points SCHL · Haute efficacité",
+              linkText: "Parlons de votre immeuble",
               imageSrc: "https://img.b2bpic.net/free-photo/businessman-white-helmet-near-solar-battery_1157-35701.jpg",
               imageAlt: "Businessman in a white helmet near solar battery",
               focus: "58% 50%",
               href: "#contact"
             },
             {
-              title: "V600",
-              tag: "Large cabin",
-              description: "Award-winning style and technology.",
-              meta: "Range 6,600 nm · High-speed cruise Mach 0.90",
+              title: "50 à 99 portes",
+              tag: "Moyen-grand",
+              description: "Un plan clair, logement par logement.",
+              meta: "Subventions · Points SCHL · Haute efficacité",
+              linkText: "Parlons de votre immeuble",
               imageSrc: "https://img.b2bpic.net/free-photo/man-using-smartphone-his-automated-home_23-2149036892.jpg",
               imageAlt: "Man using a smartphone in his automated home",
               focus: "46% 50%",
               href: "#contact"
             },
             {
-              title: "V500",
-              tag: "Large cabin",
-              description: "Next-generation performance and efficiency.",
-              meta: "Range 5,300 nm · High-speed cruise Mach 0.90",
+              title: "25 à 49 portes",
+              tag: "Moyen",
+              description: "On coordonne, vous suivez les résultats.",
+              meta: "Subventions · Points SCHL · Haute efficacité",
+              linkText: "Parlons de votre immeuble",
               imageSrc: "https://img.b2bpic.net/free-photo/businesswoman-siting-front-laptop-looking-blueprint-office_23-2148182952.jpg",
               imageAlt: "Businesswoman siting in front of laptop looking at blueprint at office",
               focus: "55% 50%",
               href: "#contact"
             },
             {
-              title: "V400",
-              tag: "Large cabin",
-              description: "A breakthrough of speed and efficiency.",
-              meta: "Range 4,200 nm · High-speed cruise Mach 0.88",
+              title: "10 à 24 portes",
+              tag: "Petit multilogement",
+              description: "La même démarche, adaptée à votre taille.",
+              meta: "Subventions · Points SCHL · Haute efficacité",
+              linkText: "Parlons de votre immeuble",
               imageSrc: "https://img.b2bpic.net/free-photo/couch-with-cushion_1203-9.jpg",
               imageAlt: "Couch with a cushion",
               focus: "40% 50%",
               href: "#contact"
             },
             {
-              title: "V300",
-              tag: "Super-midsize",
-              description: "Super-midsize flight, elevated.",
-              meta: "Range 3,600 nm · High-speed cruise Mach 0.84",
+              title: "Gestionnaires",
+              tag: "Gestion immobilière",
+              description: "Vous gérez pour des propriétaires ? On travaille avec vous.",
+              meta: "Un partenaire pour tous vos immeubles",
+              linkText: "Parlons de vos immeubles",
               imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/fleet-6.webp",
               imageAlt: "Altavento V300 over open water",
               focus: "62% 50%",
@@ -249,21 +255,21 @@ export default function HomePage() {
 
       <div id="reach" data-webild-section="StatementVideoDepthStats" data-webild-section-id="StatementVideoDepthStats-1" data-section="statement">
         <StatementVideoDepthStats
-          label="Global reach"
-          title="8,200 nm"
-          description="One side of the world to the other, nonstop."
+          label="Le résultat"
+          title="1,6 M$+"
+          description="De valeur ajoutée au portefeuille de GFI Capital."
           stats={[
             {
-              label: "Aircraft in the family",
-              value: "06"
+              label: "Société mère",
+              value: "Maplestone"
             },
             {
-              label: "High-speed cruise",
-              value: "Mach 0.90"
+              label: "Territoire",
+              value: "Québec"
             },
             {
-              label: "Passengers, V700",
-              value: "Up to 19"
+              label: "Interlocuteur",
+              value: "Un seul"
             }
           ]}
           videoSrc="https://videos.pexels.com/video-files/34824043/14763485_1280_720_25fps.mp4"
@@ -274,10 +280,10 @@ export default function HomePage() {
 
       <div id="support" data-webild-section="FeaturesSupportPhotoCards" data-webild-section-id="FeaturesSupportPhotoCards-1" data-section="features" data-bg="--background" data-bg-edge="hard" data-nav-tone="light">
         <FeaturesSupportPhotoCards
-          label="Customer support"
-          note="Wherever you land"
-          title="Never far from home"
-          description="Technicians, parts and engineers on call around the clock, so an aircraft on the other side of the world is looked after as if it never left Savannah."
+          label="Notre équipe"
+          note="Une division de Maplestone"
+          title="Derrière chaque porte"
+          description="Une équipe serrée, un seul interlocuteur. Vous parlez directement aux gens qui analysent votre immeuble, bâtissent votre stratégie et suivent les résultats."
           items={[
             {
               tag: "On the way",
