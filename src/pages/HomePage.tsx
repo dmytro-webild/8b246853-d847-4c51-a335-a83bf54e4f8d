@@ -282,7 +282,7 @@ export default function HomePage() {
         <FeaturesSupportPhotoCards
           label="Notre équipe"
           note="Une division de Maplestone"
-          title="Derrière chaque porte"
+          title="Derrière chaque Relation"
           description="Une équipe serrée, un seul interlocuteur. Vous parlez directement aux gens qui analysent votre immeuble, bâtissent votre stratégie et suivent les résultats."
           items={[
             {

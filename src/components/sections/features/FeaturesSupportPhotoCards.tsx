@@ -27,7 +27,7 @@ const MEDIA = "https://storage.googleapis.com/webild/default/templates/private-j
 export default function FeaturesSupportPhotoCards({
   label = "Notre équipe",
   note = "Une division de Maplestone",
-  title = "Derrière chaque porte",
+  title = "Derrière chaque Relation",
   description = "Une équipe serrée, un seul interlocuteur. Vous parlez directement aux gens qui analysent votre immeuble, bâtissent votre stratégie et suivent les résultats.",
   items = [
     { tag: "[RÔLE]", title: "Marc-André Pilon", description: "Direction et stratégie", imageSrc: `${MEDIA}/support-1.webp`, imageAlt: "Marc-André Pilon - Direction et stratégie", focus: "50% 40%" },
