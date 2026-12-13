@@ -145,32 +145,32 @@ export default function HomePage() {
               note: "Seats 4",
               title: "Club suite",
               description: "Four club seats face each other at the front of the cabin, the place to work, talk or watch the sky go by.",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/zone-club.webp",
-              imageAlt: "Four ivory leather club seats facing each other by the oval windows"
+              imageSrc: "https://img.b2bpic.net/free-photo/coworkers-office-with-architecture-plans-computer_329181-12026.jpg",
+              imageAlt: "Coworkers at office with architecture plans and a computer"
             },
             {
               number: "02",
               note: "Seats 6",
               title: "Dining & conference",
               description: "A full dining table for six that sets for dinner at altitude or clears for a meeting over the Atlantic.",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/zone-dining.webp",
-              imageAlt: "A walnut dining table set for six with white flowers and crystal"
+              imageSrc: "https://img.b2bpic.net/free-photo/building-pattern_74190-2716.jpg",
+              imageAlt: "Building pattern"
             },
             {
               number: "03",
               note: "Seats 3 · sleeps 2",
               title: "Entertainment suite",
               description: "A long divan, a large screen and room to stretch out; it makes up into a bed for the night.",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/zone-divan.webp",
-              imageAlt: "A long ivory leather divan with linen cushions in the entertainment suite"
+              imageSrc: "https://img.b2bpic.net/free-photo/front-view-people-working-together_23-2150290084.jpg",
+              imageAlt: "Front view people working together"
             },
             {
               number: "04",
               note: "Sleeps 2",
               title: "Principal suite",
               description: "A private stateroom at the rear with a full bed and its own shower, so you land rested.",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/zone-suite.webp?_wi=2",
-              imageAlt: "The principal stateroom with a made bed and a stone shower beyond"
+              imageSrc: "https://img.b2bpic.net/free-photo/close-up-feet-getting-warm-near-heater_23-2149308974.jpg",
+              imageAlt: "Close up feet getting warm near heater"
             }
           ]}
         />
@@ -188,8 +188,8 @@ export default function HomePage() {
               tag: "Ultra-long-range",
               description: "The world's longest-range business jet.",
               meta: "Range 8,200 nm · High-speed cruise Mach 0.90",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/fleet-1.webp",
-              imageAlt: "Altavento V800 over emerald water",
+              imageSrc: "https://img.b2bpic.net/free-photo/exterior-building-residential-area_23-2147694690.jpg",
+              imageAlt: "Exterior of building residential area",
               focus: "48% 50%",
               href: "#contact"
             },
@@ -198,8 +198,8 @@ export default function HomePage() {
               tag: "Ultra-long-range",
               description: "Business aviation's most spacious cabin.",
               meta: "Range 7,750 nm · High-speed cruise Mach 0.90",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/fleet-2.webp",
-              imageAlt: "Altavento V700 over a braided river",
+              imageSrc: "https://img.b2bpic.net/free-photo/businessman-white-helmet-near-solar-battery_1157-35701.jpg",
+              imageAlt: "Businessman in a white helmet near solar battery",
               focus: "58% 50%",
               href: "#contact"
             },
@@ -208,8 +208,8 @@ export default function HomePage() {
               tag: "Large cabin",
               description: "Award-winning style and technology.",
               meta: "Range 6,600 nm · High-speed cruise Mach 0.90",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/fleet-3.webp",
-              imageAlt: "Altavento V600 over rippled sand flats",
+              imageSrc: "https://img.b2bpic.net/free-photo/man-using-smartphone-his-automated-home_23-2149036892.jpg",
+              imageAlt: "Man using a smartphone in his automated home",
               focus: "46% 50%",
               href: "#contact"
             },
@@ -218,8 +218,8 @@ export default function HomePage() {
               tag: "Large cabin",
               description: "Next-generation performance and efficiency.",
               meta: "Range 5,300 nm · High-speed cruise Mach 0.90",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/fleet-4.webp",
-              imageAlt: "Altavento V500 over the coastline",
+              imageSrc: "https://img.b2bpic.net/free-photo/businesswoman-siting-front-laptop-looking-blueprint-office_23-2148182952.jpg",
+              imageAlt: "Businesswoman siting in front of laptop looking at blueprint at office",
               focus: "55% 50%",
               href: "#contact"
             },
@@ -228,8 +228,8 @@ export default function HomePage() {
               tag: "Large cabin",
               description: "A breakthrough of speed and efficiency.",
               meta: "Range 4,200 nm · High-speed cruise Mach 0.88",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/fleet-5.webp",
-              imageAlt: "Altavento V400 over a mountain range",
+              imageSrc: "https://img.b2bpic.net/free-photo/couch-with-cushion_1203-9.jpg",
+              imageAlt: "Couch with a cushion",
               focus: "40% 50%",
               href: "#contact"
             },
@@ -266,7 +266,7 @@ export default function HomePage() {
               value: "Up to 19"
             }
           ]}
-          videoSrc="https://storage.googleapis.com/webild/default/templates/private-jets/reach.mp4"
+          videoSrc="https://videos.pexels.com/video-files/34824043/14763485_1280_720_25fps.mp4"
           hevcSrc="https://storage.googleapis.com/webild/default/templates/private-jets/reach-hevc.mp4"
           posterSrc="https://storage.googleapis.com/webild/default/templates/private-jets/reach-poster.jpg"
         />
@@ -283,32 +283,32 @@ export default function HomePage() {
               tag: "On the way",
               title: "Field teams",
               description: "Flown to your aircraft, wherever it is.",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/support-1.webp",
-              imageAlt: "A field team walking to an aircraft",
+              imageSrc: "https://img.b2bpic.net/free-photo/male-real-estate-agent-doing-business-showing-house-potential-buying-couple_23-2150164709.jpg",
+              imageAlt: "Male real estate agent doing business and showing house to potential buying couple",
               focus: "50% 40%"
             },
             {
               tag: "Worldwide",
               title: "Service centres",
               description: "Company-owned, on every continent.",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/support-2.webp",
-              imageAlt: "A business jet in a bright service hangar",
+              imageSrc: "https://img.b2bpic.net/free-photo/group-engineers-discussing-project_23-2147704206.jpg",
+              imageAlt: "Group of engineers discussing project",
               focus: "72% 50%"
             },
             {
               tag: "24 / 7",
               title: "Technical operations",
               description: "Engineers on call, day and night.",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/support-3.webp",
-              imageAlt: "A technician walking an owner through a service report",
+              imageSrc: "https://img.b2bpic.net/free-photo/nobody-office-lobby-with-wooden-bench_1262-3579.jpg",
+              imageAlt: "Nobody in office lobby with wooden bench",
               focus: "45% 50%"
             },
             {
               tag: "In service",
               title: "A global fleet",
               description: "Thousands of aircraft flying today.",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/support-4.webp",
-              imageAlt: "A row of business jets on an apron below snowy mountains",
+              imageSrc: "https://img.b2bpic.net/free-photo/female-realtor-handshaking-couple-congratulate-them-their-new-house_23-2148895484.jpg",
+              imageAlt: "Female realtor handshaking couple to congratulate them on their new house",
               focus: "50% 60%"
             }
           ]}
