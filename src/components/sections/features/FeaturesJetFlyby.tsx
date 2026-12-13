@@ -7,7 +7,7 @@ import { useInView } from "motion/react";
 import BlurReveal from "@/components/kit/BlurReveal";
 import SplitReveal, { EASE_OUT } from "@/components/kit/SplitReveal";
 import { localMediaSrc } from "@/components/kit/mediaSrc";
-import LiquidGlassCarousel from "@/components/library/osmo/sliders/LiquidGlassCarousel";
+import Media from "@/components/kit/Media";
 
 gsap.registerPlugin(ScrollTrigger, CustomEase, useGSAP);
 const IN = CustomEase.create("aviation-in", "0.5,0,0.75,0");
@@ -20,6 +20,13 @@ type FeaturesJetFlybyProps = {
   subtitle?: string;
   specs?: Spec[];
   cloudsSrc?: string;
+  suiteTitle?: string;
+  suiteSubtitle?: string;
+  suiteDescription?: string;
+  suiteImageSrc?: string;
+  suiteImageAlt?: string;
+  suiteButtonText?: string;
+  suiteButtonHref?: string;
   className?: string;
 };
 
@@ -35,6 +42,13 @@ export default function FeaturesJetFlyby({
     { label: "Passengers", value: "Up to 19" },
   ],
   cloudsSrc = `${media}/clouds-soft.webp`,
+  suiteTitle = "Principal Suite",
+  suiteSubtitle = "Private Stateroom & Shower",
+  suiteDescription = "A private stateroom at the rear with a full bed and its own shower, so you land rested.",
+  suiteImageSrc = `${media}/zone-suite.webp?_wi=2`,
+  suiteImageAlt = "Principal stateroom with full bed",
+  suiteButtonText = "Explore Suite",
+  suiteButtonHref = "#cabin",
   className = "",
 }: FeaturesJetFlybyProps) {
   const rootRef = useRef<HTMLElement>(null);
@@ -95,9 +109,37 @@ export default function FeaturesJetFlyby({
 
           <div
             ref={jetRef}
-            className="absolute top-[42vh] sm:top-[44vh] left-1/2 z-[1] w-full max-w-6xl -translate-x-1/2 -translate-y-1/2 px-4 will-change-transform md:px-8 pointer-events-auto"
+            className="absolute top-[40vh] sm:top-[42vh] left-1/2 z-[1] w-full max-w-5xl -translate-x-1/2 -translate-y-1/2 px-4 sm:px-8 will-change-transform pointer-events-auto"
           >
-            <LiquidGlassCarousel className="w-full h-[50vh] min-h-[350px] bg-transparent" />
+            <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12 bg-transparent text-white w-full">
+              <div className="w-full md:w-1/2 flex justify-center">
+                <div className="relative group w-full max-w-md">
+                  <Media
+                    src={suiteImageSrc}
+                    alt={suiteImageAlt}
+                    className="w-full h-[32vh] min-h-[220px] max-h-[340px] object-cover rounded-[var(--radius-card)] shadow-2xl border border-white/20 transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                </div>
+              </div>
+              <div className="w-full md:w-1/2 flex flex-col items-center md:items-start text-center md:text-left gap-3">
+                <p className="text-[length:var(--text-label)] tracking-[0.3em] text-white/70 uppercase">
+                  {suiteTitle}
+                </p>
+                <h3 className="text-[length:var(--text-h3)] font-[250] leading-tight tracking-[0.05em] uppercase text-white">
+                  {suiteSubtitle}
+                </h3>
+                <p className="text-[length:var(--text-body-lg)] leading-relaxed tracking-[var(--lead-tracking)] text-white/80 uppercase max-w-md">
+                  {suiteDescription}
+                </p>
+                {suiteButtonText && (
+                  <div className="mt-2">
+                    <a href={suiteButtonHref} className="btn-primary">
+                      {suiteButtonText}
+                    </a>
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
 
           <div ref={fgRef} aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-[-12vh] z-[2] h-[70vh] will-change-transform">
@@ -133,3 +175,4 @@ export default function FeaturesJetFlyby({
     </section>
   );
 }
+
