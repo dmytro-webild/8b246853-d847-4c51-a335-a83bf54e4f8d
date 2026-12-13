@@ -65,7 +65,7 @@ export default function HomePage() {
               title: "Principale Suite",
               subtitle: "Private Stateroom with En-Suite Shower",
               description: "A private stateroom at the rear with a full bed and its own shower, so you land rested.",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/zone-suite.webp",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/zone-suite.webp?_wi=1",
               imageAlt: "The principal stateroom with a made bed and a stone shower beyond",
               features: ["Private Stateroom", "Full Bed", "En-Suite Shower"]
             }}
@@ -195,7 +195,7 @@ export default function HomePage() {
               note: "Sleeps 2",
               title: "Principal suite",
               description: "A private stateroom at the rear with a full bed and its own shower, so you land rested.",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/zone-suite.webp",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/zone-suite.webp?_wi=2",
               imageAlt: "The principal stateroom with a made bed and a stone shower beyond"
             }
           ]}
