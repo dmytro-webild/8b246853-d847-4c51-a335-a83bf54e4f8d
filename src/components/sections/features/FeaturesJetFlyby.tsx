@@ -82,9 +82,15 @@ export default function FeaturesJetFlyby({
             }
             setNavToneLight(p >= 0.30);
 
-            // Calculate current slide directly from scroll position split into 7 equal parts
-            const idx = Math.min(6, Math.max(0, Math.floor(p * 7)));
-            setControlledIndex(idx);
+            // Keep on slide 1 (idx 0) while carousel is entering the screen (p < 0.35).
+            // Slide transitions occur only once section is fully pinned and visible on screen (p >= 0.35).
+            if (p < 0.35) {
+              setControlledIndex(0);
+            } else {
+              const activeProgress = (p - 0.35) / (1 - 0.35);
+              const idx = Math.min(6, Math.max(0, Math.floor(activeProgress * 7)));
+              setControlledIndex(idx);
+            }
           },
           onLeave: () => {
             const navEl = document.querySelector<HTMLElement>(".group\\/nav");
