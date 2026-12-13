@@ -161,7 +161,7 @@ export default function HomePage() {
               note: "SCHL",
               title: "Points APH Select",
               description: "On vise les points d'optimisation du programme APH Select de la SCHL. Plus de points, de meilleures conditions de financement.",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797203805888-vf1ihsnd.png",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797205661649-0zjes0io.png",
               imageAlt: "Front view people working together"
             },
             {
@@ -169,7 +169,7 @@ export default function HomePage() {
               note: "Travaux",
               title: "Systèmes haute efficacité",
               description: "Des thermopompes haute efficacité admissibles aux subventions, installées par des entrepreneurs qualifiés. On coordonne, vous voyez la valeur monter.",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797203905970-mstzsvaw.png",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797205940945-8iwk3hs3.png",
               imageAlt: "Close up feet getting warm near heater"
             }
           ]}
