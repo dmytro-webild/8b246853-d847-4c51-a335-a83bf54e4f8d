@@ -63,7 +63,7 @@ export default function FeaturesLiquidGlassCarousel({
   return (
     <section
       ref={rootRef}
-      aria-label="Liquid Glass Lens Carousel"
+      aria-label="Nos partenaires"
       data-nav-tone="light"
       className={`relative z-[1] h-[800vh] bg-[#F6F4F0] ${className}`}
     >

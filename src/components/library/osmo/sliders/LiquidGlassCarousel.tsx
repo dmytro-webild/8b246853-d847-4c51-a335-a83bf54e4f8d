@@ -27,46 +27,46 @@ export interface LiquidGlassCarouselProps {
 
 const defaultItems: LiquidGlassItem[] = [
   {
-    image: "https://storage.googleapis.com/webild/default/templates/private-jets/fleet-1.webp",
-    title: "Altavento V800",
-    subtitle: "Ultra-long-range · 8,200 nm · Mach 0.90",
-    alt: "Altavento V800 over emerald water",
+    image: "https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797197482227-fnyr989s.png",
+    title: "MAPLESTONE",
+    subtitle: "SOCIÉTÉ MÈRE",
+    alt: "MAPLESTONE — SOCIÉTÉ MÈRE",
   },
   {
-    image: "https://storage.googleapis.com/webild/default/templates/private-jets/fleet-2.webp",
-    title: "Altavento V700",
-    subtitle: "Spacious Cabin · Panoramic Windows",
-    alt: "Altavento V700 over a braided river",
+    image: "https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797197482228-5folpdz0.png",
+    title: "IMMO ALLIANCES",
+    subtitle: "NOUS FAIT CONFIANCE POUR AUGMENTER LA VALEUR DE SES IMMEUBLES",
+    alt: "IMMO ALLIANCES — NOUS FAIT CONFIANCE POUR AUGMENTER LA VALEUR DE SES IMMEUBLES",
   },
   {
-    image: "https://storage.googleapis.com/webild/default/templates/private-jets/zone-club.webp",
-    title: "Club Suite",
-    subtitle: "Hand-Stitched Ivory Leather Interior",
-    alt: "Four ivory leather club seats by oval windows",
+    image: "https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797197482228-8yc92e89.png",
+    title: "ELEV8",
+    subtitle: "NOUS FAIT CONFIANCE POUR AUGMENTER LA VALEUR DE SES IMMEUBLES",
+    alt: "ELEV8 — NOUS FAIT CONFIANCE POUR AUGMENTER LA VALEUR DE SES IMMEUBLES",
   },
   {
-    image: "https://storage.googleapis.com/webild/default/templates/private-jets/zone-dining.webp",
-    title: "Dining & Conference",
-    subtitle: "Full Dining Table for Six at Altitude",
-    alt: "Walnut dining table set for six",
+    image: "https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797197482229-pauejgxl.png",
+    title: "GFI CAPITAL",
+    subtitle: "PLUS DE 1,6 M$ DE VALEUR AJOUTÉE AU PORTEFEUILLE",
+    alt: "GFI CAPITAL — PLUS DE 1,6 M$ DE VALEUR AJOUTÉE AU PORTEFEUILLE",
   },
   {
-    image: "https://storage.googleapis.com/webild/default/templates/private-jets/zone-suite.webp",
-    title: "Principal Suite",
-    subtitle: "Private Stateroom with En-Suite Shower",
-    alt: "Principal stateroom with full bed",
+    image: "https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797197482229-iakno0qj.png",
+    title: "OVA",
+    subtitle: "INVESTISSEUR PARTENAIRE",
+    alt: "OVA — INVESTISSEUR PARTENAIRE",
   },
   {
-    image: "https://storage.googleapis.com/webild/default/templates/private-jets/fleet-3.webp",
-    title: "Altavento V600",
-    subtitle: "Large Cabin · 6,600 nm Range",
-    alt: "Altavento V600 over rippled sand flats",
+    image: "https://img.b2bpic.net/free-photo/top-view-clean-business-card-concept_23-2148498238.jpg",
+    title: "ORÉA",
+    subtitle: "ÉVALUATION IMMOBILIÈRE",
+    alt: "Top view clean business card concept",
   },
   {
-    image: "https://storage.googleapis.com/webild/default/templates/private-jets/fleet-5.webp",
-    title: "Altavento V400",
-    subtitle: "Super-Midsize · High-Speed Cruise",
-    alt: "Altavento V400 over a mountain range",
+    image: "https://img.b2bpic.net/free-photo/blank-white-business-card-presentation-corporate-identity-wood-background_1150-2291.jpg",
+    title: "DESJARDINS",
+    subtitle: "SOUTIEN FINANCIER",
+    alt: "Blank white Business card presentation of Corporate identity on wood background",
   },
 ];
 
@@ -835,7 +835,6 @@ export default function LiquidGlassCarousel({
       {canvasOn && current && (
         <>
           <div ref={captionRef} aria-live="polite" className="pointer-events-none absolute left-1/2 top-[10%] sm:top-[12%] -translate-x-1/2 px-4 text-center z-10 w-full max-w-2xl">
-            <p className="text-[length:var(--text-label)] tracking-[0.3em] text-[#0F1B2F]/60 uppercase mb-2">Liquid Glass Lens</p>
             <h3 className="text-[length:var(--text-h3)] font-[250] leading-none tracking-[0.05em] uppercase text-[#0F1B2F]">{current.title}</h3>
             {current.subtitle && <p className="mt-2 text-[length:var(--text-body-lg)] tracking-[var(--lead-tracking)] text-[#0F1B2F]/75 uppercase">{current.subtitle}</p>}
           </div>
