@@ -57,16 +57,16 @@ const defaultItems: LiquidGlassItem[] = [
     alt: "OVA — INVESTISSEUR PARTENAIRE",
   },
   {
-    image: "https://img.b2bpic.net/free-photo/top-view-clean-business-card-concept_23-2148498238.jpg",
+    image: "https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797197757452-o6s5vp4f.png",
     title: "ORÉA",
     subtitle: "ÉVALUATION IMMOBILIÈRE",
-    alt: "Top view clean business card concept",
+    alt: "ORÉA — ÉVALUATION IMMOBILIÈRE",
   },
   {
-    image: "https://img.b2bpic.net/free-photo/blank-white-business-card-presentation-corporate-identity-wood-background_1150-2291.jpg",
+    image: "https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797197757454-uf54pm25.png",
     title: "DESJARDINS",
     subtitle: "SOUTIEN FINANCIER",
-    alt: "Blank white Business card presentation of Corporate identity on wood background",
+    alt: "DESJARDINS — SOUTIEN FINANCIER",
   },
 ];
 
