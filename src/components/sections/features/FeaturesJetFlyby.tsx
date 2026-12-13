@@ -106,7 +106,7 @@ export default function FeaturesJetFlyby({
     <section ref={rootRef} aria-label={`${titleStart} ${titleEnd}`} className={`relative z-[1] ${className}`}>
       <div ref={areaRef} className="relative h-[400vh]">
         <div ref={stageRef} data-flight className="sticky top-0 h-[100vh] overflow-hidden">
-          <div className="absolute inset-x-[var(--gutter)] top-[15.5vh] z-0">
+          <div className="absolute inset-x-[var(--gutter)] top-[12vh] sm:top-[14vh] z-0 pointer-events-none">
             <div ref={leftRef}>
               <SplitReveal text={titleStart} mode="chars" as="h2" className="text-[length:var(--text-h1)] font-[200] leading-none tracking-[0.05em] whitespace-nowrap uppercase" delay={0} show={titlesOn} />
             </div>
@@ -114,13 +114,13 @@ export default function FeaturesJetFlyby({
 
           <div
             ref={jetRef}
-            className="absolute top-1/2 left-1/2 z-[1] w-full max-w-5xl -translate-x-1/2 -translate-y-1/2 px-4 will-change-transform md:px-8"
+            className="absolute top-[42vh] sm:top-[44vh] left-1/2 z-[1] w-full max-w-5xl -translate-x-1/2 -translate-y-1/2 px-4 will-change-transform md:px-8"
           >
-            <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 lg:gap-8">
+            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 lg:gap-8">
               {activeLogos.map((logo, i) => (
                 <div
                   key={logo.id ?? i}
-                  className="group relative flex h-24 w-[calc(50%-0.75rem)] items-center justify-center rounded-[var(--radius-card,18px)] border border-white/10 bg-black/20 p-4 backdrop-blur-md transition-all duration-300 hover:border-white/25 hover:bg-black/30 sm:h-28 sm:w-[calc(33.333%-1rem)] lg:h-32 lg:w-[calc(25%-1.5rem)]"
+                  className="group relative flex h-20 sm:h-24 md:h-28 lg:h-32 w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-1rem)] lg:w-[calc(25%-1.5rem)] items-center justify-center rounded-[var(--radius-card,18px)] border border-white/10 bg-black/20 p-3 sm:p-4 backdrop-blur-md transition-all duration-300 hover:border-white/25 hover:bg-black/30"
                 >
                   <img
                     src={localMediaSrc(logo.imageSrc)}
@@ -143,12 +143,10 @@ export default function FeaturesJetFlyby({
           </div>
 
           <div className="absolute inset-0 z-[3] px-[var(--gutter)] pointer-events-none">
-            <div className="absolute inset-x-[var(--gutter)] top-[15.5vh] flex items-start justify-end">
-              <div ref={rightRef} className="absolute top-[46vh] right-0">
-                <SplitReveal text={titleEnd} mode="chars" as="h2" className="text-right text-[length:var(--text-h1)] font-[200] leading-none tracking-[0.05em] whitespace-nowrap uppercase" delay={0} show={titlesOn} />
-              </div>
+            <div ref={rightRef} className="absolute top-[66vh] sm:top-[68vh] md:top-[70vh] right-[var(--gutter)]">
+              <SplitReveal text={titleEnd} mode="chars" as="h2" className="text-right text-[length:var(--text-h1)] font-[200] leading-none tracking-[0.05em] whitespace-nowrap uppercase" delay={0} show={titlesOn} />
             </div>
-            <div ref={botRef} className="absolute inset-x-[var(--gutter)] bottom-[7vh] flex flex-col items-start gap-[22px] md:flex-row md:items-end md:justify-between md:gap-0 pointer-events-auto">
+            <div ref={botRef} className="absolute inset-x-[var(--gutter)] bottom-[4vh] sm:bottom-[6vh] flex flex-col items-start gap-4 md:flex-row md:items-end md:justify-between md:gap-0 pointer-events-auto">
               <BlurReveal as="h3" y={0} blurAmount={14} duration={1} ease={EASE_OUT} show={botOn} className="text-[length:var(--text-body-lg)] leading-[1.5] tracking-[var(--lead-tracking)] uppercase">
                 {subLines.map((line, i) => (
                   <div key={i}>{line}</div>
