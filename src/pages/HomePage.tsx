@@ -59,13 +59,13 @@ export default function HomePage() {
               }
             ]}
             partnerLogos={[
-              { id: 1, imageSrc: "photo://partner logo 1", imageAlt: "Partner Logo 1" },
-              { id: 2, imageSrc: "photo://partner logo 2", imageAlt: "Partner Logo 2" },
-              { id: 3, imageSrc: "photo://partner logo 3", imageAlt: "Partner Logo 3" },
-              { id: 4, imageSrc: "photo://partner logo 4", imageAlt: "Partner Logo 4" },
-              { id: 5, imageSrc: "photo://partner logo 5", imageAlt: "Partner Logo 5" },
-              { id: 6, imageSrc: "photo://partner logo 6", imageAlt: "Partner Logo 6" },
-              { id: 7, imageSrc: "photo://partner logo 7", imageAlt: "Partner Logo 7" },
+              { id: 1, imageSrc: "https://img.b2bpic.net/free-vector/minimal-logo-pack-template-two-colors_23-2148376231.jpg", imageAlt: "Minimal logo pack template in two colors" },
+              { id: 2, imageSrc: "https://img.b2bpic.net/free-vector/abstract-business-card-template_23-2148556572.jpg", imageAlt: "Abstract business card template" },
+              { id: 3, imageSrc: "https://img.b2bpic.net/free-vector/sacred-pentagon-poster_1017-2717.jpg", imageAlt: "Sacred pentagon poster" },
+              { id: 4, imageSrc: "https://img.b2bpic.net/free-photo/colon-punctuation-mark-front-side_187299-47193.jpg", imageAlt: "Colon Punctuation Mark Front Side" },
+              { id: 5, imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/jet.webp", imageAlt: "partner logo 5" },
+              { id: 6, imageSrc: "https://img.b2bpic.net/free-photo/drawer-style-packaging-box-with-modern-design_187299-56652.jpg", imageAlt: "Drawer Style Packaging Box with Modern Design" },
+              { id: 7, imageSrc: "https://img.b2bpic.net/free-photo/badge-banner-label-blank-copy-space_53876-120810.jpg", imageAlt: "Badge Banner Label Blank Copy Space" },
             ]}
             cloudsSrc="https://storage.googleapis.com/webild/default/templates/private-jets/clouds-soft.webp"
           />
