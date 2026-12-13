@@ -155,7 +155,6 @@ const fragmentShader = `
       caW += w;
     }
     col /= max(caW, vec3(0.001));
-    col *= mix(0.91, 1.0, smoothstep(0.0, 0.38, shapeND));
     float r2 = shapeND * shapeND * 0.25;
     float gs = max(uNovaSize * uGlow * 0.003, 0.004);
     float nova = exp(-r2 / gs) + exp(-r2 / (gs * 7.0)) * 0.18;
@@ -269,7 +268,7 @@ export default function LiquidGlassCarousel({
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(W, H, false);
       const updateClearColor = () => {
-        renderer.setClearColor(0x000000, 0);
+        renderer.setClearColor(toColor("#F6F4F0", "#F6F4F0"), 1);
       };
       updateClearColor();
       const scene = new THREE.Scene();
