@@ -33,7 +33,7 @@ export default function HomePage() {
             description="Every flight is shaped around your time, your comfort and the people you travel with, so the only thing left to think about is where you land."
             scrollLabel="Scroll down"
             scrollNote="To start the journey"
-            imageSrc="https://storage.googleapis.com/webild/default/templates/private-jets/cabin.webp"
+            imageSrc="https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797136054463-rnl7h5ei.png"
             imageAlt="Private jet cabin with an oval window"
             shadeSrc="https://storage.googleapis.com/webild/default/templates/private-jets/shade.webp"
           />
