@@ -40,8 +40,8 @@ export default function HomePage() {
 
         <div id="flight" data-webild-section="FeaturesJetFlyby" data-webild-section-id="FeaturesJetFlyby-1" data-section="features">
           <FeaturesJetFlyby
-            sloganLine1="VOUS POSSÉDEZ."
-            sloganLine2="ON VALORISE."
+            sloganLine1="ENGINEERED FOR"
+            sloganLine2="UNLIMITED HORIZONS"
             subtitle="The V700, ultra-long-range"
             specs={[
               {
@@ -66,24 +66,25 @@ export default function HomePage() {
 
         <div id="about" data-webild-section="AboutScrollLitStats" data-webild-section-id="AboutScrollLitStats-1" data-section="about">
           <AboutScrollLitStats
-            label="À PROPOS DE SUBCO"
-            description="SUBCO, UNE DIVISION DE MAPLESTONE, BÂTIT DES RELATIONS À LONG TERME AVEC LES PROPRIÉTAIRES DE MULTILOGEMENTS EN FAISANT MONTER LA VALEUR DE LEURS IMMEUBLES."
+            label="About Altavento"
+            description="Six decades building aircraft that fly further, climb higher and land quieter than anything else in the sky."
             stats={[
               {
-                value: "250M+",
-                label: "vALEUR PORTEFEUILLE DE Maplestone"
+                value: "1958",
+                label: "First flight, Altavento I"
               },
               {
-                value: "07",
-                label: "PARTENAIRES QUI NOUS FONT CONFIANCE"
+                value: "06",
+                label: "Aircraft in today's family"
               },
               {
-                value: "2645+",
-                label: "Logements optimisé"
+                value: "8,200",
+                unit: "nm",
+                label: "Longest range, V800"
               }
             ]}
             primaryButton={{
-              text: "NOTRE DÉMARCHE",
+              text: "Explore the fleet",
               href: "#fleet"
             }}
           />
@@ -97,56 +98,56 @@ export default function HomePage() {
 
       <div id="cabin" data-webild-section="FeaturesPlanWipe" data-webild-section-id="FeaturesPlanWipe-1" data-section="features" data-bg="--sky-1,--sky-3,--background,--background" data-bg-edge="hard" data-nav-tone="light">
         <FeaturesPlanWipe
-          titleStart="chaque PORTE"
-          titleEnd="COMPTE"
-          subtitle="ON OPTIMISE L'IMMEUBLE AU COMPLET, LOGEMENT PAR LOGEMENT"
-          brand="subco"
+          titleStart="Room to"
+          titleEnd="breathe"
+          subtitle="The most spacious cabin in business aviation"
+          brand="Altavento"
           model="V700"
           description="Twenty panoramic oval windows, up to five living areas and a dedicated crew rest, carried at Mach 0.90 to the other side of the world."
           specs={[
             {
-              label: "CHAUFFAGE",
-              value: "HAUTE EFFICACITÉ"
+              label: "Range",
+              value: "7,750 nm"
             },
             {
-              label: "CLIMATISATION",
-              value: "INCLUSE"
+              label: "High-speed cruise",
+              value: "Mach 0.90"
             },
             {
-              label: "CONSOMMATION",
-              value: "À LA BAISSE"
+              label: "Passengers",
+              value: "Up to 19"
             },
             {
-              label: "SUBVENTIONS",
-              value: "ADMISSIBILITÉ"
+              label: "Living areas",
+              value: "Up to 5"
             },
             {
-              label: "FINANCEMENT",
-              value: "POINTS SCHL"
+              label: "Max altitude",
+              value: "51,000 ft"
             },
             {
-              label: "VALEUR",
-              value: "À LA HAUSSE"
+              label: "Panoramic windows",
+              value: "20"
             }
           ]}
-          cabinLabel="LE LOGEMENT TYPE"
+          cabinLabel="Cabin"
           cabin={[
             {
-              label: "CHAMBRES",
+              label: "Length",
               value: "56 ft 11 in"
             },
             {
-              label: "SALLE DE BAIN",
+              label: "Width",
               value: "8 ft 2 in"
             },
             {
-              label: "PIÈCES",
+              label: "Height",
               value: "6 ft 3 in"
             }
           ]}
-          asideTitle="VALORISATION IMMOBILIÈRE"
-          asideLabel="UN SEUL INTERLOCUTEUR"
-          asideDescription="Analyse énergétique, subventions, points SCHL, coordination des travaux : tout ce qui fait monter la valeur de votre immeuble passe par une seule équipe."
+          asideTitle="Ultra-long-range aircraft"
+          asideLabel="Direct access to anywhere"
+          asideDescription="Club seating, a dining table for six, a full-length divan and a private stateroom with shower, laid out over the largest cabin Altavento has ever built."
           imageSrc="https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797195539239-2eol1nsu.png"
           imageAlt="Building facade view"
           planSrc="https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797195539241-p0vm1x66.png"
@@ -154,35 +155,35 @@ export default function HomePage() {
           items={[
             {
               number: "01",
-              note: "DIAGNOSTIC",
-              title: "ANALYSE DU BÂTIMENT",
-              description: "On fait le portrait complet de votre immeuble : consommation, équipements, financement. Vous savez exactement où se cache la valeur.",
-              imageSrc: "https://img.b2bpic.net/free-photo/developing-district-new-living-complex_23-2147694673.jpg",
-              imageAlt: "Developing district of new living complex"
+              note: "Seats 4",
+              title: "Club suite",
+              description: "Four club seats face each other at the front of the cabin, the place to work, talk or watch the sky go by.",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/zone-club.webp",
+              imageAlt: "Four ivory leather club seats facing each other by the oval windows"
             },
             {
               number: "02",
-              note: "AIDES",
-              title: "SUBVENTIONS",
-              description: "On repère les programmes en efficacité énergétique auxquels votre immeuble a droit, et on vous accompagne dans les demandes.",
-              imageSrc: "https://img.b2bpic.net/free-photo/reed-hardhat-placed-blueprint_23-2147710929.jpg",
-              imageAlt: "Reed hardhat placed on blueprint"
+              note: "Seats 6",
+              title: "Dining & conference",
+              description: "A full dining table for six that sets for dinner at altitude or clears for a meeting over the Atlantic.",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/zone-dining.webp",
+              imageAlt: "A walnut dining table set for six with white flowers and crystal"
             },
             {
               number: "03",
-              note: "SCHL",
-              title: "POINTS APH SELECT",
-              description: "On vise les points d'optimisation du programme APH Select de la SCHL. Plus de points, de meilleures conditions de financement.",
-              imageSrc: "https://img.b2bpic.net/free-photo/worker-repairing-water-heater_23-2149334228.jpg",
-              imageAlt: "Worker repairing water heater"
+              note: "Seats 3 · sleeps 2",
+              title: "Entertainment suite",
+              description: "A long divan, a large screen and room to stretch out; it makes up into a bed for the night.",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/zone-divan.webp",
+              imageAlt: "A long ivory leather divan with linen cushions in the entertainment suite"
             },
             {
               number: "04",
-              note: "TRAVAUX",
-              title: "SYSTÈMES HAUTE EFFICACITÉ",
-              description: "Des thermopompes haute efficacité admissibles aux subventions, installées par des entrepreneurs qualifiés. On coordonne, vous voyez la valeur monter.",
-              imageSrc: "https://img.b2bpic.net/free-photo/daylight-analog-city-landscape-with-buildings_23-2149661400.jpg",
-              imageAlt: "Daylight analog city landscape with buildings"
+              note: "Sleeps 2",
+              title: "Principal suite",
+              description: "A private stateroom at the rear with a full bed and its own shower, so you land rested.",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/zone-suite.webp?_wi=2",
+              imageAlt: "The principal stateroom with a made bed and a stone shower beyond"
             }
           ]}
         />
@@ -190,68 +191,68 @@ export default function HomePage() {
 
       <div id="fleet" data-webild-section="ProductFleetBentoCards" data-webild-section-id="ProductFleetBentoCards-1" data-section="product" data-bg="--deep">
         <ProductFleetBentoCards
-          label="LES IMMEUBLES"
-          count="06 PROFILS"
-          title="TROUVEZ VOTRE PROFIL"
-          description="Un immeuble de 10 portes ou un portefeuille complet : la démarche s'adapte à votre réalité. Trouvez votre profil et parlons de votre immeuble"
+          label="The fleet"
+          count="06 aircraft"
+          title="Sky leaders"
+          description="Six aircraft, one family. Built on the same technology and the same cabin language, so whichever you choose, it already feels familiar."
           items={[
             {
-              title: "PORTEFEUILLES",
-              tag: "Plusieurs immeubles",
-              description: "Une stratégie d'ensemble pour tout votre portefeuille.",
-              meta: "Analyse immeuble par immeuble · Un seul interlocuteur",
-              imageSrc: "https://img.b2bpic.net/free-photo/new-buildings-with-green-areas_1122-1533.jpg",
-              imageAlt: "New buildings with green areas",
+              title: "V800",
+              tag: "Ultra-long-range",
+              description: "The world's longest-range business jet.",
+              meta: "Range 8,200 nm · High-speed cruise Mach 0.90",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/fleet-1.webp",
+              imageAlt: "Altavento V800 over emerald water",
               focus: "48% 50%",
               href: "#contact"
             },
             {
-              title: "100 À 250 PORTES",
-              tag: "Grand immeuble",
-              description: "Là où chaque optimisation pèse le plus.",
-              meta: "Subventions · Points SCHL · Haute efficacité",
-              imageSrc: "https://img.b2bpic.net/free-photo/close-up-futuristic-city-landscape-skyscrapers_231208-7585.jpg",
-              imageAlt: "Close up of Futuristic city landscape of skyscrapers.",
+              title: "V700",
+              tag: "Ultra-long-range",
+              description: "Business aviation's most spacious cabin.",
+              meta: "Range 7,750 nm · High-speed cruise Mach 0.90",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/fleet-2.webp",
+              imageAlt: "Altavento V700 over a braided river",
               focus: "58% 50%",
               href: "#contact"
             },
             {
-              title: "50 À 99 PORTES",
-              tag: "Moyen-grand",
-              description: "Un plan clair, logement par logement.",
-              meta: "Subventions · Points SCHL · Haute efficacité",
-              imageSrc: "https://img.b2bpic.net/free-photo/blocks-flats_417767-173.jpg",
-              imageAlt: "Blocks of flats",
+              title: "V600",
+              tag: "Large cabin",
+              description: "Award-winning style and technology.",
+              meta: "Range 6,600 nm · High-speed cruise Mach 0.90",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/fleet-3.webp",
+              imageAlt: "Altavento V600 over rippled sand flats",
               focus: "46% 50%",
               href: "#contact"
             },
             {
-              title: "25 À 49 PORTES",
-              tag: "Moyen",
-              description: "On coordonne, vous suivez les résultats.",
-              meta: "Subventions · Points SCHL · Haute efficacité",
-              imageSrc: "https://img.b2bpic.net/free-photo/low-angle-smiley-man-with-his-tablet_23-2148230775.jpg",
-              imageAlt: "Low angle smiley man with his tablet",
+              title: "V500",
+              tag: "Large cabin",
+              description: "Next-generation performance and efficiency.",
+              meta: "Range 5,300 nm · High-speed cruise Mach 0.90",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/fleet-4.webp",
+              imageAlt: "Altavento V500 over the coastline",
               focus: "55% 50%",
               href: "#contact"
             },
             {
-              title: "10 À 24 PORTES",
-              tag: "Petit multilogement",
-              description: "La même démarche, adaptée à votre taille.",
-              meta: "Subventions · Points SCHL · Haute efficacité",
-              imageSrc: "https://img.b2bpic.net/free-photo/business-unity_1098-14114.jpg",
-              imageAlt: "Business unity",
+              title: "V400",
+              tag: "Large cabin",
+              description: "A breakthrough of speed and efficiency.",
+              meta: "Range 4,200 nm · High-speed cruise Mach 0.88",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/fleet-5.webp",
+              imageAlt: "Altavento V400 over a mountain range",
               focus: "40% 50%",
               href: "#contact"
             },
             {
-              title: "GESTIONNAIRES",
-              tag: "Gestion immobilière",
-              description: "Vous gérez pour des propriétaires ? \nOn travaille avec vous.",
-              meta: "Un partenaire pour tous vos immeubles",
-              imageSrc: "https://img.b2bpic.net/free-photo/flat-statistics-presentation-with-arrow_23-2149023766.jpg",
-              imageAlt: "Flat of statistics presentation with arrow",
+              title: "V300",
+              tag: "Super-midsize",
+              description: "Super-midsize flight, elevated.",
+              meta: "Range 3,600 nm · High-speed cruise Mach 0.84",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/fleet-6.webp",
+              imageAlt: "Altavento V300 over open water",
               focus: "62% 50%",
               href: "#contact"
             }
@@ -261,24 +262,24 @@ export default function HomePage() {
 
       <div id="reach" data-webild-section="StatementVideoDepthStats" data-webild-section-id="StatementVideoDepthStats-1" data-section="statement">
         <StatementVideoDepthStats
-          label="LE RÉSULTAT"
-          title="150 M$+"
-          description="DE potentiel VALEUR AJOUTÉE pour vos immeuble"
+          label="Global reach"
+          title="8,200 nm"
+          description="One side of the world to the other, nonstop."
           stats={[
             {
-              label: "PARTENAIRES",
-              value: "07"
+              label: "Aircraft in the family",
+              value: "06"
             },
             {
-              label: "STRATÉGIES",
+              label: "High-speed cruise",
               value: "Mach 0.90"
             },
             {
-              label: "INTERLOCUTEUR",
-              value: "UN SEUL"
+              label: "Passengers, V700",
+              value: "Up to 19"
             }
           ]}
-          videoSrc="https://videos.pexels.com/video-files/7647249/7647249-hd_1280_720_24fps.mp4"
+          videoSrc="https://storage.googleapis.com/webild/default/templates/private-jets/reach.mp4"
           hevcSrc="https://storage.googleapis.com/webild/default/templates/private-jets/reach-hevc.mp4"
           posterSrc="https://storage.googleapis.com/webild/default/templates/private-jets/reach-poster.jpg"
         />
@@ -286,41 +287,41 @@ export default function HomePage() {
 
       <div id="support" data-webild-section="FeaturesSupportPhotoCards" data-webild-section-id="FeaturesSupportPhotoCards-1" data-section="features" data-bg="--background" data-bg-edge="hard" data-nav-tone="light">
         <FeaturesSupportPhotoCards
-          label="NOTRE ÉQUIPE"
-          note="UNE DIVISION DE MAPLESTONE"
-          title={"DERRIÈRE\nChaque relation"}
-          description="Une équipe serrée, un seul interlocuteur. Vous parlez directement aux gens qui analysent votre immeuble, bâtissent votre stratégie et suivent les résultats."
+          label="Customer support"
+          note="Wherever you land"
+          title="Never far from home"
+          description="Technicians, parts and engineers on call around the clock, so an aircraft on the other side of the world is looked after as if it never left Savannah."
           items={[
             {
-              tag: "Président",
-              title: "Marc-André Pilon",
-              description: "Direction et stratégie",
-              imageSrc: "https://img.b2bpic.net/free-photo/stylish-businessman-pointing-up_23-2147985446.jpg",
-              imageAlt: "Stylish businessman pointing up",
+              tag: "On the way",
+              title: "Field teams",
+              description: "Flown to your aircraft, wherever it is.",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/support-1.webp",
+              imageAlt: "A field team walking to an aircraft",
               focus: "50% 40%"
             },
             {
-              tag: "Co-Propriétaire",
-              title: "Jacob Fradette",
-              description: "Relations avec les partenaires",
-              imageSrc: "https://img.b2bpic.net/free-photo/pretty-young-man-student-businessman-jacket-holds-his-arms-crossed-isolated-light-grey-wall_231208-6133.jpg",
-              imageAlt: "Pretty young man student businessman in jacket holds his arms crossed isolated on light grey wall",
+              tag: "Worldwide",
+              title: "Service centres",
+              description: "Company-owned, on every continent.",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/support-2.webp",
+              imageAlt: "A business jet in a bright service hangar",
               focus: "72% 50%"
             },
             {
-              tag: "Partenaire",
-              title: "Jean-Sebastien Bergeron",
-              description: "Financement et points SCHL",
-              imageSrc: "https://img.b2bpic.net/free-photo/woman-engineer-builder-standing-with-whatman-paper_23-2148073200.jpg",
-              imageAlt: "Woman engineer and builder standing with Whatman paper",
+              tag: "24 / 7",
+              title: "Technical operations",
+              description: "Engineers on call, day and night.",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/support-3.webp",
+              imageAlt: "A technician walking an owner through a service report",
               focus: "45% 50%"
             },
             {
-              tag: "Directeur",
-              title: "Benjamin Bourdeau",
-              description: "Analyse et subventions",
-              imageSrc: "https://img.b2bpic.net/free-photo/smiley-business-woman-talking-phone_23-2148317321.jpg",
-              imageAlt: "Smiley business woman talking over phone",
+              tag: "In service",
+              title: "A global fleet",
+              description: "Thousands of aircraft flying today.",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/support-4.webp",
+              imageAlt: "A row of business jets on an apron below snowy mountains",
               focus: "50% 60%"
             }
           ]}
@@ -329,10 +330,10 @@ export default function HomePage() {
 
       <div id="contact" data-webild-section="ContactOvalSkyForm" data-webild-section-id="ContactOvalSkyForm-1" data-section="contact" data-bg="--background" data-bg-edge="hard" data-nav-tone="light">
         <ContactOvalSkyForm
-          label="NOUS JOINDRE"
-          title="PARLONS DE VOTRE IMMEUBLE"
-          description="Parlez-nous un peu de votre immeuble. Un membre de notre équipe vous rappelle personnellement, en toute confidentialité."
-          buttonText="ENVOYER MA DEMANDE "
+          label="Private enquiries"
+          title="Begin the journey"
+          description="Tell us where you would like to go. A member of our sales team replies personally, in confidence."
+          buttonText="Send enquiry"
           skySrc="https://storage.googleapis.com/webild/default/templates/private-jets/sky.jpg"
           cloudsSrc="https://storage.googleapis.com/webild/default/templates/private-jets/clouds.webp"
         />
