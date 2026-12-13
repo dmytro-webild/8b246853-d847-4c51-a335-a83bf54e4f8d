@@ -28,11 +28,11 @@ export default function Layout() {
           ]}
           sideLinks={[
             {
-              text: "Savannah, GA",
+              text: "QUÉBEC, CANADA",
               href: "#contact"
             },
             {
-              text: "Contact us",
+              text: "NOUS JOINDRE",
               href: "#contact"
             }
           ]}
