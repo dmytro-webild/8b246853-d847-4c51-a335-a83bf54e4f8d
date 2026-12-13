@@ -135,8 +135,8 @@ export default function StrategyMaplestone() {
             className="kit-card relative rounded-[4px] overflow-hidden min-h-[280px] flex items-center justify-center p-8 text-[#EAE5DB]"
           >
             <Media
-              src="photo://aerial view of city commercial real estate district skyline"
-              alt="Vue aérienne du quartier immobilier commercial"
+              src="https://img.b2bpic.net/free-photo/new-york-city-skyscrapers_649448-5217.jpg"
+              alt="New York City skyscrapers"
               className="absolute inset-0 w-full h-full object-cover opacity-25"
             />
             <div className="relative z-10 text-center max-w-2xl flex flex-col items-center gap-4">
