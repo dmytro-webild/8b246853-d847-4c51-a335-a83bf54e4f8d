@@ -85,8 +85,8 @@ export default function HeroMaplestone() {
                 className="kit-card relative aspect-[4/3] lg:aspect-[4/5] rounded-[4px] overflow-hidden group shadow-2xl"
               >
                 <Media
-                  src="photo://modern commercial real estate building architecture facade"
-                  alt="Immeuble commercial Maplestone Real Estate Investment"
+                  src="https://img.b2bpic.net/free-photo/modern-glass-building-architecture-modern-building-with-structural-lines_158595-6334.jpg"
+                  alt="Modern Glass Building Architecture. Modern building, with structural lines"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#030C10] via-[#030C10]/40 to-transparent" />
