@@ -46,8 +46,8 @@ export default function HeroCabinWindow({
   description = "Every flight is shaped around your time, your comfort and the people you travel with, so the only thing left to think about is where you land.",
   scrollLabel = "Scroll down",
   scrollNote = "To start the journey",
-  imageSrc = "https://img.b2bpic.net/free-photo/beautiful-shot-hill-with-trees-wooden-hut-mountains-background_181624-2780.jpg",
-  imageAlt = "Beautiful shot of a hill with trees and a wooden hut and mountains in the background",
+  imageSrc = "https://storage.googleapis.com/webild/default/templates/private-jets/cabin.webp",
+  imageAlt = "Private jet cabin with an oval window",
   shadeSrc = "https://storage.googleapis.com/webild/default/templates/private-jets/shade.webp",
   className = "",
 }: HeroCabinWindowProps) {
