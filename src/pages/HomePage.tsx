@@ -39,8 +39,8 @@ export default function HomePage() {
 
         <div id="flight" data-webild-section="FeaturesJetFlyby" data-webild-section-id="FeaturesJetFlyby-1" data-section="features">
           <FeaturesJetFlyby
-            titleStart="Born to"
-            titleEnd="go further"
+            sloganLine1="ENGINEERED FOR"
+            sloganLine2="UNLIMITED HORIZONS"
             subtitle="The V700, ultra-long-range"
             specs={[
               {
@@ -56,7 +56,6 @@ export default function HomePage() {
                 value: "Up to 19"
               }
             ]}
-            cloudsSrc="https://storage.googleapis.com/webild/default/templates/private-jets/clouds-soft.webp"
           />
         </div>
 

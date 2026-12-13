@@ -1,20 +1,18 @@
-import { useRef, type CSSProperties } from "react";
+import { useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CustomEase } from "gsap/CustomEase";
 import { useGSAP } from "@gsap/react";
-import { useInView } from "motion/react";
-import BlurReveal from "@/components/kit/BlurReveal";
-import SplitReveal, { EASE_OUT } from "@/components/kit/SplitReveal";
-import { localMediaSrc } from "@/components/kit/mediaSrc";
 import LiquidGlassCarousel from "@/components/library/osmo/sliders/LiquidGlassCarousel";
 
 gsap.registerPlugin(ScrollTrigger, CustomEase, useGSAP);
-const IN = CustomEase.create("aviation-in", "0.5,0,0.75,0");
+const EASE_OUT = CustomEase.create("aviation-out", "0.25,1,0.5,1");
 
 type Spec = { label: string; value: string };
 
 type FeaturesJetFlybyProps = {
+  sloganLine1?: string;
+  sloganLine2?: string;
   titleStart?: string;
   titleEnd?: string;
   subtitle?: string;
@@ -23,110 +21,166 @@ type FeaturesJetFlybyProps = {
   className?: string;
 };
 
-const media = "https://storage.googleapis.com/webild/default/templates/private-jets";
-
 export default function FeaturesJetFlyby({
-  titleStart = "Born to",
-  titleEnd = "go further",
-  subtitle = "The V700, ultra-long-range",
-  specs = [
-    { label: "Range", value: "7,750 nm" },
-    { label: "High-speed cruise", value: "Mach 0.90" },
-    { label: "Passengers", value: "Up to 19" },
-  ],
-  cloudsSrc = `${media}/clouds-soft.webp`,
+  sloganLine1,
+  sloganLine2,
+  titleStart,
+  titleEnd,
   className = "",
 }: FeaturesJetFlybyProps) {
+  const line1Text = sloganLine1 || titleStart || "ENGINEERED FOR";
+  const line2Text = sloganLine2 || titleEnd || "UNLIMITED HORIZONS";
   const rootRef = useRef<HTMLElement>(null);
   const areaRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
-  const jetRef = useRef<HTMLDivElement>(null);
-  const fgRef = useRef<HTMLDivElement>(null);
-  const fgListRef = useRef<HTMLDivElement>(null);
-  const leftRef = useRef<HTMLDivElement>(null);
-  const rightRef = useRef<HTMLDivElement>(null);
-  const botRef = useRef<HTMLDivElement>(null);
-  const titlesOn = useInView(rootRef, { once: true, margin: "0px 0px -65% 0px" });
-  const botOn = useInView(rootRef, { once: true, margin: "0px 0px -80% 0px" });
-  const subLines = subtitle.split(/(?<=,)\s+/);
+  const sloganContainerRef = useRef<HTMLDivElement>(null);
+  const line1Ref = useRef<HTMLDivElement>(null);
+  const line2Ref = useRef<HTMLDivElement>(null);
+  const carouselWrapRef = useRef<HTMLDivElement>(null);
+  const bgOverlayRef = useRef<HTMLDivElement>(null);
+
+  const [controlledIndex, setControlledIndex] = useState(0);
+  const [navToneLight, setNavToneLight] = useState(false);
 
   useGSAP(
     () => {
-      const els = [areaRef, stageRef, jetRef, fgRef, fgListRef, leftRef, rightRef, botRef].map((r) => r.current);
-      if (els.some((el) => !el)) return;
-      const [area, stage, jet, fg, fgList, left, right, bot] = els as HTMLElement[];
+      const area = areaRef.current;
+      const sloganContainer = sloganContainerRef.current;
+      const line1 = line1Ref.current;
+      const line2 = line2Ref.current;
+      const carouselWrap = carouselWrapRef.current;
+      const bgOverlay = bgOverlayRef.current;
 
-      ScrollTrigger.create({
-        trigger: area,
-        start: "top bottom",
-        end: "bottom top",
-        onToggle: (self) => {
-          fgList.style.animationPlayState = self.isActive ? "" : "paused";
-        },
-      });
+      if (!area || !sloganContainer || !line1 || !line2 || !carouselWrap || !bgOverlay) return;
 
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        gsap.set(jet, { opacity: 1, scale: 1 });
+        gsap.set(sloganContainer, { opacity: 0, display: "none" });
+        gsap.set(carouselWrap, { opacity: 1, scale: 1 });
+        gsap.set(bgOverlay, { opacity: 1 });
+        setNavToneLight(true);
         return;
       }
 
-      gsap
-        .timeline({ scrollTrigger: { trigger: area, start: "top top", end: "bottom bottom", scrub: true } })
-        .fromTo(jet, { opacity: 0, scale: 0.8, y: "15vh" }, { opacity: 1, scale: 1, y: "0vh", ease: "power2.out", duration: 0.35 }, 0)
-        .to(jet, { opacity: 0.95, scale: 1.03, ease: "none", duration: 0.3 }, 0.35)
-        .to(stage, { keyframes: { x: [0, -2, 2, -1, 0], y: [0, 1, -1, 0] }, ease: "none", duration: 0.12 }, 0.76)
-        .fromTo(fg, { y: "40vh" }, { y: "-25vh", ease: "none", duration: 1 }, 0)
-        .to(left, { x: "-50vw", ease: IN, duration: 0.3 }, 0.7)
-        .to(right, { x: "50vw", ease: IN, duration: 0.3 }, 0.7)
-        .to(bot, { opacity: 0, y: "4vh", ease: IN, duration: 0.2 }, 0.75);
+      // Main scroll timeline controlling the sequence inside the pinned stage
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: area,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 0.5,
+          onUpdate: (self) => {
+            const p = self.progress;
+
+            // Header tone control: dark text when beige background is active (p >= 0.35)
+            const navEl = document.querySelector<HTMLElement>(".group\\/nav");
+            if (navEl) {
+              if (p >= 0.35 && p < 0.98) {
+                navEl.dataset.tone = "light";
+              } else {
+                delete navEl.dataset.tone;
+              }
+            }
+            setNavToneLight(p >= 0.35);
+
+            // Step 5: Advance slide 1..7 driven by scroll between progress 0.45 and 0.90
+            if (p < 0.45) {
+              setControlledIndex(0);
+            } else if (p >= 0.90) {
+              setControlledIndex(6);
+            } else {
+              const slideProgress = (p - 0.45) / 0.45; // 0.0 to 1.0
+              const idx = Math.min(6, Math.floor(slideProgress * 7));
+              setControlledIndex(idx);
+            }
+          },
+          onLeave: () => {
+            const navEl = document.querySelector<HTMLElement>(".group\\/nav");
+            if (navEl) delete navEl.dataset.tone;
+          },
+          onLeaveBack: () => {
+            const navEl = document.querySelector<HTMLElement>(".group\\/nav");
+            if (navEl) delete navEl.dataset.tone;
+          },
+        },
+      });
+
+      // 1) Slogan reveals left-to-right via gradient & opacity sweep (0.0 to 0.20)
+      tl.fromTo(
+        sloganContainer,
+        { "--reveal-pct": "0%", opacity: 0.2 },
+        { "--reveal-pct": "120%", opacity: 1, duration: 0.2, ease: "none" },
+        0,
+      );
+
+      // 2) Slogan holds full screen (0.20 to 0.28)
+
+      // 3) Slogan exits screen by the sides (0.28 to 0.38)
+      tl.to(line1, { x: "-100vw", opacity: 0, duration: 0.1, ease: EASE_OUT }, 0.28);
+      tl.to(line2, { x: "100vw", opacity: 0, duration: 0.1, ease: EASE_OUT }, 0.28);
+      tl.to(sloganContainer, { opacity: 0, duration: 0.05 }, 0.35);
+
+      // 4) Background shifts to beige & Carousel takes over full screen (0.32 to 0.45)
+      tl.fromTo(bgOverlay, { opacity: 0 }, { opacity: 1, duration: 0.1 }, 0.32);
+      tl.fromTo(
+        carouselWrap,
+        { opacity: 0, scale: 0.92 },
+        { opacity: 1, scale: 1, duration: 0.12, ease: "power2.out" },
+        0.34,
+      );
     },
     { scope: rootRef },
   );
 
   return (
-    <section ref={rootRef} aria-label={`${titleStart} ${titleEnd}`} className={`relative z-[1] ${className}`}>
-      <div ref={areaRef} className="relative h-[400vh]">
-        <div ref={stageRef} data-flight className="sticky top-0 h-[100vh] overflow-hidden">
-          <div className="absolute inset-x-[var(--gutter)] top-[12vh] sm:top-[14vh] z-0 pointer-events-none">
-            <div ref={leftRef}>
-              <SplitReveal text={titleStart} mode="chars" as="h2" className="text-[length:var(--text-h1)] font-[200] leading-none tracking-[0.05em] whitespace-nowrap uppercase" delay={0} show={titlesOn} />
-            </div>
-          </div>
-
+    <section
+      ref={rootRef}
+      aria-label="Liquid Glass Showcase"
+      data-nav-tone={navToneLight ? "light" : undefined}
+      className={`relative z-[1] ${className}`}
+    >
+      {/* Scroll area for pinned sticky section */}
+      <div ref={areaRef} className="relative h-[360vh]">
+        <div ref={stageRef} data-flight className="sticky top-0 h-[100vh] w-full overflow-hidden">
+          {/* Beige background overlay */}
           <div
-            ref={jetRef}
-            className="absolute top-[42vh] sm:top-[44vh] left-1/2 z-[1] w-full max-w-6xl -translate-x-1/2 -translate-y-1/2 px-4 will-change-transform md:px-8 pointer-events-auto"
+            ref={bgOverlayRef}
+            className="absolute inset-0 z-0 bg-background transition-colors duration-500 pointer-events-none"
+            style={{ opacity: 0 }}
+          />
+
+          {/* Step 1 & 2 & 3: Centered Grand Slogan */}
+          <div
+            ref={sloganContainerRef}
+            className="absolute inset-0 z-10 flex flex-col items-center justify-center px-6 text-center pointer-events-none"
+            style={{ "--reveal-pct": "0%" } as React.CSSProperties}
           >
-            <LiquidGlassCarousel className="w-full h-[50vh] min-h-[350px] bg-transparent" />
+            <h2 className="flex flex-col items-center gap-2 text-[length:clamp(2.5rem,8vw,6.5rem)] font-[200] leading-tight tracking-[0.05em] uppercase">
+              <div
+                ref={line1Ref}
+                className="inline-block whitespace-nowrap will-change-transform bg-[linear-gradient(90deg,var(--deep-foreground)_0%,var(--deep-foreground)_calc(var(--reveal-pct)-15%),color-mix(in_srgb,var(--deep-foreground)_20%,transparent)_calc(var(--reveal-pct)+10%))] bg-clip-text text-transparent"
+              >
+                {line1Text}
+              </div>
+              <div
+                ref={line2Ref}
+                className="inline-block whitespace-nowrap will-change-transform bg-[linear-gradient(90deg,var(--deep-foreground)_0%,var(--deep-foreground)_calc(var(--reveal-pct)-15%),color-mix(in_srgb,var(--deep-foreground)_20%,transparent)_calc(var(--reveal-pct)+10%))] bg-clip-text text-transparent"
+              >
+                {line2Text}
+              </div>
+            </h2>
           </div>
 
-          <div ref={fgRef} aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-[-12vh] z-[2] h-[70vh] will-change-transform">
-            <div ref={fgListRef} style={{ "--run": "18s" } as CSSProperties} className="aviation-drift absolute flex h-full">
-              {[0, 1].map((i) => (
-                <img key={i} src={localMediaSrc(cloudsSrc)} alt="" loading="lazy" decoding="async" className="h-full w-auto flex-none opacity-55" />
-              ))}
-            </div>
-          </div>
-
-          <div className="absolute inset-0 z-[3] px-[var(--gutter)] pointer-events-none">
-            <div ref={rightRef} className="absolute top-[66vh] sm:top-[68vh] md:top-[70vh] right-[var(--gutter)]">
-              <SplitReveal text={titleEnd} mode="chars" as="h2" className="text-right text-[length:var(--text-h1)] font-[200] leading-none tracking-[0.05em] whitespace-nowrap uppercase" delay={0} show={titlesOn} />
-            </div>
-            <div ref={botRef} className="absolute inset-x-[var(--gutter)] bottom-[4vh] sm:bottom-[6vh] flex flex-col items-start gap-4 md:flex-row md:items-end md:justify-between md:gap-0 pointer-events-auto">
-              <BlurReveal as="h3" y={0} blurAmount={14} duration={1} ease={EASE_OUT} show={botOn} className="text-[length:var(--text-body-lg)] leading-[1.5] tracking-[var(--lead-tracking)] uppercase">
-                {subLines.map((line, i) => (
-                  <div key={i}>{line}</div>
-                ))}
-              </BlurReveal>
-              <BlurReveal y={0} blurAmount={14} duration={1} ease={EASE_OUT} delay={0.1} show={botOn} className="grid grid-cols-2 gap-x-[28px] gap-y-[18px] md:flex md:gap-[clamp(24px,4vw,64px)]">
-                {specs.map((spec) => (
-                  <div key={spec.label} className="flex flex-col gap-2">
-                    <p className="text-[length:var(--text-label)] tracking-[0.3em] text-soft uppercase">{spec.label}</p>
-                    <p className="text-[length:var(--text-body-lg)] leading-[1.5] tracking-[var(--lead-tracking)] uppercase">{spec.value}</p>
-                  </div>
-                ))}
-              </BlurReveal>
-            </div>
+          {/* Step 4 & 5: Liquid Glass Carousel taking full place */}
+          <div
+            ref={carouselWrapRef}
+            aria-hidden="false"
+            className="absolute inset-0 z-20 flex h-full w-full items-center justify-center will-change-transform"
+            style={{ opacity: 0 }}
+          >
+            <LiquidGlassCarousel
+              controlledIndex={controlledIndex}
+              className="h-full w-full bg-transparent"
+            />
           </div>
         </div>
       </div>
