@@ -1,4 +1,4 @@
-import { useRef, type CSSProperties } from "react";
+import { useRef, useState, useEffect, type CSSProperties } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CustomEase } from "gsap/CustomEase";
@@ -6,17 +6,9 @@ import { useGSAP } from "@gsap/react";
 import { useInView } from "motion/react";
 import BlurReveal from "@/components/kit/BlurReveal";
 import SplitReveal, { EASE_OUT } from "@/components/kit/SplitReveal";
-import { localMediaSrc } from "@/components/kit/mediaSrc";
 
 gsap.registerPlugin(ScrollTrigger, CustomEase, useGSAP);
-const IN = CustomEase.create("aviation-in", "0.5,0,0.75,0");
-
-export type Partner = {
-  name: string;
-  subtitle: string;
-  category?: string;
-  icon?: React.ReactNode;
-};
+const IN = CustomEase.create("subco-in", "0.5,0,0.75,0");
 
 type Spec = { label: string; value: string };
 
@@ -25,238 +17,454 @@ type FeaturesJetFlybyProps = {
   titleEnd?: string;
   subtitle?: string;
   specs?: Spec[];
-  partners?: Partner[];
+  className?: string;
+  // Deprecated props kept for component interface backward compatibility
   imageSrc?: string;
   imageAlt?: string;
   blurImageSrc?: string;
   cloudsSrc?: string;
-  className?: string;
 };
 
-const DEFAULT_PARTNERS: Partner[] = [
+type PartnerLogo = {
+  id: string;
+  name: string;
+  category: string;
+  tagline: string;
+  initials: string;
+  accent: string;
+  pos: {
+    x: number; // % offset from center
+    y: number; // % offset from center
+    z: number; // px depth
+    rx: number; // deg
+    ry: number; // deg
+    rz: number; // deg
+    scale: number;
+  };
+  parallaxFactor: number;
+  svgIcon: React.ReactNode;
+};
+
+const PARTNERS: PartnerLogo[] = [
   {
-    name: "SCHL / CMHC",
-    subtitle: "Programmes APE & MLI Select",
-    category: "Institutionnel",
-    icon: (
-      <svg className="w-6 h-6 md:w-7 md:h-7 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <path d="M3 21h18M3 10l9-7 9 7v11H3V10z" />
-        <path d="M9 14h6v7H9z" />
+    id: "maplestone",
+    name: "MAPLESTONE",
+    category: "Real Estate Investment",
+    tagline: "Rooted here. Built to last.",
+    initials: "M",
+    accent: "#2ae8a8",
+    pos: { x: -26, y: -22, z: 140, rx: 8, ry: -14, rz: -3, scale: 1.05 },
+    parallaxFactor: 1.35,
+    svgIcon: (
+      <svg className="w-8 h-8" viewBox="0 0 40 40" fill="none">
+        <path d="M20 4L32 16L26 34H14L8 16L20 4Z" fill="currentColor" fillOpacity="0.2" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+        <path d="M20 4V34M14 16L26 16M8 16L20 24L32 16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
       </svg>
     ),
   },
   {
-    name: "Desjardins",
-    subtitle: "Financement Commercial",
-    category: "Bancaire",
-    icon: (
-      <svg className="w-6 h-6 md:w-7 md:h-7 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+    id: "swiss-prime",
+    name: "SWISS PRIME SITE",
+    category: "Fonds Immobilier",
+    tagline: "Leader Suisse de l'Investissement",
+    initials: "SPS",
+    accent: "#e2c488",
+    pos: { x: 22, y: -28, z: -60, rx: -6, ry: 12, rz: 4, scale: 0.95 },
+    parallaxFactor: 0.8,
+    svgIcon: (
+      <svg className="w-8 h-8" viewBox="0 0 40 40" fill="none">
+        <rect x="8" y="8" width="24" height="24" rx="3" stroke="currentColor" strokeWidth="2" />
+        <path d="M8 20H32M20 8V32M14 14L26 26" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
       </svg>
     ),
   },
   {
-    name: "Hydro-Québec",
-    subtitle: "Subventions ÉcoÉnergie",
-    category: "Énergie",
-    icon: (
-      <svg className="w-6 h-6 md:w-7 md:h-7 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+    id: "psp-property",
+    name: "PSP SWISS PROPERTY",
+    category: "Patrimoine Immobilier",
+    tagline: "Immeubles Tertiaires & Résidentiels",
+    initials: "PSP",
+    accent: "#a8e6cf",
+    pos: { x: -35, y: 4, z: -160, rx: 12, ry: -8, rz: -5, scale: 0.88 },
+    parallaxFactor: 0.65,
+    svgIcon: (
+      <svg className="w-8 h-8" viewBox="0 0 40 40" fill="none">
+        <path d="M10 32V14L20 6L30 14V32H10Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+        <path d="M16 20H24V32H16V20Z" fill="currentColor" fillOpacity="0.3" stroke="currentColor" strokeWidth="1.5" />
       </svg>
     ),
   },
   {
-    name: "Énergir",
-    subtitle: "Transition & Décarbonation",
-    category: "Énergie",
-    icon: (
-      <svg className="w-6 h-6 md:w-7 md:h-7 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 6v6l4 2" />
+    id: "subco-capital",
+    name: "SUBCO VALORISATION",
+    category: "Optimisation & Clé en Main",
+    tagline: "Efficacité Énergétique & Subventions",
+    initials: "SUBCO",
+    accent: "#48ebd0",
+    pos: { x: -2, y: -4, z: 240, rx: -6, ry: 6, rz: 2, scale: 1.15 },
+    parallaxFactor: 1.6,
+    svgIcon: (
+      <svg className="w-10 h-10" viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="15" stroke="currentColor" strokeWidth="2" strokeDasharray="4 2" />
+        <path d="M14 24L20 12L26 24L20 20L14 24Z" fill="currentColor" />
+        <path d="M20 20V30" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
       </svg>
     ),
   },
   {
-    name: "Banque Nationale",
-    subtitle: "Crédit & Capital Immobilier",
-    category: "Bancaire",
-    icon: (
-      <svg className="w-6 h-6 md:w-7 md:h-7 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <rect x="3" y="3" width="7" height="7" rx="1" />
-        <rect x="14" y="3" width="7" height="7" rx="1" />
-        <rect x="14" y="14" width="7" height="7" rx="1" />
-        <rect x="3" y="14" width="7" height="7" rx="1" />
+    id: "wuest-partner",
+    name: "WÜEST PARTNER",
+    category: "Expertise & Conseil",
+    tagline: "Évaluation & Durabilité Immobilière",
+    initials: "WP",
+    accent: "#ffffff",
+    pos: { x: 30, y: 8, z: 40, rx: 5, ry: -16, rz: -2, scale: 1.0 },
+    parallaxFactor: 1.1,
+    svgIcon: (
+      <svg className="w-8 h-8" viewBox="0 0 40 40" fill="none">
+        <path d="M8 12L20 32L32 12" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M14 12L20 22L26 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
       </svg>
     ),
   },
   {
-    name: "Fonds FTQ",
-    subtitle: "Investissement Durable",
-    category: "Fonds",
-    icon: (
-      <svg className="w-6 h-6 md:w-7 md:h-7 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-        <path d="M12 8v8M8 12h8" />
+    id: "realstone",
+    name: "REALSTONE SA",
+    category: "Gestion d'Actifs",
+    tagline: "Investissement Durable Suisse",
+    initials: "RS",
+    accent: "#72dfc4",
+    pos: { x: -18, y: 26, z: -30, rx: -8, ry: 10, rz: 3, scale: 0.96 },
+    parallaxFactor: 0.9,
+    svgIcon: (
+      <svg className="w-8 h-8" viewBox="0 0 40 40" fill="none">
+        <rect x="6" y="16" width="12" height="18" rx="2" stroke="currentColor" strokeWidth="1.8" />
+        <rect x="22" y="8" width="12" height="26" rx="2" stroke="currentColor" strokeWidth="1.8" fill="currentColor" fillOpacity="0.2" />
       </svg>
     ),
   },
   {
-    name: "BMO Commercial",
-    subtitle: "Gestion d'Actifs Immobilier",
-    category: "Bancaire",
-    icon: (
-      <svg className="w-6 h-6 md:w-7 md:h-7 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 3a9 9 0 0 1 9 9M3 12a9 9 0 0 1 9-9" />
-        <path d="M12 8l2.5 5h-5L12 8z" />
+    id: "procimmo",
+    name: "PROCIMMO SA",
+    category: "Gestion Immobilière",
+    tagline: "Fonds Immobiliers Spécialisés",
+    initials: "PROC",
+    accent: "#52c2a5",
+    pos: { x: 16, y: 30, z: 150, rx: 10, ry: -12, rz: -4, scale: 1.08 },
+    parallaxFactor: 1.4,
+    svgIcon: (
+      <svg className="w-8 h-8" viewBox="0 0 40 40" fill="none">
+        <polygon points="20,4 35,13 35,27 20,36 5,27 5,13" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" fill="currentColor" fillOpacity="0.15" />
+        <circle cx="20" cy="20" r="5" fill="currentColor" />
+      </svg>
+    ),
+  },
+  {
+    id: "naef",
+    name: "NAEF IMMOBILIER",
+    category: "Régie & Gérance",
+    tagline: "Valorisation & Gestion de Parcs",
+    initials: "NAEF",
+    accent: "#d4af37",
+    pos: { x: 36, y: -12, z: -180, rx: -10, ry: 16, rz: 6, scale: 0.85 },
+    parallaxFactor: 0.6,
+    svgIcon: (
+      <svg className="w-8 h-8" viewBox="0 0 40 40" fill="none">
+        <path d="M8 32C8 20 18 10 32 10V32H8Z" stroke="currentColor" strokeWidth="2" fill="currentColor" fillOpacity="0.2" />
+        <circle cx="24" cy="18" r="4" stroke="currentColor" strokeWidth="1.5" />
+      </svg>
+    ),
+  },
+  {
+    id: "schl-partner",
+    name: "PROGRAMMES SCHL & BKN",
+    category: "Accompagnement Subventions",
+    tagline: "Points Énergétiques & Financement",
+    initials: "SCHL",
+    accent: "#6ee7b7",
+    pos: { x: -38, y: -34, z: 20, rx: 6, ry: -6, rz: -2, scale: 0.92 },
+    parallaxFactor: 0.85,
+    svgIcon: (
+      <svg className="w-8 h-8" viewBox="0 0 40 40" fill="none">
+        <path d="M20 6L34 16V34H6V16L20 6Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+        <path d="M15 22L19 26L26 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     ),
   },
 ];
 
-const media = "https://storage.googleapis.com/webild/default/templates/private-jets";
-const GLINT = "linear-gradient(100deg, color-mix(in srgb, var(--deep-foreground) 0%, transparent) 0%, color-mix(in srgb, var(--deep-foreground) 4%, transparent) 22%, color-mix(in srgb, var(--deep-foreground) 16%, transparent) 38%, color-mix(in srgb, var(--deep-foreground) 28%, transparent) 50%, color-mix(in srgb, var(--deep-foreground) 16%, transparent) 62%, color-mix(in srgb, var(--deep-foreground) 4%, transparent) 78%, color-mix(in srgb, var(--deep-foreground) 0%, transparent) 100%)";
-const FLARE = "radial-gradient(40% 32% at 18% 22%, color-mix(in srgb, var(--deep-foreground) 90%, transparent), color-mix(in srgb, color-mix(in srgb, var(--shade) 40%, var(--deep-foreground)) 35%, transparent) 45%, transparent 75%), radial-gradient(120% 90% at 20% 20%, color-mix(in srgb, color-mix(in srgb, var(--shade) 25%, var(--deep-foreground)) 35%, transparent), transparent 60%)";
-
 export default function FeaturesJetFlyby({
   titleStart = "ILS NOUS FONT",
   titleEnd = "CONFIANCE.",
-  subtitle = "Partenaires stratégiques en valorisation énergétique et immobilière",
-  partners = DEFAULT_PARTNERS,
-  imageSrc = `${media}/jet.webp`,
-  imageAlt = "Partenaires SUBCO Immobilier",
-  blurImageSrc = `${media}/jet-blur.webp`,
-  cloudsSrc = `${media}/clouds-soft.webp`,
+  subtitle = "Nous accompagnons les propriétaires et les investisseurs immobiliers dans l'optimisation énergétique et la valorisation de leurs immeubles.",
+  specs = [
+    { label: "Immeubles valorisés", value: "+120" },
+    { label: "Performance énergétique", value: "-35% CO₂" },
+    { label: "Subventions SCHL", value: "100% gérées" },
+  ],
   className = "",
 }: FeaturesJetFlybyProps) {
   const rootRef = useRef<HTMLElement>(null);
   const areaRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
-  const jetRef = useRef<HTMLDivElement>(null);
-  const imgRef = useRef<HTMLImageElement>(null);
-  const blurRef = useRef<HTMLImageElement>(null);
-  const glintRef = useRef<HTMLDivElement>(null);
-  const flareRef = useRef<HTMLDivElement>(null);
-  const fgRef = useRef<HTMLDivElement>(null);
-  const fgListRef = useRef<HTMLDivElement>(null);
+  const scene3dRef = useRef<HTMLDivElement>(null);
+  const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
   const leftRef = useRef<HTMLDivElement>(null);
   const rightRef = useRef<HTMLDivElement>(null);
   const botRef = useRef<HTMLDivElement>(null);
+
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const titlesOn = useInView(rootRef, { once: true, margin: "0px 0px -65% 0px" });
   const botOn = useInView(rootRef, { once: true, margin: "0px 0px -80% 0px" });
-  const jetMask = `url("${localMediaSrc(imageSrc)}") center / 100% 100% no-repeat`;
+  const subLines = subtitle.split(/(?<=[.!?])\s+/);
+
+  // Mouse tilt interaction effect
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      const { innerWidth, innerHeight } = window;
+      const x = (e.clientX / innerWidth - 0.5) * 2;
+      const y = (e.clientY / innerHeight - 0.5) * 2;
+      setMousePos({ x, y });
+    };
+
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, []);
 
   useGSAP(
     () => {
-      const els = [areaRef, stageRef, jetRef, imgRef, blurRef, glintRef, flareRef, fgRef, fgListRef, leftRef, rightRef, botRef].map((r) => r.current);
-      if (els.some((el) => !el)) return;
-      const [area, stage, jet, img, blur, glint, flare, fg, fgList, left, right, bot] = els as HTMLElement[];
+      const area = areaRef.current;
+      const stage = stageRef.current;
+      const scene3d = scene3dRef.current;
+      const left = leftRef.current;
+      const right = rightRef.current;
+      const bot = botRef.current;
 
-      ScrollTrigger.create({
-        trigger: area,
-        start: "top bottom",
-        end: "bottom top",
-        onToggle: (self) => {
-          fgList.style.animationPlayState = self.isActive ? "" : "paused";
-        },
-      });
+      if (!area || !stage || !scene3d) return;
+
+      const cardElements = cardsRef.current.filter(Boolean) as HTMLDivElement[];
 
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        gsap.set(jet, { x: "1vw", y: "3vh", scale: 0.94, rotate: -2.5 });
         return;
       }
 
-      gsap
-        .timeline({ scrollTrigger: { trigger: area, start: "top top", end: "bottom bottom", scrub: true } })
-        .fromTo(jet, { x: "22vw", y: "46vh", scale: 0.1, rotate: 7 }, { x: "1vw", y: "3vh", scale: 0.94, rotate: -2.5, ease: "power3.out", duration: 0.32 }, 0)
-        .fromTo(img, { opacity: 0 }, { opacity: 1, ease: "power1.out", duration: 0.12 }, 0.02)
-        .to(jet, { x: "-2vw", y: "1vh", scale: 1.04, rotate: -4, ease: "none", duration: 0.3 }, 0.32)
-        .fromTo(glint, { xPercent: -100 }, { xPercent: 150, ease: "sine.inOut", duration: 0.26 }, 0.34)
-        .to(jet, { x: "-175vw", y: "-85vh", scale: 2.6, rotate: -12, ease: "power3.in", duration: 0.38 }, 0.62)
-        .to(blur, { opacity: 1, ease: "power2.in", duration: 0.14 }, 0.66)
-        .to(img, { opacity: 0, ease: "power2.in", duration: 0.12 }, 0.72)
-        .to(flare, { keyframes: { opacity: [0, 0.65, 0] }, ease: "none", duration: 0.16 }, 0.72)
-        .to(stage, { keyframes: { x: [0, -7, 5, -4, 2, 0], y: [0, 4, -5, 3, -1, 0] }, ease: "none", duration: 0.12 }, 0.76)
-        .fromTo(fg, { y: "40vh" }, { y: "-25vh", ease: "none", duration: 1 }, 0)
-        .to(left, { x: "-50vw", ease: IN, duration: 0.3 }, 0.7)
-        .to(right, { x: "50vw", ease: IN, duration: 0.3 }, 0.7)
-        .to(bot, { opacity: 0, y: "4vh", ease: IN, duration: 0.2 }, 0.75);
+      const mainTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: area,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 1.2,
+        },
+      });
+
+      // Overall 3D Scene translation and subtle rotation on scroll
+      mainTl.fromTo(
+        scene3d,
+        {
+          rotateX: 12,
+          rotateY: -8,
+          scale: 0.9,
+          z: -100,
+        },
+        {
+          rotateX: -10,
+          rotateY: 14,
+          scale: 1.15,
+          z: 200,
+          ease: "none",
+        },
+        0
+      );
+
+      // Parallax movement for each 3D partner card at different speeds & depths
+      cardElements.forEach((card, idx) => {
+        const partner = PARTNERS[idx];
+        if (!partner) return;
+
+        const depthDelta = partner.parallaxFactor * 420;
+        const xDelta = partner.pos.x * 0.45;
+        const yDelta = partner.pos.y * 0.35 - depthDelta * 0.12;
+
+        mainTl.fromTo(
+          card,
+          {
+            x: `${partner.pos.x}vw`,
+            y: `${partner.pos.y}vh`,
+            z: partner.pos.z,
+            rotateX: partner.pos.rx,
+            rotateY: partner.pos.ry,
+            rotateZ: partner.pos.rz,
+            scale: partner.pos.scale,
+            opacity: 0.7,
+          },
+          {
+            x: `${partner.pos.x + xDelta}vw`,
+            y: `${partner.pos.y + yDelta}vh`,
+            z: partner.pos.z + depthDelta,
+            rotateX: partner.pos.rx + 22,
+            rotateY: partner.pos.ry - 18,
+            rotateZ: partner.pos.rz + 6,
+            scale: partner.pos.scale * 1.18,
+            opacity: 1,
+            ease: "power2.out",
+          },
+          0
+        );
+      });
+
+      // Fade title splits out as user reaches bottom of the scroll track
+      if (left && right && bot) {
+        mainTl
+          .to(left, { x: "-40vw", opacity: 0.3, ease: IN }, 0.7)
+          .to(right, { x: "40vw", opacity: 0.3, ease: IN }, 0.7)
+          .to(bot, { opacity: 0.9, y: "-1vh", ease: "power1.out" }, 0.75);
+      }
     },
-    { scope: rootRef },
+    { scope: rootRef }
   );
 
   return (
-    <section ref={rootRef} aria-label={`${titleStart} ${titleEnd}`} className={`relative z-[1] ${className}`}>
+    <section ref={rootRef} aria-label={`${titleStart} ${titleEnd}`} className={`relative z-[1] bg-[#0D3529] text-white ${className}`}>
+      {/* Background with SUBCO colors (#0D3529, forest green gradients, ambient glowing light) */}
+      <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,#165240_0%,#0d3529_55%,#051b14_100%)] opacity-95" />
+        <div
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[85vw] h-[65vh] bg-[radial-gradient(circle_at_center,rgba(42,232,168,0.12)_0%,rgba(13,53,41,0)_70%)] blur-3xl transition-transform duration-700 ease-out"
+          style={{
+            transform: `translate(calc(-50% + ${mousePos.x * 25}px), calc(-50% + ${mousePos.y * 25}px))`,
+          }}
+        />
+        <div className="absolute top-[-10vh] right-[-10vw] w-[50vw] h-[50vh] bg-[radial-gradient(circle_at_center,rgba(226,196,136,0.08)_0%,transparent_60%)] blur-3xl" />
+        <div className="absolute bottom-[-10vh] left-[-10vw] w-[60vw] h-[60vh] bg-[radial-gradient(circle_at_center,rgba(168,230,207,0.07)_0%,transparent_60%)] blur-3xl" />
+      </div>
+
       <div ref={areaRef} className="relative h-[400vh]">
         <div ref={stageRef} data-flight className="sticky top-0 h-[100vh] overflow-hidden">
-          <div className="absolute inset-x-[var(--gutter)] top-[15.5vh] z-0">
+          {/* Top Left Title */}
+          <div className="absolute inset-x-[var(--gutter)] top-[15.5vh] z-10 pointer-events-none">
             <div ref={leftRef}>
-              <SplitReveal text={titleStart} mode="chars" as="h2" className="text-[length:var(--text-h1)] font-[200] leading-none tracking-[0.05em] whitespace-nowrap uppercase" delay={0} show={titlesOn} />
+              <SplitReveal
+                text={titleStart}
+                mode="chars"
+                as="h2"
+                className="text-[length:var(--text-h1)] font-[200] leading-none tracking-[0.05em] whitespace-nowrap uppercase text-white/90 drop-shadow-[0_4px_24px_rgba(0,0,0,0.5)]"
+                delay={0}
+                show={titlesOn}
+              />
             </div>
           </div>
 
+          {/* 3D Partner Logos Stage */}
           <div
-            ref={jetRef}
-            style={{ margin: "calc(var(--jw) * -0.1728) 0 0 calc(var(--jw) / -2)" } as CSSProperties}
-            className="absolute top-1/2 left-1/2 z-[1] w-[var(--jw)] [--jw:104vw] will-change-transform md:[--jw:78vw]"
+            className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none"
+            style={{ perspective: "1200px" }}
           >
-            <img
-              ref={imgRef}
-              src={localMediaSrc(imageSrc)}
-              alt={imageAlt}
-              loading="lazy"
-              decoding="async"
-              className="block h-auto w-full drop-shadow-[0_3vw_4vw_color-mix(in_srgb,var(--sky-7)_25%,transparent)]"
-            />
-            <img ref={blurRef} src={localMediaSrc(blurImageSrc)} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full opacity-0" />
-            <div aria-hidden="true" style={{ mask: jetMask, WebkitMask: jetMask }} className="pointer-events-none absolute inset-0 overflow-hidden">
-              <div ref={glintRef} style={{ backgroundImage: GLINT, transform: "translateX(-100%)" }} className="absolute top-[-20%] bottom-[-20%] left-0 w-[70%] mix-blend-screen will-change-transform" />
-            </div>
-          </div>
+            <div
+              ref={scene3dRef}
+              className="relative w-full h-full flex items-center justify-center transition-colors duration-300 ease-out will-change-transform"
+              style={{
+                transformStyle: "preserve-3d",
+                transform: `rotateX(${mousePos.y * -4}deg) rotateY(${mousePos.x * 6}deg)`,
+              }}
+            >
+              {PARTNERS.map((partner, index) => (
+                <div
+                  key={partner.id}
+                  ref={(el) => {
+                    cardsRef.current[index] = el;
+                  }}
+                  style={
+                    {
+                      "--partner-accent": partner.accent,
+                      "--float-delay": `${(index % 4) * 0.8}s`,
+                    } as CSSProperties
+                  }
+                  className="absolute pointer-events-auto group will-change-transform"
+                >
+                  {/* Glassmorphism Card Frame */}
+                  <div className="relative flex flex-col items-start gap-3 p-5 md:p-6 rounded-2xl bg-[#0d3529]/65 backdrop-blur-xl border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.55),0_0_30px_color-mix(in_srgb,var(--partner-accent)_15%,transparent)] transition-all duration-500 hover:border-white/40 hover:scale-105 hover:shadow-[0_30px_60px_rgba(0,0,0,0.7),0_0_40px_color-mix(in_srgb,var(--partner-accent)_30%,transparent)]">
+                    {/* Top row: Icon + Initials badge */}
+                    <div className="flex items-center justify-between w-full gap-6">
+                      <div className="p-2.5 rounded-xl bg-white/10 text-[var(--partner-accent)] border border-white/10 shadow-inner group-hover:bg-white/20 transition-colors">
+                        {partner.svgIcon}
+                      </div>
+                      <span className="text-xs font-mono tracking-widest px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-white/70">
+                        {partner.initials}
+                      </span>
+                    </div>
 
-          <div ref={fgRef} aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-[-12vh] z-[2] h-[70vh] will-change-transform">
-            <div ref={fgListRef} style={{ "--run": "18s" } as CSSProperties} className="aviation-drift absolute flex h-full">
-              {[0, 1].map((i) => (
-                <img key={i} src={localMediaSrc(cloudsSrc)} alt="" loading="lazy" decoding="async" className="h-full w-auto flex-none opacity-55" />
+                    {/* Partner Name & Details */}
+                    <div className="flex flex-col gap-0.5 mt-1">
+                      <h3 className="text-base md:text-lg font-semibold tracking-wide uppercase text-white group-hover:text-[var(--partner-accent)] transition-colors">
+                        {partner.name}
+                      </h3>
+                      <p className="text-xs tracking-wider uppercase text-emerald-200/80 font-medium">
+                        {partner.category}
+                      </p>
+                    </div>
+
+                    {/* Subtle Tagline */}
+                    <p className="text-[11px] leading-relaxed text-white/60 font-light max-w-[200px] border-t border-white/10 pt-2 mt-1">
+                      {partner.tagline}
+                    </p>
+
+                    {/* Corner accent glow */}
+                    <div className="absolute top-0 right-0 w-16 h-16 bg-[radial-gradient(circle_at_top_right,color-mix(in_srgb,var(--partner-accent)_20%,transparent)_0%,transparent_70%)] rounded-tr-2xl pointer-events-none" />
+                  </div>
+                </div>
               ))}
             </div>
           </div>
 
-          <div ref={flareRef} aria-hidden="true" style={{ backgroundImage: FLARE }} className="pointer-events-none absolute inset-0 z-[2] opacity-0" />
-
-          <div className="absolute inset-0 z-[3] px-[var(--gutter)] flex flex-col justify-between py-[6vh] pointer-events-none">
-            <div className="w-full flex items-start justify-end pointer-events-auto">
-              <div ref={rightRef} className="pt-[6vh]">
-                <SplitReveal text={titleEnd} mode="chars" as="h2" className="text-right text-[length:var(--text-h1)] font-[200] leading-none tracking-[0.05em] whitespace-nowrap uppercase text-white" delay={0} show={titlesOn} />
+          {/* Top Right Title */}
+          <div className="absolute inset-0 z-10 px-[var(--gutter)] pointer-events-none">
+            <div className="absolute inset-x-[var(--gutter)] top-[15.5vh] flex items-start justify-end">
+              <div ref={rightRef} className="absolute top-[46vh] right-0">
+                <SplitReveal
+                  text={titleEnd}
+                  mode="chars"
+                  as="h2"
+                  className="text-right text-[length:var(--text-h1)] font-[200] leading-none tracking-[0.05em] whitespace-nowrap uppercase text-white/90 drop-shadow-[0_4px_24px_rgba(0,0,0,0.5)]"
+                  delay={0}
+                  show={titlesOn}
+                />
               </div>
             </div>
 
-            <div ref={botRef} className="w-full pointer-events-auto flex flex-col gap-4 md:gap-5 max-w-7xl mx-auto pb-4">
-              <BlurReveal y={0} blurAmount={14} duration={1} ease={EASE_OUT} show={botOn} className="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-white/10 pb-3">
-                <div>
-                  <span className="text-xs font-mono uppercase tracking-[0.25em] text-sky-400">Réseau d'excellence</span>
-                  <h3 className="text-lg md:text-xl font-light tracking-wide text-white uppercase mt-1">
-                    {subtitle}
-                  </h3>
-                </div>
-                <p className="text-xs md:text-sm text-white/70 max-w-md">
-                  7 institutions majeures qui accompagnent SUBCO dans l'optimisation éco-énergétique et la valorisation du patrimoine immobilier.
-                </p>
+            {/* Bottom Section: Subtitle & Specs */}
+            <div
+              ref={botRef}
+              className="absolute inset-x-[var(--gutter)] bottom-[7vh] flex flex-col items-start gap-6 md:flex-row md:items-end md:justify-between md:gap-12 pointer-events-auto"
+            >
+              <BlurReveal
+                as="div"
+                y={0}
+                blurAmount={14}
+                duration={1}
+                ease={EASE_OUT}
+                show={botOn}
+                className="max-w-xl text-[length:var(--text-body-lg)] leading-[1.6] tracking-[var(--lead-tracking)] text-emerald-100/90 font-light"
+              >
+                {subLines.map((line, i) => (
+                  <p key={i} className="mb-2 last:mb-0">
+                    {line}
+                  </p>
+                ))}
               </BlurReveal>
 
-              <BlurReveal y={0} blurAmount={14} duration={1} ease={EASE_OUT} delay={0.1} show={botOn} className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3">
-                {partners.map((partner, i) => (
-                  <div
-                    key={i}
-                    className="group relative bg-black/50 backdrop-blur-md border border-white/10 hover:border-sky-400/50 hover:bg-sky-950/40 transition-all duration-300 rounded-xl p-3.5 flex flex-col items-center justify-between text-center gap-2 min-h-[120px] shadow-lg"
-                  >
-                    <div className="p-2.5 rounded-lg bg-sky-500/10 text-sky-400 group-hover:bg-sky-500/20 group-hover:scale-110 transition-all duration-300">
-                      {partner.icon}
-                    </div>
-                    <div>
-                      <h4 className="text-xs font-bold text-white tracking-wide uppercase">{partner.name}</h4>
-                      <p className="text-[10px] text-white/60 tracking-tight leading-tight mt-0.5">{partner.subtitle}</p>
-                    </div>
+              <BlurReveal
+                y={0}
+                blurAmount={14}
+                duration={1}
+                ease={EASE_OUT}
+                delay={0.1}
+                show={botOn}
+                className="grid grid-cols-2 gap-x-8 gap-y-4 md:flex md:gap-[clamp(24px,4vw,64px)]"
+              >
+                {specs.map((spec) => (
+                  <div key={spec.label} className="flex flex-col gap-1.5 p-3 rounded-xl bg-white/5 backdrop-blur-md border border-white/10">
+                    <p className="text-[length:var(--text-label)] tracking-[0.2em] text-emerald-300/80 uppercase font-mono">{spec.label}</p>
+                    <p className="text-[length:var(--text-body-lg)] font-semibold leading-none tracking-wide text-white uppercase">{spec.value}</p>
                   </div>
                 ))}
               </BlurReveal>
