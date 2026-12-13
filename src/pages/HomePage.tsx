@@ -41,25 +41,11 @@ export default function HomePage() {
 
         <div id="flight" data-webild-section="FeaturesJetFlyby" data-webild-section-id="FeaturesJetFlyby-1" data-section="features">
           <FeaturesJetFlyby
-            titleStart="Born to"
-            titleEnd="go further"
-            subtitle="The V700, ultra-long-range"
-            specs={[
-              {
-                label: "Range",
-                value: "7,750 nm"
-              },
-              {
-                label: "High-speed cruise",
-                value: "Mach 0.90"
-              },
-              {
-                label: "Passengers",
-                value: "Up to 19"
-              }
-            ]}
+            titleStart="ILS NOUS FONT"
+            titleEnd="CONFIANCE."
+            subtitle="Partenaires stratégiques et institutions d'excellence"
             imageSrc="https://storage.googleapis.com/webild/default/templates/private-jets/jet.webp"
-            imageAlt="Altavento V700 in flight"
+            imageAlt="Partenaires SUBCO Immobilier"
             blurImageSrc="https://storage.googleapis.com/webild/default/templates/private-jets/jet-blur.webp"
             cloudsSrc="https://storage.googleapis.com/webild/default/templates/private-jets/clouds-soft.webp"
           />
