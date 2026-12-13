@@ -82,7 +82,7 @@ export default function FeaturesLiquidGlassCarousel({
       </div>
 
       {/* 7 empty invisible blocks, each 100vh tall, numbered 1 to 7 */}
-      <div className="pointer-events-none aria-hidden">
+      <div className="pointer-events-none aria-hidden -mt-[50vh]">
         {[1, 2, 3, 4, 5, 6, 7].map((num) => (
           <div
             key={num}
