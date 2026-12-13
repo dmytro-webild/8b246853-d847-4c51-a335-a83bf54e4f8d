@@ -4,7 +4,6 @@ import AboutScrollLitStats from "@/components/sections/about/AboutScrollLitStats
 import FeaturesPlanWipe from "@/components/sections/features/FeaturesPlanWipe";
 import ProductFleetBentoCards from "@/components/sections/product/ProductFleetBentoCards";
 import StatementVideoDepthStats from "@/components/sections/statement/StatementVideoDepthStats";
-import AboutCraftPortraitList from "@/components/sections/about/AboutCraftPortraitList";
 import FeaturesSupportPhotoCards from "@/components/sections/features/FeaturesSupportPhotoCards";
 import ContactOvalSkyForm from "@/components/sections/contact/ContactOvalSkyForm";
 import LoaderGradientMaskWipe from "@/components/loaders/LoaderGradientMaskWipe";
@@ -279,34 +278,6 @@ export default function HomePage() {
           videoSrc="https://storage.googleapis.com/webild/default/templates/private-jets/reach.mp4"
           hevcSrc="https://storage.googleapis.com/webild/default/templates/private-jets/reach-hevc.mp4"
           posterSrc="https://storage.googleapis.com/webild/default/templates/private-jets/reach-poster.jpg"
-        />
-      </div>
-
-      <div id="craft" data-webild-section="AboutCraftPortraitList" data-webild-section-id="AboutCraftPortraitList-1" data-section="about" data-bg="--background" data-bg-edge="hard" data-nav-tone="light">
-        <AboutCraftPortraitList
-          label="Craftsmanship"
-          title="Made by hand"
-          description="Every cabin is finished by people who have spent their careers on a single craft. Leather is cut, stitched and fitted by hand, veneers are book-matched from one log, and every panel is tuned for quiet before it leaves the hangar."
-          items={[
-            {
-              title: "Leather",
-              description: "Hand-stitched, chosen hide by hide."
-            },
-            {
-              title: "Veneer",
-              description: "Book-matched from a single log."
-            },
-            {
-              title: "Acoustics",
-              description: "The quietest cabins in business aviation."
-            },
-            {
-              title: "Air",
-              description: "100% fresh air, never recirculated."
-            }
-          ]}
-          imageSrc="https://storage.googleapis.com/webild/default/templates/private-jets/craft.webp"
-          imageAlt="A craftsman hand-stitching ivory leather on a cabin seat"
         />
       </div>
 
