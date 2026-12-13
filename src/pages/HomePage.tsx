@@ -189,7 +189,7 @@ export default function HomePage() {
               description: "Une stratégie d'ensemble pour tout votre portefeuille.",
               meta: "Analyse immeuble par immeuble · Un seul interlocuteur",
               linkText: "Parlons de votre portefeuille",
-              imageSrc: "https://img.b2bpic.net/free-photo/exterior-building-residential-area_23-2147694690.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797204736503-sx2r8gx2.png",
               imageAlt: "Exterior of building residential area",
               focus: "48% 50%",
               href: "#contact"
@@ -200,7 +200,7 @@ export default function HomePage() {
               description: "Là où chaque optimisation pèse le plus.",
               meta: "Subventions · Points SCHL · Haute efficacité",
               linkText: "Parlons de votre immeuble",
-              imageSrc: "https://img.b2bpic.net/free-photo/businessman-white-helmet-near-solar-battery_1157-35701.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797204607572-gb6lzh0d.png",
               imageAlt: "Businessman in a white helmet near solar battery",
               focus: "58% 50%",
               href: "#contact"
@@ -211,7 +211,7 @@ export default function HomePage() {
               description: "Un plan clair, logement par logement.",
               meta: "Subventions · Points SCHL · Haute efficacité",
               linkText: "Parlons de votre immeuble",
-              imageSrc: "https://img.b2bpic.net/free-photo/man-using-smartphone-his-automated-home_23-2149036892.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797204869546-cdbcp904.png",
               imageAlt: "Man using a smartphone in his automated home",
               focus: "46% 50%",
               href: "#contact"
@@ -222,7 +222,7 @@ export default function HomePage() {
               description: "On coordonne, vous suivez les résultats.",
               meta: "Subventions · Points SCHL · Haute efficacité",
               linkText: "Parlons de votre immeuble",
-              imageSrc: "https://img.b2bpic.net/free-photo/businesswoman-siting-front-laptop-looking-blueprint-office_23-2148182952.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797204979455-5vu5i04g.png",
               imageAlt: "Businesswoman siting in front of laptop looking at blueprint at office",
               focus: "55% 50%",
               href: "#contact"
@@ -233,7 +233,7 @@ export default function HomePage() {
               description: "La même démarche, adaptée à votre taille.",
               meta: "Subventions · Points SCHL · Haute efficacité",
               linkText: "Parlons de votre immeuble",
-              imageSrc: "https://img.b2bpic.net/free-photo/couch-with-cushion_1203-9.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797205049334-lj7gom32.png",
               imageAlt: "Couch with a cushion",
               focus: "40% 50%",
               href: "#contact"
@@ -244,7 +244,7 @@ export default function HomePage() {
               description: "Vous gérez pour des propriétaires ? On travaille avec vous.",
               meta: "Un partenaire pour tous vos immeubles",
               linkText: "Parlons de vos immeubles",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/fleet-6.webp",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797205149193-ujspusdu.png",
               imageAlt: "Gestion d'immeubles locatifs",
               focus: "62% 50%",
               href: "#contact"
