@@ -30,7 +30,6 @@ export default function NavbarRisingLogo({
     { text: "About", href: "#about" },
     { text: "Our Fleet", href: "#fleet" },
     { text: "The Cabin", href: "#cabin" },
-    { text: "Global", href: "#global" },
   ],
   sideLinks = [
     { text: "Savannah, GA", href: "#contact" },

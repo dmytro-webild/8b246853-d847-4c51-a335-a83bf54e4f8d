@@ -2,7 +2,6 @@ import HeroCabinWindow from "@/components/sections/hero/HeroCabinWindow";
 import FeaturesJetFlyby from "@/components/sections/features/FeaturesJetFlyby";
 import AboutScrollLitStats from "@/components/sections/about/AboutScrollLitStats";
 import FeaturesPlanWipe from "@/components/sections/features/FeaturesPlanWipe";
-import FeaturesGlobeBoardingPass from "@/components/sections/features/FeaturesGlobeBoardingPass";
 import ProductFleetBentoCards from "@/components/sections/product/ProductFleetBentoCards";
 import StatementVideoDepthStats from "@/components/sections/statement/StatementVideoDepthStats";
 import AboutCraftPortraitList from "@/components/sections/about/AboutCraftPortraitList";
@@ -184,74 +183,6 @@ export default function HomePage() {
               imageAlt: "The principal stateroom with a made bed and a stone shower beyond"
             }
           ]}
-        />
-      </div>
-
-      <div id="global" data-webild-section="FeaturesGlobeBoardingPass" data-webild-section-id="FeaturesGlobeBoardingPass-1" data-section="features" data-bg="--sky-1,--sky-5,--accent,--sky-6,--sky-7,--deep">
-        <FeaturesGlobeBoardingPass
-          title="Fly anywhere"
-          cities={[
-            "New York",
-            "London",
-            "Dubai",
-            "Tokyo",
-            "Paris",
-            "Monaco",
-            "Aspen",
-            "Shanghai",
-            "Rio de Janeiro",
-            "São Paulo"
-          ]}
-          word="Global"
-          pass={{
-            number: "1958",
-            label: "First flight, Altavento I",
-            brand: "Altavento",
-            description: "From the first Altavento I to the V800, every aircraft has carried the same promise: further, faster and quieter than anything else in the sky."
-          }}
-          route={{
-            label: "Nonstop",
-            model: "V700",
-            from: {
-              code: "NYC",
-              city: "New York"
-            },
-            to: {
-              code: "LON",
-              city: "London"
-            },
-            stats: [
-              {
-                label: "Distance",
-                value: "≈ 3,000 nm"
-              },
-              {
-                label: "Flight time",
-                value: "≈ 6 h 45"
-              },
-              {
-                label: "Cruise",
-                value: "Mach 0.90"
-              },
-              {
-                label: "Arrive",
-                value: "Rested"
-              }
-            ],
-            description: "Breakfast in Manhattan, dinner in Mayfair, and enough range left over to keep going."
-          }}
-          description="Wherever you are headed, nonstop, in total comfort"
-          links={[
-            {
-              text: "Savannah, Georgia",
-              href: "#contact"
-            },
-            {
-              text: "Contact us",
-              href: "#contact"
-            }
-          ]}
-          note="For inquiries"
         />
       </div>
 
