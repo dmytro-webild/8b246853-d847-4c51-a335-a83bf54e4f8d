@@ -1,6 +1,5 @@
 import HeroCabinWindow from "@/components/sections/hero/HeroCabinWindow";
 import FeaturesJetFlyby from "@/components/sections/features/FeaturesJetFlyby";
-import LiquidGlassCarousel from "@/components/library/osmo/sliders/LiquidGlassCarousel";
 import AboutScrollLitStats from "@/components/sections/about/AboutScrollLitStats";
 import FeaturesPlanWipe from "@/components/sections/features/FeaturesPlanWipe";
 import FeaturesGlobeBoardingPass from "@/components/sections/features/FeaturesGlobeBoardingPass";
@@ -59,22 +58,8 @@ export default function HomePage() {
                 value: "Up to 19"
               }
             ]}
-            principalSuite={{
-              number: "04",
-              note: "Sleeps 2",
-              title: "Principale Suite",
-              subtitle: "Private Stateroom with En-Suite Shower",
-              description: "A private stateroom at the rear with a full bed and its own shower, so you land rested.",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/zone-suite.webp?_wi=1",
-              imageAlt: "The principal stateroom with a made bed and a stone shower beyond",
-              features: ["Private Stateroom", "Full Bed", "En-Suite Shower"]
-            }}
             cloudsSrc="https://storage.googleapis.com/webild/default/templates/private-jets/clouds-soft.webp"
           />
-        </div>
-
-        <div id="liquid-glass" data-webild-section="LiquidGlassCarousel" data-webild-section-id="LiquidGlassCarousel-1" data-section="features">
-          <LiquidGlassCarousel />
         </div>
 
         <div id="about" data-webild-section="AboutScrollLitStats" data-webild-section-id="AboutScrollLitStats-1" data-section="about">

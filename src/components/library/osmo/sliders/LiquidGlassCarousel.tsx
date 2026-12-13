@@ -173,7 +173,8 @@ const fragmentShader = `
     return col;
   }
   void main(){
-    vec3 base = scene(vUv);
+    vec4 baseTex = texture2D(uTex, vec2((vUv.x - 0.5) * uInner + 0.5, vUv.y));
+    vec3 base = baseTex.rgb;
     vec3 outc = base;
     float a = 0.0;
     vec3 c = discLens(uCenter, uAspect, a);
@@ -185,7 +186,8 @@ const fragmentShader = `
       float vig = 1.0 - uVignette * smoothstep(0.5, 1.0, d);
       outc *= clamp(vig, 0.0, 1.0);
     }
-    gl_FragColor = vec4(outc, 1.0);
+    float alpha = clamp(baseTex.a + a * 0.85, 0.0, 1.0);
+    gl_FragColor = vec4(outc, alpha);
   }
 `;
 
@@ -200,16 +202,6 @@ const toColor = (css: string, fallback: string) => {
   ctx.fillRect(0, 0, 1, 1);
   const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
   return new THREE.Color().setRGB(r / 255, g / 255, b / 255, THREE.SRGBColorSpace);
-};
-
-const backgroundOf = (element: HTMLElement) => {
-  let node: HTMLElement | null = element;
-  while (node && node !== document.documentElement) {
-    const color = getComputedStyle(node).backgroundColor;
-    if (color && color !== "transparent" && color !== "rgba(0, 0, 0, 0)") return color;
-    node = node.parentElement;
-  }
-  return "#040f22";
 };
 
 export default function LiquidGlassCarousel({
@@ -267,13 +259,18 @@ export default function LiquidGlassCarousel({
       let panelH = 0;
       let renderer: THREE.WebGLRenderer;
       try {
-        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, canvas: mount });
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, canvas: mount });
       } catch {
         return undefined;
       }
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(W, H, false);
-      renderer.setClearColor(toColor(backgroundOf(wrapper), "#040f22"), 1);
+      const updateClearColor = () => {
+        const bg = getComputedStyle(wrapper).backgroundColor;
+        const isTrans = !bg || bg === "transparent" || bg === "rgba(0, 0, 0, 0)";
+        renderer.setClearColor(isTrans ? 0x000000 : toColor(bg, "#040f22"), isTrans ? 0 : 1);
+      };
+      updateClearColor();
       const scene = new THREE.Scene();
       const camera = new THREE.OrthographicCamera(-W / 2, W / 2, H / 2, -H / 2, -100, 100);
       camera.position.z = 10;
@@ -442,7 +439,7 @@ export default function LiquidGlassCarousel({
       lensScene.add(lensQuad);
 
       const applyLook = () => {
-        renderer.setClearColor(toColor(backgroundOf(wrapper), "#040f22"), 1);
+        updateClearColor();
         const current = sourceIndex(scroll);
         measurePanel();
         recomputeTotal();
@@ -752,7 +749,7 @@ export default function LiquidGlassCarousel({
   return (
     <section
       ref={wrapperRef}
-      className={cn("relative flex h-[80vh] min-h-[600px] w-full items-center justify-center overflow-hidden bg-night text-deep-foreground", className)}
+      className={cn("relative flex h-[80vh] min-h-[600px] w-full items-center justify-center overflow-hidden bg-transparent text-foreground", className)}
     >
       <canvas
         ref={canvasRef}
