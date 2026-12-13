@@ -15,8 +15,8 @@ export default function PortfolioMaplestone() {
       units: "18 unités",
       value: "4 850 000 $",
       occupancy: "100 %",
-      image: "photo://modern glass commercial office building exterior",
-      alt: "Édifice Commercial Saint-Laurent facade",
+      image: "https://img.b2bpic.net/free-photo/skyline-cityscape-business-light-financial_1127-2801.jpg",
+      alt: "skyline cityscape business light financial",
     },
     {
       id: "dorchester",
@@ -27,8 +27,8 @@ export default function PortfolioMaplestone() {
       units: "24 log. + 4 comm.",
       value: "5 200 000 $",
       occupancy: "98,5 %",
-      image: "photo://luxury apartment building facade architectural detail",
-      alt: "Le Dorchester Plaza exterior",
+      image: "https://img.b2bpic.net/free-photo/white-blue-high-rise-building-captured-day-time_181624-6030.jpg",
+      alt: "white and blue high rise building captured at day time",
     },
     {
       id: "mont-royal",
@@ -39,8 +39,8 @@ export default function PortfolioMaplestone() {
       units: "14 unités",
       value: "4 200 000 $",
       occupancy: "100 %",
-      image: "photo://historic brick commercial building architecture",
-      alt: "Complexe Immobilier Mont-Royal facade",
+      image: "https://img.b2bpic.net/free-photo/ancient-window-old-building-quebec-city_649448-2008.jpg",
+      alt: "Ancient window of old building in Quebec City",
     },
   ];
 
