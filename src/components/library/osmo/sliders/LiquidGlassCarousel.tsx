@@ -217,8 +217,11 @@ export default function LiquidGlassCarousel({
   const itemRefs = useRef<(HTMLElement | null)[]>([]);
   const goRef = useRef<(step: number) => void>(() => {});
   const goToIndexRef = useRef<(index: number) => void>(() => {});
+  const crossfadeStateRef = useRef({ prevIdx: 0, currentIdx: 0, progress: 1 });
   const [canvasOn, setCanvasOn] = useState(false);
   const [active, setActive] = useState(0);
+  const [prevActive, setPrevActive] = useState(0);
+  const [textProgress, setTextProgress] = useState(1);
 
   useEffect(() => {
     const wrapper = wrapperRef.current;
@@ -376,13 +379,18 @@ export default function LiquidGlassCarousel({
       const pool: { mesh: THREE.Mesh; mat: THREE.MeshBasicMaterial; srcIndex: number; bound: boolean }[] = [];
       for (let r = 0; r < repeats; r++) {
         for (let i = 0; i < total; i++) {
-          const mat = new THREE.MeshBasicMaterial({ color: 0xdddddd, transparent: true });
+          const mat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true });
           const mesh = new THREE.Mesh(panelGeometry, mat);
           mesh.visible = false;
           scene.add(mesh);
           pool.push({ mesh, mat, srcIndex: i, bound: false });
         }
       }
+
+      const overlayMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0 });
+      const overlayMesh = new THREE.Mesh(panelGeometry, overlayMat);
+      overlayMesh.visible = false;
+      scene.add(overlayMesh);
 
       const dpr = renderer.getPixelRatio() || 1;
       const bufferW = () => Math.max(1, Math.round(W * dpr));
@@ -459,6 +467,8 @@ export default function LiquidGlassCarousel({
         centeredPanel = null;
         let centeredDist = Infinity;
         const half = W * (0.5 + sideRoom);
+        const { prevIdx, currentIdx, progress } = crossfadeStateRef.current;
+
         pool.forEach((p, poolIdx) => {
           const rep = Math.floor(poolIdx / total);
           const i = p.srcIndex;
@@ -484,6 +494,13 @@ export default function LiquidGlassCarousel({
           p.mesh.visible = true;
           p.mesh.position.set(centerX, 0, 0);
           p.mesh.scale.set(w, h, 1);
+
+          if (progress < 1 && i === currentIdx && Math.abs(centerX) < panelGap + 20) {
+            p.mat.opacity = progress;
+          } else {
+            p.mat.opacity = 1;
+          }
+
           const sx = centerX + W / 2;
           const sy = H / 2;
           panelRects.push({ left: sx - w / 2, right: sx + w / 2, top: sy - h / 2, bottom: sy + h / 2, poolIdx, srcIndex: i, centerX });
@@ -492,6 +509,20 @@ export default function LiquidGlassCarousel({
             centeredPanel = { srcIndex: i, poolIdx };
           }
         });
+
+        if (progress < 1 && prevIdx !== currentIdx && sources[prevIdx]?.tex) {
+          overlayMesh.visible = true;
+          overlayMat.map = sources[prevIdx].tex;
+          overlayMat.opacity = 1 - progress;
+          const shrink = 1 - 0.25 * scrollEnergy;
+          const h = panelH * shrink;
+          const w = sources[prevIdx].aspect * panelH * shrink;
+          overlayMesh.position.set(0, 0, 0.001);
+          overlayMesh.scale.set(w, h, 1);
+          overlayMat.needsUpdate = true;
+        } else {
+          overlayMesh.visible = false;
+        }
       };
 
       const el = mount;
@@ -642,6 +673,7 @@ export default function LiquidGlassCarousel({
         userInteracted = true;
         velocity = 0;
         target = centerForIndex(idx);
+        scroll = target;
         snapped = true;
       };
 
@@ -671,7 +703,15 @@ export default function LiquidGlassCarousel({
         const ci = sourceIndex(scroll);
         if (ci !== lastCenter) {
           lastCenter = ci;
-          setActive(ci);
+          if (controlledIndex === undefined) {
+            setActive((currActive) => {
+              if (currActive !== ci) {
+                setPrevActive(currActive);
+                return ci;
+              }
+              return currActive;
+            });
+          }
         }
         const rawSpeed = scroll - prevScroll;
         prevScroll = scroll;
@@ -731,6 +771,7 @@ export default function LiquidGlassCarousel({
         lensQuad.geometry.dispose();
         lensMat.dispose();
         panelGeometry.dispose();
+        overlayMat.dispose();
         pool.forEach((p) => p.mat.dispose());
         sources.forEach((s) => s.tex?.dispose());
         setCanvasOn(false);
@@ -740,28 +781,45 @@ export default function LiquidGlassCarousel({
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => setup());
     return () => mm.revert();
-  }, [items, wheel, lensColor]);
+  }, [items, wheel, lensColor, controlledIndex]);
 
   useEffect(() => {
     if (controlledIndex !== undefined) {
-      goToIndexRef.current(controlledIndex);
       const total = items.length;
       if (total > 0) {
-        setActive(((controlledIndex % total) + total) % total);
+        const nextIdx = ((controlledIndex % total) + total) % total;
+        setActive((prev) => {
+          if (prev !== nextIdx) {
+            setPrevActive(prev);
+          }
+          return nextIdx;
+        });
+        goToIndexRef.current(nextIdx);
       }
     }
   }, [controlledIndex, items.length]);
 
   useEffect(() => {
-    const el = captionRef.current;
-    if (!el || !canvasOn) return;
-    const tween = gsap.fromTo(el, { yPercent: 20, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.6, ease: "power2.out" });
+    if (prevActive === active) return;
+    crossfadeStateRef.current = { prevIdx: prevActive, currentIdx: active, progress: 0 };
+    setTextProgress(0);
+
+    const tween = gsap.to(crossfadeStateRef.current, {
+      progress: 1,
+      duration: 0.6,
+      ease: "power2.out",
+      onUpdate: () => {
+        setTextProgress(crossfadeStateRef.current.progress);
+      },
+    });
+
     return () => {
       tween.kill();
     };
-  }, [active, canvasOn]);
+  }, [active, prevActive]);
 
   const current = items[active] ?? items[0];
+  const prevItem = items[prevActive] ?? items[0];
 
   return (
     <section
@@ -817,8 +875,24 @@ export default function LiquidGlassCarousel({
         <>
           <div ref={captionRef} aria-live="polite" className="pointer-events-none absolute left-1/2 top-[10%] sm:top-[12%] -translate-x-1/2 px-4 text-center z-10 w-full max-w-2xl">
             <p className="text-[length:var(--text-label)] tracking-[0.3em] text-[#0F1B2F]/60 uppercase mb-2">Liquid Glass Lens</p>
-            <h3 className="text-[length:var(--text-h3)] font-[250] leading-none tracking-[0.05em] uppercase text-[#0F1B2F]">{current.title}</h3>
-            {current.subtitle && <p className="mt-2 text-[length:var(--text-body-lg)] tracking-[var(--lead-tracking)] text-[#0F1B2F]/75 uppercase">{current.subtitle}</p>}
+            <div className="relative flex flex-col items-center justify-center min-h-[4rem]">
+              {textProgress < 1 && prevItem && prevActive !== active && (
+                <div
+                  className="absolute inset-x-0 top-0 flex flex-col items-center justify-center pointer-events-none"
+                  style={{ opacity: 1 - textProgress }}
+                >
+                  <h3 className="text-[length:var(--text-h3)] font-[250] leading-none tracking-[0.05em] uppercase text-[#0F1B2F]">{prevItem.title}</h3>
+                  {prevItem.subtitle && <p className="mt-2 text-[length:var(--text-body-lg)] tracking-[var(--lead-tracking)] text-[#0F1B2F]/75 uppercase">{prevItem.subtitle}</p>}
+                </div>
+              )}
+              <div
+                className="flex flex-col items-center justify-center"
+                style={{ opacity: textProgress < 1 && prevActive !== active ? textProgress : 1 }}
+              >
+                <h3 className="text-[length:var(--text-h3)] font-[250] leading-none tracking-[0.05em] uppercase text-[#0F1B2F]">{current.title}</h3>
+                {current.subtitle && <p className="mt-2 text-[length:var(--text-body-lg)] tracking-[var(--lead-tracking)] text-[#0F1B2F]/75 uppercase">{current.subtitle}</p>}
+              </div>
+            </div>
           </div>
           <div className="absolute bottom-[6%] sm:bottom-[8%] left-1/2 flex -translate-x-1/2 items-center gap-4 z-10 pointer-events-none">
             <p className="min-w-[5em] text-center text-[length:var(--text-body-lg)] tracking-[0.25em] uppercase font-mono tabular-nums text-[#0F1B2F] font-medium">
