@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CustomEase } from "gsap/CustomEase";
@@ -37,13 +37,14 @@ export default function FeaturesJetFlyby({
   const line1Ref = useRef<HTMLDivElement>(null);
   const line2Ref = useRef<HTMLDivElement>(null);
   const carouselWrapRef = useRef<HTMLDivElement>(null);
+  const bgOverlayRef = useRef<HTMLDivElement>(null);
 
   const [controlledIndex, setControlledIndex] = useState(0);
+  const [navToneLight, setNavToneLight] = useState(false);
 
   const targetIndexRef = useRef(0);
   const currentIndexRef = useRef(0);
   const transitionLockRef = useRef(false);
-  const stepTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useGSAP(
     () => {
@@ -52,12 +53,15 @@ export default function FeaturesJetFlyby({
       const line1 = line1Ref.current;
       const line2 = line2Ref.current;
       const carouselWrap = carouselWrapRef.current;
+      const bgOverlay = bgOverlayRef.current;
 
-      if (!area || !sloganContainer || !line1 || !line2 || !carouselWrap) return;
+      if (!area || !sloganContainer || !line1 || !line2 || !carouselWrap || !bgOverlay) return;
 
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         gsap.set(sloganContainer, { opacity: 0, display: "none" });
         gsap.set(carouselWrap, { opacity: 1, scale: 1 });
+        gsap.set(bgOverlay, { opacity: 1 });
+        setNavToneLight(true);
         return;
       }
 
@@ -65,18 +69,21 @@ export default function FeaturesJetFlyby({
         const target = targetIndexRef.current;
         const current = currentIndexRef.current;
 
-        if (target === current) return;
+        if (target === current) {
+          transitionLockRef.current = false;
+          return;
+        }
 
+        transitionLockRef.current = true;
         const next = target > current ? current + 1 : current - 1;
         currentIndexRef.current = next;
         setControlledIndex(next);
-        transitionLockRef.current = true;
 
-        if (stepTimerRef.current) clearTimeout(stepTimerRef.current);
-        stepTimerRef.current = setTimeout(() => {
-          transitionLockRef.current = false;
+        setTimeout(() => {
           if (targetIndexRef.current !== currentIndexRef.current) {
             stepTransition();
+          } else {
+            transitionLockRef.current = false;
           }
         }, 600);
       };
@@ -88,48 +95,35 @@ export default function FeaturesJetFlyby({
         }
       };
 
-      // Scroll timeline:
-      // 0.00 - 0.14: Slogan reveal left-to-right
-      // 0.14 - 0.17: Slogan hold
-      // 0.17 - 0.23: Slogan exits left & right
-      // 0.23 - 0.30: Phase A - Carousel fades in to 100% opacity over solid cream #F6F4F0 background (Stays strictly on slide 1)
-      // 0.30 - 0.95: Phase B - Carousel is 100% opaque. Scrolling advances slide 1 -> 7 (each step ~1vh scroll)
+      // Main scroll timeline controlling the sequence inside the pinned stage
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: area,
           start: "top top",
           end: "bottom bottom",
           scrub: 0.5,
-          onToggle: (self) => {
-            const navEl = document.querySelector<HTMLElement>(".group\\/nav");
-            if (navEl) {
-              if (self.isActive) {
-                navEl.dataset.tone = "light";
-              } else {
-                delete navEl.dataset.tone;
-              }
-            }
-          },
           onUpdate: (self) => {
-            const navEl = document.querySelector<HTMLElement>(".group\\/nav");
-            if (navEl) {
-              if (self.isActive) {
-                navEl.dataset.tone = "light";
-              } else {
-                delete navEl.dataset.tone;
-              }
-            }
-
             const p = self.progress;
 
-            // Phase A (p < 0.30): carousel stays on slide 1 (index 0)
-            // Phase B (p >= 0.30): carousel is 100% opaque, scroll moves slides 1..7 (index 0..6)
-            if (p < 0.30) {
+            // Header tone control: dark text when light cream background is active (p >= 0.01)
+            const navEl = document.querySelector<HTMLElement>(".group\\/nav");
+            if (navEl) {
+              if (p >= 0.01 && p < 0.99) {
+                navEl.dataset.tone = "light";
+              } else {
+                delete navEl.dataset.tone;
+              }
+            }
+            setNavToneLight(p >= 0.01 && p < 0.99);
+
+            // Phase A (p <= 0.30): Carousel fades in to 100% opacity. STAYS ON SLIDE 1 (idx 0).
+            // Phase B (p > 0.30): Carousel is 100% opaque. Scrolling moves slides 1..7 (idx 0..6).
+            if (p <= 0.30) {
               updateSlideIndex(0);
-            } else if (p >= 0.95) {
+            } else if (p >= 0.96) {
               updateSlideIndex(6);
             } else {
-              const slideProgress = (p - 0.30) / 0.65; // 0.0 to 1.0 across Phase B
+              const slideProgress = (p - 0.30) / 0.66; // 0.0 to 1.0
               const idx = Math.min(6, Math.max(0, Math.floor(slideProgress * 7)));
               updateSlideIndex(idx);
             }
@@ -145,49 +139,50 @@ export default function FeaturesJetFlyby({
         },
       });
 
-      // 1) Slogan reveals left-to-right (0.0 to 0.14)
+      // 1) Slogan reveals left-to-right via gradient & opacity sweep (0.0 to 0.15)
       tl.fromTo(
         sloganContainer,
         { "--reveal-pct": "0%", opacity: 0.2 },
-        { "--reveal-pct": "120%", opacity: 1, duration: 0.14, ease: "none" },
+        { "--reveal-pct": "120%", opacity: 1, duration: 0.15, ease: "none" },
         0,
       );
 
-      // 2) Slogan exits screen (0.17 to 0.23)
-      tl.to(line1, { x: "-100vw", opacity: 0, duration: 0.06, ease: EASE_OUT }, 0.17);
-      tl.to(line2, { x: "100vw", opacity: 0, duration: 0.06, ease: EASE_OUT }, 0.17);
-      tl.to(sloganContainer, { opacity: 0, duration: 0.03 }, 0.21);
+      // 2) Slogan exits screen by the sides (0.15 to 0.22)
+      tl.to(line1, { x: "-100vw", opacity: 0, duration: 0.07, ease: EASE_OUT }, 0.15);
+      tl.to(line2, { x: "100vw", opacity: 0, duration: 0.07, ease: EASE_OUT }, 0.15);
+      tl.to(sloganContainer, { opacity: 0, duration: 0.05 }, 0.20);
 
-      // 3) Phase A: Carousel fades in 0% -> 100% opacity over solid cream #F6F4F0 (0.23 to 0.30)
+      // 3) Phase A: Carousel fades in from 0% to 100% opacity over solid cream background (0.22 to 0.30)
       tl.fromTo(
         carouselWrap,
         { opacity: 0, scale: 0.96 },
-        { opacity: 1, scale: 1, duration: 0.07, ease: "power2.out" },
-        0.23,
+        { opacity: 1, scale: 1, duration: 0.08, ease: "power2.out" },
+        0.22,
       );
     },
     { scope: rootRef },
   );
 
-  useEffect(() => {
-    return () => {
-      if (stepTimerRef.current) clearTimeout(stepTimerRef.current);
-    };
-  }, []);
-
   return (
     <section
       ref={rootRef}
       aria-label="Liquid Glass Showcase"
+      data-nav-tone={navToneLight ? "light" : undefined}
       className={`relative z-[1] bg-[#F6F4F0] ${className}`}
     >
-      {/* Tall scroll container (~1000vh) for slogan + phase A fade-in + phase B 7-slide scroll */}
-      <div ref={areaRef} className="relative h-[1000vh] bg-[#F6F4F0]">
+      {/* Scroll area for pinned sticky section (~700vh for 7 slides + phase A = 950vh) */}
+      <div ref={areaRef} className="relative h-[950vh] bg-[#F6F4F0]">
         <div ref={stageRef} data-flight className="sticky top-0 h-[100vh] w-full overflow-hidden bg-[#F6F4F0]">
-          {/* Slogan in Dark Navy #0F1B2F on cream #F6F4F0 */}
+          {/* Solid cream background (#F6F4F0) */}
+          <div
+            ref={bgOverlayRef}
+            className="absolute inset-0 z-0 bg-[#F6F4F0] pointer-events-none"
+          />
+
+          {/* Slogan in Dark Navy #0F1B2F */}
           <div
             ref={sloganContainerRef}
-            className="absolute inset-0 z-10 flex flex-col items-center justify-center px-6 text-center pointer-events-none bg-[#F6F4F0]"
+            className="absolute inset-0 z-10 flex flex-col items-center justify-center px-6 text-center pointer-events-none"
             style={{ "--reveal-pct": "0%" } as React.CSSProperties}
           >
             <h2 className="flex flex-col items-center gap-2 text-[length:clamp(2.5rem,8vw,6.5rem)] font-[200] leading-tight tracking-[0.05em] uppercase text-[#0F1B2F]">
@@ -206,17 +201,17 @@ export default function FeaturesJetFlyby({
             </h2>
           </div>
 
-          {/* Liquid Glass Carousel */}
+          {/* Phase A & Phase B: Liquid Glass Carousel */}
           <div
             ref={carouselWrapRef}
             aria-hidden="false"
-            className="absolute inset-0 z-20 flex h-full w-full items-center justify-center will-change-transform bg-[#F6F4F0]"
+            className="absolute inset-0 z-20 flex h-full w-full items-center justify-center will-change-transform"
             style={{ opacity: 0 }}
           >
             <LiquidGlassCarousel
               controlledIndex={controlledIndex}
               wheel="off"
-              className="h-full w-full bg-[#F6F4F0]"
+              className="h-full w-full bg-transparent"
             />
           </div>
         </div>

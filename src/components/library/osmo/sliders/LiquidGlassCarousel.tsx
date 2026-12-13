@@ -218,11 +218,6 @@ export default function LiquidGlassCarousel({
   const itemRefs = useRef<(HTMLElement | null)[]>([]);
   const goRef = useRef<(step: number) => void>(() => {});
   const goToIndexRef = useRef<(index: number) => void>(() => {});
-  const controlledIndexRef = useRef(controlledIndex);
-  useEffect(() => {
-    controlledIndexRef.current = controlledIndex;
-  }, [controlledIndex]);
-
   const [canvasOn, setCanvasOn] = useState(false);
   const [active, setActive] = useState(0);
 
@@ -274,7 +269,7 @@ export default function LiquidGlassCarousel({
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(W, H, false);
       const updateClearColor = () => {
-        renderer.setClearColor(0xf6f4f0, 1);
+        renderer.setClearColor(0x000000, 0);
       };
       updateClearColor();
       const scene = new THREE.Scene();
@@ -341,8 +336,7 @@ export default function LiquidGlassCarousel({
       };
       const sourceIndex = (value: number) => ((nearestIndex(value) % total) + total) % total;
 
-      const initialIdx = controlledIndexRef.current ?? 0;
-      let scroll = centerForIndex(initialIdx);
+      let scroll = centerForIndex(0);
       let target = scroll;
       let userInteracted = false;
       let velocity = 0;
@@ -372,10 +366,7 @@ export default function LiquidGlassCarousel({
           tex.needsUpdate = true;
           sources[i].tex = tex;
           recomputeTotal();
-          if (controlledIndexRef.current !== undefined) {
-            scroll = centerForIndex(controlledIndexRef.current);
-            target = scroll;
-          } else if (!userInteracted) {
+          if (!userInteracted) {
             scroll = centerForIndex(0);
             target = scroll;
           }
@@ -386,7 +377,7 @@ export default function LiquidGlassCarousel({
       const pool: { mesh: THREE.Mesh; mat: THREE.MeshBasicMaterial; srcIndex: number; bound: boolean }[] = [];
       for (let r = 0; r < repeats; r++) {
         for (let i = 0; i < total; i++) {
-          const mat = new THREE.MeshBasicMaterial({ color: 0xf6f4f0, transparent: true });
+          const mat = new THREE.MeshBasicMaterial({ color: 0xdddddd, transparent: true });
           const mesh = new THREE.Mesh(panelGeometry, mat);
           mesh.visible = false;
           scene.add(mesh);
@@ -691,15 +682,10 @@ export default function LiquidGlassCarousel({
         layout();
         refreshHover();
         lensUniforms.uTime.value = performance.now() * 0.001;
-
         renderer.setRenderTarget(rt);
-        renderer.clear();
         renderer.render(scene, camera);
-
         renderer.setRenderTarget(null);
-        renderer.clear();
         renderer.render(lensScene, lensCam);
-
         raf = visible ? requestAnimationFrame(tick) : 0;
       };
 
@@ -781,7 +767,7 @@ export default function LiquidGlassCarousel({
   return (
     <section
       ref={wrapperRef}
-      className={cn("relative flex h-[80vh] min-h-[600px] w-full items-center justify-center overflow-hidden bg-[#F6F4F0] text-[#0F1B2F]", className)}
+      className={cn("relative flex h-[80vh] min-h-[600px] w-full items-center justify-center overflow-hidden bg-transparent text-[#0F1B2F]", className)}
     >
       <canvas
         ref={canvasRef}
@@ -831,7 +817,7 @@ export default function LiquidGlassCarousel({
       {canvasOn && current && (
         <>
           <div ref={captionRef} aria-live="polite" className="pointer-events-none absolute left-1/2 top-[10%] sm:top-[12%] -translate-x-1/2 px-4 text-center z-10 w-full max-w-2xl">
-            <p className="text-[length:var(--text-label)] tracking-[0.3em] text-[#0F1B2F]/60 uppercase mb-2">Altavento Fleet & Cabins</p>
+            <p className="text-[length:var(--text-label)] tracking-[0.3em] text-[#0F1B2F]/60 uppercase mb-2">Liquid Glass Lens</p>
             <h3 className="text-[length:var(--text-h3)] font-[250] leading-none tracking-[0.05em] uppercase text-[#0F1B2F]">{current.title}</h3>
             {current.subtitle && <p className="mt-2 text-[length:var(--text-body-lg)] tracking-[var(--lead-tracking)] text-[#0F1B2F]/75 uppercase">{current.subtitle}</p>}
           </div>
