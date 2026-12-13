@@ -157,32 +157,32 @@ export default function HomePage() {
               note: "DIAGNOSTIC",
               title: "ANALYSE DU BÂTIMENT",
               description: "On fait le portrait complet de votre immeuble : consommation, équipements, financement. Vous savez exactement où se cache la valeur.",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/zone-club.webp",
-              imageAlt: "Four ivory leather club seats facing each other by the oval windows"
+              imageSrc: "https://img.b2bpic.net/free-photo/developing-district-new-living-complex_23-2147694673.jpg",
+              imageAlt: "Developing district of new living complex"
             },
             {
               number: "02",
               note: "AIDES",
               title: "SUBVENTIONS",
               description: "On repère les programmes en efficacité énergétique auxquels votre immeuble a droit, et on vous accompagne dans les demandes.",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/zone-dining.webp",
-              imageAlt: "A walnut dining table set for six with white flowers and crystal"
+              imageSrc: "https://img.b2bpic.net/free-photo/reed-hardhat-placed-blueprint_23-2147710929.jpg",
+              imageAlt: "Reed hardhat placed on blueprint"
             },
             {
               number: "03",
               note: "SCHL",
               title: "POINTS APH SELECT",
               description: "On vise les points d'optimisation du programme APH Select de la SCHL. Plus de points, de meilleures conditions de financement.",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/zone-divan.webp",
-              imageAlt: "A long ivory leather divan with linen cushions in the entertainment suite"
+              imageSrc: "https://img.b2bpic.net/free-photo/worker-repairing-water-heater_23-2149334228.jpg",
+              imageAlt: "Worker repairing water heater"
             },
             {
               number: "04",
               note: "TRAVAUX",
               title: "SYSTÈMES HAUTE EFFICACITÉ",
               description: "Des thermopompes haute efficacité admissibles aux subventions, installées par des entrepreneurs qualifiés. On coordonne, vous voyez la valeur monter.",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/zone-suite.webp?_wi=2",
-              imageAlt: "The principal stateroom with a made bed and a stone shower beyond"
+              imageSrc: "https://img.b2bpic.net/free-photo/daylight-analog-city-landscape-with-buildings_23-2149661400.jpg",
+              imageAlt: "Daylight analog city landscape with buildings"
             }
           ]}
         />
@@ -200,8 +200,8 @@ export default function HomePage() {
               tag: "Plusieurs immeubles",
               description: "Une stratégie d'ensemble pour tout votre portefeuille.",
               meta: "Analyse immeuble par immeuble · Un seul interlocuteur",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/fleet-1.webp",
-              imageAlt: "Altavento V800 over emerald water",
+              imageSrc: "https://img.b2bpic.net/free-photo/new-buildings-with-green-areas_1122-1533.jpg",
+              imageAlt: "New buildings with green areas",
               focus: "48% 50%",
               href: "#contact"
             },
@@ -210,8 +210,8 @@ export default function HomePage() {
               tag: "Grand immeuble",
               description: "Là où chaque optimisation pèse le plus.",
               meta: "Subventions · Points SCHL · Haute efficacité",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/fleet-2.webp",
-              imageAlt: "Altavento V700 over a braided river",
+              imageSrc: "https://img.b2bpic.net/free-photo/close-up-futuristic-city-landscape-skyscrapers_231208-7585.jpg",
+              imageAlt: "Close up of Futuristic city landscape of skyscrapers.",
               focus: "58% 50%",
               href: "#contact"
             },
@@ -220,8 +220,8 @@ export default function HomePage() {
               tag: "Moyen-grand",
               description: "Un plan clair, logement par logement.",
               meta: "Subventions · Points SCHL · Haute efficacité",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/fleet-3.webp",
-              imageAlt: "Altavento V600 over rippled sand flats",
+              imageSrc: "https://img.b2bpic.net/free-photo/blocks-flats_417767-173.jpg",
+              imageAlt: "Blocks of flats",
               focus: "46% 50%",
               href: "#contact"
             },
@@ -230,8 +230,8 @@ export default function HomePage() {
               tag: "Moyen",
               description: "On coordonne, vous suivez les résultats.",
               meta: "Subventions · Points SCHL · Haute efficacité",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/fleet-4.webp",
-              imageAlt: "Altavento V500 over the coastline",
+              imageSrc: "https://img.b2bpic.net/free-photo/low-angle-smiley-man-with-his-tablet_23-2148230775.jpg",
+              imageAlt: "Low angle smiley man with his tablet",
               focus: "55% 50%",
               href: "#contact"
             },
@@ -240,8 +240,8 @@ export default function HomePage() {
               tag: "Petit multilogement",
               description: "La même démarche, adaptée à votre taille.",
               meta: "Subventions · Points SCHL · Haute efficacité",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/fleet-5.webp",
-              imageAlt: "Altavento V400 over a mountain range",
+              imageSrc: "https://img.b2bpic.net/free-photo/business-unity_1098-14114.jpg",
+              imageAlt: "Business unity",
               focus: "40% 50%",
               href: "#contact"
             },
@@ -250,8 +250,8 @@ export default function HomePage() {
               tag: "Gestion immobilière",
               description: "Vous gérez pour des propriétaires ? \nOn travaille avec vous.",
               meta: "Un partenaire pour tous vos immeubles",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/fleet-6.webp",
-              imageAlt: "Altavento V300 over open water",
+              imageSrc: "https://img.b2bpic.net/free-photo/flat-statistics-presentation-with-arrow_23-2149023766.jpg",
+              imageAlt: "Flat of statistics presentation with arrow",
               focus: "62% 50%",
               href: "#contact"
             }
@@ -278,7 +278,7 @@ export default function HomePage() {
               value: "UN SEUL"
             }
           ]}
-          videoSrc="https://storage.googleapis.com/webild/default/templates/private-jets/reach.mp4"
+          videoSrc="https://videos.pexels.com/video-files/7647249/7647249-hd_1280_720_24fps.mp4"
           hevcSrc="https://storage.googleapis.com/webild/default/templates/private-jets/reach-hevc.mp4"
           posterSrc="https://storage.googleapis.com/webild/default/templates/private-jets/reach-poster.jpg"
         />
@@ -295,32 +295,32 @@ export default function HomePage() {
               tag: "Président",
               title: "Marc-André Pilon",
               description: "Direction et stratégie",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/support-1.webp",
-              imageAlt: "A field team walking to an aircraft",
+              imageSrc: "https://img.b2bpic.net/free-photo/stylish-businessman-pointing-up_23-2147985446.jpg",
+              imageAlt: "Stylish businessman pointing up",
               focus: "50% 40%"
             },
             {
               tag: "Co-Propriétaire",
               title: "Jacob Fradette",
               description: "Relations avec les partenaires",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/support-2.webp",
-              imageAlt: "A business jet in a bright service hangar",
+              imageSrc: "https://img.b2bpic.net/free-photo/pretty-young-man-student-businessman-jacket-holds-his-arms-crossed-isolated-light-grey-wall_231208-6133.jpg",
+              imageAlt: "Pretty young man student businessman in jacket holds his arms crossed isolated on light grey wall",
               focus: "72% 50%"
             },
             {
               tag: "Partenaire",
               title: "Jean-Sebastien Bergeron",
               description: "Financement et points SCHL",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/support-3.webp",
-              imageAlt: "A technician walking an owner through a service report",
+              imageSrc: "https://img.b2bpic.net/free-photo/woman-engineer-builder-standing-with-whatman-paper_23-2148073200.jpg",
+              imageAlt: "Woman engineer and builder standing with Whatman paper",
               focus: "45% 50%"
             },
             {
               tag: "Directeur",
               title: "Benjamin Bourdeau",
               description: "Analyse et subventions",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/private-jets/support-4.webp",
-              imageAlt: "A row of business jets on an apron below snowy mountains",
+              imageSrc: "https://img.b2bpic.net/free-photo/smiley-business-woman-talking-phone_23-2148317321.jpg",
+              imageAlt: "Smiley business woman talking over phone",
               focus: "50% 60%"
             }
           ]}
