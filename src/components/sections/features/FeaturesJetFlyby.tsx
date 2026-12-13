@@ -42,10 +42,6 @@ export default function FeaturesJetFlyby({
   const [controlledIndex, setControlledIndex] = useState(0);
   const [navToneLight, setNavToneLight] = useState(false);
 
-  const targetIndexRef = useRef(0);
-  const currentIndexRef = useRef(0);
-  const transitionLockRef = useRef(false);
-
   useGSAP(
     () => {
       const area = areaRef.current;
@@ -64,32 +60,6 @@ export default function FeaturesJetFlyby({
         setNavToneLight(true);
         return;
       }
-
-      const stepTransition = () => {
-        const target = targetIndexRef.current;
-        const current = currentIndexRef.current;
-
-        if (target === current) return;
-
-        const next = target > current ? current + 1 : current - 1;
-        currentIndexRef.current = next;
-        setControlledIndex(next);
-        transitionLockRef.current = true;
-
-        setTimeout(() => {
-          transitionLockRef.current = false;
-          if (targetIndexRef.current !== currentIndexRef.current) {
-            stepTransition();
-          }
-        }, 600);
-      };
-
-      const updateSlideIndex = (targetIdx: number) => {
-        targetIndexRef.current = targetIdx;
-        if (!transitionLockRef.current) {
-          stepTransition();
-        }
-      };
 
       // Main scroll timeline controlling the sequence inside the pinned stage
       const tl = gsap.timeline({
@@ -112,16 +82,9 @@ export default function FeaturesJetFlyby({
             }
             setNavToneLight(p >= 0.30);
 
-            // Step 5: Advance slide 1..7 driven by 7 discrete scroll steps between p=0.35 and p=0.98
-            if (p < 0.35) {
-              updateSlideIndex(0);
-            } else if (p >= 0.98) {
-              updateSlideIndex(6);
-            } else {
-              const slideProgress = (p - 0.35) / 0.63; // 0.0 to 1.0
-              const idx = Math.min(6, Math.max(0, Math.floor(slideProgress * 7)));
-              updateSlideIndex(idx);
-            }
+            // Calculate current slide directly from scroll position split into 7 equal parts
+            const idx = Math.min(6, Math.max(0, Math.floor(p * 7)));
+            setControlledIndex(idx);
           },
           onLeave: () => {
             const navEl = document.querySelector<HTMLElement>(".group\\/nav");
