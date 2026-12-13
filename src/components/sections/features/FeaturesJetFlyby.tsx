@@ -8,6 +8,8 @@ import LiquidGlassCarousel from "@/components/library/osmo/sliders/LiquidGlassCa
 gsap.registerPlugin(ScrollTrigger, CustomEase, useGSAP);
 const EASE_OUT = CustomEase.create("aviation-out", "0.25,1,0.5,1");
 
+const clamp = (val: number, min: number, max: number) => Math.min(max, Math.max(min, val));
+
 type Spec = { label: string; value: string };
 
 type FeaturesJetFlybyProps = {
@@ -61,8 +63,8 @@ export default function FeaturesJetFlyby({
         return;
       }
 
-      // Main scroll timeline controlling the sequence inside the pinned stage
-      const FADE_END = 2 / 9;
+      // carouselStart = section progress at which carousel opacity reaches 1 (200vh / 900vh)
+      const carouselStart = 2 / 9;
 
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -71,28 +73,28 @@ export default function FeaturesJetFlyby({
           end: "bottom bottom",
           scrub: 0.5,
           onUpdate: (self) => {
-            const p = self.progress;
+            const sectionProgress = self.progress;
 
-            // Header tone control: dark text when light background is active (p >= 0.18)
+            // Header tone control: dark text when light background is active
             const navEl = document.querySelector<HTMLElement>(".group\\/nav");
             if (navEl) {
-              if (p >= 0.18 && p <= 1.0) {
+              if (sectionProgress >= carouselStart * 0.8 && sectionProgress <= 1.0) {
                 navEl.dataset.tone = "light";
               } else {
                 delete navEl.dataset.tone;
               }
             }
-            setNavToneLight(p >= 0.18);
+            setNavToneLight(sectionProgress >= carouselStart * 0.8);
 
-            // Keep on slide 1 (idx 0) while carousel opacity is below 100% (p < FADE_END).
-            // Slide transitions start only once carousel is 100% visible (p >= FADE_END).
-            if (p < FADE_END) {
-              setControlledIndex(0);
-            } else {
-              const activeProgress = (p - FADE_END) / (1 - FADE_END);
-              const idx = Math.min(6, Math.max(0, Math.floor(activeProgress * 7)));
-              setControlledIndex(idx);
-            }
+            // Active carousel slide calculation:
+            // Lock slide index to slide 1 (index 0) until carousel opacity reaches 1 (carouselStart).
+            // Formula:
+            // carouselStart = section progress at full opacity;
+            // slideProgress = clamp((sectionProgress - carouselStart) / (1 - carouselStart), 0, 1);
+            // activeSlide = min(6, floor(slideProgress * 7))
+            const slideProgress = clamp((sectionProgress - carouselStart) / (1 - carouselStart), 0, 1);
+            const activeSlide = sectionProgress < carouselStart ? 0 : Math.min(6, Math.floor(slideProgress * 7));
+            setControlledIndex(activeSlide);
           },
           onLeave: () => {
             const navEl = document.querySelector<HTMLElement>(".group\\/nav");
@@ -105,6 +107,8 @@ export default function FeaturesJetFlyby({
         },
       });
 
+      const fadeDuration = carouselStart - 0.18;
+
       // 1) Slogan reveals left-to-right via gradient & opacity sweep (0.0 to 0.14)
       tl.fromTo(
         sloganContainer,
@@ -115,17 +119,17 @@ export default function FeaturesJetFlyby({
 
       // 2) Slogan holds full screen (0.14 to 0.17)
 
-      // 3) Slogan exits screen by the sides (0.17 to 0.2222)
-      tl.to(line1, { x: "-100vw", opacity: 0, duration: 0.0522, ease: EASE_OUT }, 0.17);
-      tl.to(line2, { x: "100vw", opacity: 0, duration: 0.0522, ease: EASE_OUT }, 0.17);
-      tl.to(sloganContainer, { opacity: 0, duration: 0.0322 }, 0.19);
+      // 3) Slogan exits screen by the sides (0.17 to carouselStart)
+      tl.to(line1, { x: "-100vw", opacity: 0, duration: carouselStart - 0.17, ease: EASE_OUT }, 0.17);
+      tl.to(line2, { x: "100vw", opacity: 0, duration: carouselStart - 0.17, ease: EASE_OUT }, 0.17);
+      tl.to(sloganContainer, { opacity: 0, duration: carouselStart - 0.19 }, 0.19);
 
-      // 4) Background shifts to soft vertical gradient from #F2F5FD to #F6F4F0 & Carousel takes over full screen (0.18 to 0.2222)
-      tl.fromTo(bgOverlay, { opacity: 0 }, { opacity: 1, duration: 0.0422 }, 0.18);
+      // 4) Background shifts to soft vertical gradient from #F2F5FD to #F6F4F0 & Carousel takes over full screen (0.18 to carouselStart)
+      tl.fromTo(bgOverlay, { opacity: 0 }, { opacity: 1, duration: fadeDuration }, 0.18);
       tl.fromTo(
         carouselWrap,
         { opacity: 0, scale: 0.92 },
-        { opacity: 1, scale: 1, duration: 0.0422, ease: "power2.out" },
+        { opacity: 1, scale: 1, duration: fadeDuration, ease: "power2.out" },
         0.18,
       );
     },
