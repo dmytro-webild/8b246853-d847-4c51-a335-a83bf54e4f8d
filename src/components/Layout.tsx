@@ -20,10 +20,6 @@ export default function Layout() {
             {
               text: "PARTENAIRES",
               href: "#cabin"
-            },
-            {
-              text: "sub",
-              href: "#global"
             }
           ]}
           sideLinks={[
