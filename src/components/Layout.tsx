@@ -7,7 +7,7 @@ export default function Layout() {
     <div className="relative isolate min-h-svh flex flex-col bg-night text-deep-foreground">
       <header data-webild-section="Header">
         <NavbarRisingLogo
-          brand="MAPLESTONE"
+          brand="subco"
           links={[
             {
               text: "About",
