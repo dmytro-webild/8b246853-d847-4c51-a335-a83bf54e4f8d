@@ -28,9 +28,9 @@ export interface LiquidGlassCarouselProps {
 const defaultItems: LiquidGlassItem[] = [
   {
     image: "https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797197482227-fnyr989s.png",
-    title: "MAPLESTONE",
+    title: "250M+ EN PORTEFEUILLE",
     subtitle: "SOCIÉTÉ MÈRE",
-    alt: "MAPLESTONE — SOCIÉTÉ MÈRE",
+    alt: "250M+ EN PORTEFEUILLE — SOCIÉTÉ MÈRE",
   },
   {
     image: "https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797197482228-5folpdz0.png",
