@@ -1,5 +1,6 @@
 import HeroCabinWindow from "@/components/sections/hero/HeroCabinWindow";
 import FeaturesJetFlyby from "@/components/sections/features/FeaturesJetFlyby";
+import LiquidGlassCarousel from "@/components/library/osmo/sliders/LiquidGlassCarousel";
 import AboutScrollLitStats from "@/components/sections/about/AboutScrollLitStats";
 import FeaturesPlanWipe from "@/components/sections/features/FeaturesPlanWipe";
 import FeaturesGlobeBoardingPass from "@/components/sections/features/FeaturesGlobeBoardingPass";
@@ -69,6 +70,10 @@ export default function HomePage() {
             ]}
             cloudsSrc="https://storage.googleapis.com/webild/default/templates/private-jets/clouds-soft.webp"
           />
+        </div>
+
+        <div id="liquid-glass" data-webild-section="LiquidGlassCarousel" data-webild-section-id="LiquidGlassCarousel-1" data-section="features">
+          <LiquidGlassCarousel />
         </div>
 
         <div id="about" data-webild-section="AboutScrollLitStats" data-webild-section-id="AboutScrollLitStats-1" data-section="about">
