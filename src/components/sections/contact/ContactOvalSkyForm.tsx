@@ -31,20 +31,20 @@ const MEDIA = "https://storage.googleapis.com/webild/default/templates/private-j
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 export default function ContactOvalSkyForm({
-  label = "Private enquiries",
-  title = "Begin the journey",
-  description = "Tell us where you would like to go. A member of our sales team replies personally, in confidence.",
-  buttonText = "Send enquiry",
+  label = "Nous joindre",
+  title = "Parlons de votre immeuble",
+  description = "Parlez-nous un peu de votre immeuble. Un membre de notre équipe vous rappelle personnellement, en toute confidentialité.",
+  buttonText = "Envoyer ma demande",
   skySrc = `${MEDIA}/sky.jpg`,
   cloudsSrc = `${MEDIA}/clouds.webp`,
-  nameLabel = "Full name",
-  emailLabel = "Email",
-  fromLabel = "From",
-  toLabel = "To",
-  errorText = "Please add your name and a valid email.",
-  sendingText = "Sending…",
-  sentText = "Thank you, {name}. We will be in touch shortly.",
-  sentButtonText = "Enquiry sent",
+  nameLabel = "Nom complet",
+  emailLabel = "Courriel",
+  fromLabel = "Téléphone",
+  toLabel = "Nombre de portes",
+  errorText = "Veuillez indiquer votre nom et un courriel valide.",
+  sendingText = "Envoi en cours…",
+  sentText = "Merci, {name}. Nous communiquerons avec vous sous peu.",
+  sentButtonText = "Demande envoyée",
   className = "",
 }: ContactOvalSkyFormProps) {
   const root = useRef<HTMLElement>(null);
