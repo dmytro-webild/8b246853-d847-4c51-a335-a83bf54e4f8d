@@ -631,6 +631,9 @@ export default function LiquidGlassCarousel({
         setHover(false);
       };
 
+      const animTarget = { progress: 0 };
+      let activeTween: gsap.core.Tween | null = null;
+
       goRef.current = (step) => {
         userInteracted = true;
         velocity = 0;
@@ -641,8 +644,21 @@ export default function LiquidGlassCarousel({
       goToIndexRef.current = (idx) => {
         userInteracted = true;
         velocity = 0;
-        target = centerForIndex(idx);
         snapped = true;
+        const startScroll = scroll;
+        const endScroll = centerForIndex(idx);
+        if (startScroll === endScroll) return;
+        if (activeTween) activeTween.kill();
+        animTarget.progress = 0;
+        activeTween = gsap.to(animTarget, {
+          progress: 1,
+          duration: 0.6,
+          ease: "power2.out",
+          onUpdate: () => {
+            scroll = startScroll + (endScroll - startScroll) * animTarget.progress;
+            target = scroll;
+          },
+        });
       };
 
       el.addEventListener("wheel", onWheel, { passive: false });
@@ -657,7 +673,7 @@ export default function LiquidGlassCarousel({
       let raf = 0;
       let visible = true;
       const tick = () => {
-        if (!dragging) {
+        if (!dragging && (!activeTween || !activeTween.isActive())) {
           target += velocity;
           velocity *= friction;
           if (Math.abs(velocity) < 0.05) velocity = 0;
@@ -666,8 +682,10 @@ export default function LiquidGlassCarousel({
             snapped = true;
           }
         }
-        const follow = dragging && dragPointerType !== "mouse" ? touchEase : snapped ? snapEase : ease;
-        scroll += (target - scroll) * follow;
+        if (!activeTween || !activeTween.isActive()) {
+          const follow = dragging && dragPointerType !== "mouse" ? touchEase : snapped ? snapEase : ease;
+          scroll += (target - scroll) * follow;
+        }
         const ci = sourceIndex(scroll);
         if (ci !== lastCenter) {
           lastCenter = ci;
@@ -714,6 +732,7 @@ export default function LiquidGlassCarousel({
 
       return () => {
         disposed = true;
+        if (activeTween) activeTween.kill();
         cancelAnimationFrame(raf);
         resizeObserver.disconnect();
         viewObserver.disconnect();
