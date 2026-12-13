@@ -7,6 +7,7 @@ import { useInView } from "motion/react";
 import BlurReveal from "@/components/kit/BlurReveal";
 import SplitReveal, { EASE_OUT } from "@/components/kit/SplitReveal";
 import { localMediaSrc } from "@/components/kit/mediaSrc";
+import SwipeCardDeck from "@/components/animation/SwipeCardDeck";
 
 gsap.registerPlugin(ScrollTrigger, CustomEase, useGSAP);
 const IN = CustomEase.create("aviation-in", "0.5,0,0.75,0");
@@ -114,24 +115,15 @@ export default function FeaturesJetFlyby({
 
           <div
             ref={jetRef}
-            className="absolute top-[42vh] sm:top-[44vh] left-1/2 z-[1] w-full max-w-5xl -translate-x-1/2 -translate-y-1/2 px-4 will-change-transform md:px-8"
+            className="absolute top-[42vh] sm:top-[44vh] left-1/2 z-[1] w-full max-w-5xl -translate-x-1/2 -translate-y-1/2 px-4 will-change-transform md:px-8 pointer-events-auto"
           >
-            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 lg:gap-8">
-              {activeLogos.map((logo, i) => (
-                <div
-                  key={logo.id ?? i}
-                  className="group relative flex h-20 sm:h-24 md:h-28 lg:h-32 w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-1rem)] lg:w-[calc(25%-1.5rem)] items-center justify-center rounded-[var(--radius-card,18px)] border border-white/10 bg-black/20 p-3 sm:p-4 backdrop-blur-md transition-all duration-300 hover:border-white/25 hover:bg-black/30"
-                >
-                  <img
-                    src={localMediaSrc(logo.imageSrc)}
-                    alt={logo.imageAlt}
-                    loading="lazy"
-                    decoding="async"
-                    className="max-h-full max-w-full object-contain filter drop-shadow opacity-90 transition-opacity duration-300 group-hover:opacity-100"
-                  />
-                </div>
-              ))}
-            </div>
+            <SwipeCardDeck
+              items={activeLogos.map((logo) => ({
+                imageSrc: logo.imageSrc,
+                imageAlt: logo.imageAlt,
+              }))}
+              ariaLabel="Nos partenaires de confiance"
+            />
           </div>
 
           <div ref={fgRef} aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-[-12vh] z-[2] h-[70vh] will-change-transform">

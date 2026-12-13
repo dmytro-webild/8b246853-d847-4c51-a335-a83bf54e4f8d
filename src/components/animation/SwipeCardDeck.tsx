@@ -6,24 +6,26 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { localMediaSrc } from "@/components/kit/mediaSrc";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-interface SwipeCardDeckProps {
+export interface SwipeCardDeckProps {
   items?: ({ imageSrc: string; imageAlt?: string; videoSrc?: never } | { videoSrc: string; imageSrc?: never; imageAlt?: never })[];
   spread?: number;
   ariaLabel?: string;
   deckClassName?: string;
+  cardClassName?: string;
   className?: string;
 }
 
 const DEFAULT_ITEMS: NonNullable<SwipeCardDeckProps["items"]> = [
-  { imageSrc: "https://images.pexels.com/photos/39219673/pexels-photo-39219673.jpeg?auto=compress&cs=tinysrgb&w=1200&_wi=7" },
-  { imageSrc: "https://images.pexels.com/photos/8436617/pexels-photo-8436617.jpeg?auto=compress&cs=tinysrgb&w=1200&_wi=7" },
-  { imageSrc: "https://images.pexels.com/photos/10499488/pexels-photo-10499488.jpeg?auto=compress&cs=tinysrgb&w=1200&_wi=12" },
-  { imageSrc: "https://images.pexels.com/photos/20768597/pexels-photo-20768597.jpeg?auto=compress&cs=tinysrgb&w=1200&_wi=7" },
+  { imageSrc: "https://images.pexels.com/photos/39219673/pexels-photo-39219673.jpeg?auto=compress&cs=tinysrgb&w=1200" },
+  { imageSrc: "https://images.pexels.com/photos/8436617/pexels-photo-8436617.jpeg?auto=compress&cs=tinysrgb&w=1200" },
+  { imageSrc: "https://images.pexels.com/photos/10499488/pexels-photo-10499488.jpeg?auto=compress&cs=tinysrgb&w=1200" },
+  { imageSrc: "https://images.pexels.com/photos/20768597/pexels-photo-20768597.jpeg?auto=compress&cs=tinysrgb&w=1200" },
 ];
 
 type Side = "left" | "right";
@@ -33,10 +35,23 @@ const SWIPE_THRESHOLD = 80;
 const targetFor = (slot: number, spread: number) => {
   const depth = Math.min(slot, 2);
   const dir = depth === 0 ? 0 : depth % 2 === 1 ? 1 : -1;
-  return { x: dir * spread, y: 0, scale: depth === 0 ? 1 : 0.94, rotation: dir * 1.5 };
+  return {
+    x: dir * spread,
+    y: 0,
+    scale: depth === 0 ? 1 : 0.94 - (slot > 2 ? 0.02 : 0),
+    rotation: dir * 1.5,
+    opacity: slot > 3 ? 0 : 1,
+  };
 };
 
-const SwipeCardDeck = ({ items = DEFAULT_ITEMS, spread = 22, ariaLabel, deckClassName, className = "" }: SwipeCardDeckProps) => {
+const SwipeCardDeck = ({
+  items = DEFAULT_ITEMS,
+  spread = 24,
+  ariaLabel = "Partner logos deck",
+  deckClassName,
+  cardClassName,
+  className = "",
+}: SwipeCardDeckProps) => {
   const total = items.length;
   const [pos, setPos] = useState(0);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -59,7 +74,7 @@ const SwipeCardDeck = ({ items = DEFAULT_ITEMS, spread = 22, ariaLabel, deckClas
       if (!el) return;
       const slot = (((i - pos) % total) + total) % total;
       const target = targetFor(slot, spread);
-      const z = String(Math.max(3 - slot, 0));
+      const z = String(Math.max(10 - slot, 0));
 
       el.style.pointerEvents = slot === 0 ? "auto" : "none";
       el.inert = slot !== 0;
@@ -82,9 +97,9 @@ const SwipeCardDeck = ({ items = DEFAULT_ITEMS, spread = 22, ariaLabel, deckClas
       if (i === leaving) {
         const exitX = (exitSide.current === "right" ? 1 : -1) * el.getBoundingClientRect().width * 1.15;
         const toDepth = () => {
-          el.style.zIndex = depthZ.current[i];
+          if (el) el.style.zIndex = depthZ.current[i];
         };
-        el.style.zIndex = "4";
+        el.style.zIndex = "20";
         exits.current[i] = gsap
           .timeline({ defaults: { overwrite: "auto" }, onComplete: toDepth, onInterrupt: toDepth })
           .to(el, { x: exitX, rotation: exitX * 0.02, duration: 0.2, ease: "power2.out" })
@@ -147,10 +162,10 @@ const SwipeCardDeck = ({ items = DEFAULT_ITEMS, spread = 22, ariaLabel, deckClas
   };
 
   return (
-    <div ref={wrapRef} className={cn("flex flex-col items-center gap-8", className)}>
+    <div ref={wrapRef} className={cn("flex flex-col items-center gap-6 pointer-events-auto", className)}>
       <div
         {...(ariaLabel ? { role: "group", "aria-label": ariaLabel, tabIndex: 0, onKeyDown } : {})}
-        className={cn("relative w-64 md:w-80 aspect-4/5", deckClassName)}
+        className={cn("relative w-72 sm:w-80 md:w-96 h-48 sm:h-56 md:h-64", deckClassName)}
       >
         {items.map((item, index) => (
           <div
@@ -162,12 +177,20 @@ const SwipeCardDeck = ({ items = DEFAULT_ITEMS, spread = 22, ariaLabel, deckClas
             onPointerMove={onPointerMove}
             onPointerUp={onPointerUp}
             onPointerCancel={onPointerUp}
-            className="absolute inset-0 overflow-hidden rounded card cursor-grab select-none touch-pan-y active:cursor-grabbing will-change-transform"
+            className={cn(
+              "group absolute inset-0 overflow-hidden rounded-[var(--radius-card,18px)] border border-white/15 bg-black/40 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 cursor-grab select-none touch-pan-y active:cursor-grabbing will-change-transform shadow-2xl transition-colors duration-200 hover:border-white/30 hover:bg-black/50",
+              cardClassName
+            )}
           >
             {item.videoSrc ? (
               <video src={item.videoSrc} className="w-full h-full object-cover pointer-events-none" loop muted playsInline />
             ) : (
-              <img src={item.imageSrc} alt={item.imageAlt ?? ""} draggable={false} className="w-full h-full object-cover pointer-events-none" />
+              <img
+                src={localMediaSrc(item.imageSrc)}
+                alt={item.imageAlt ?? ""}
+                draggable={false}
+                className="max-h-full max-w-full object-contain filter drop-shadow opacity-90 transition-opacity duration-300 pointer-events-none group-hover:opacity-100"
+              />
             )}
           </div>
         ))}
@@ -177,17 +200,17 @@ const SwipeCardDeck = ({ items = DEFAULT_ITEMS, spread = 22, ariaLabel, deckClas
           type="button"
           aria-label="Previous card"
           onClick={() => advance(-1, "right")}
-          className="flex items-center justify-center size-9 min-h-0 p-0 cursor-pointer rounded btn-primary bg-primary text-primary-foreground"
+          className="flex items-center justify-center size-10 rounded-full border border-white/20 bg-black/40 text-white backdrop-blur-md transition-all hover:bg-black/60 hover:border-white/40 cursor-pointer shadow-lg"
         >
-          <ArrowLeft className="size-4 text-primary-foreground" strokeWidth={1.5} />
+          <ArrowLeft className="size-5 text-white" strokeWidth={1.5} />
         </button>
         <button
           type="button"
           aria-label="Next card"
           onClick={() => advance(1, "left")}
-          className="flex items-center justify-center size-9 min-h-0 p-0 cursor-pointer rounded btn-primary bg-primary text-primary-foreground"
+          className="flex items-center justify-center size-10 rounded-full border border-white/20 bg-black/40 text-white backdrop-blur-md transition-all hover:bg-black/60 hover:border-white/40 cursor-pointer shadow-lg"
         >
-          <ArrowRight className="size-4 text-primary-foreground" strokeWidth={1.5} />
+          <ArrowRight className="size-5 text-white" strokeWidth={1.5} />
         </button>
       </div>
     </div>
