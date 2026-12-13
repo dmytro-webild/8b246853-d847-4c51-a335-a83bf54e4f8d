@@ -1,5 +1,6 @@
 import HeroCabinWindow from "@/components/sections/hero/HeroCabinWindow";
 import FeaturesJetFlyby from "@/components/sections/features/FeaturesJetFlyby";
+import FeaturesLiquidGlassCarousel from "@/components/sections/features/FeaturesLiquidGlassCarousel";
 import AboutScrollLitStats from "@/components/sections/about/AboutScrollLitStats";
 import FeaturesPlanWipe from "@/components/sections/features/FeaturesPlanWipe";
 import ProductFleetBentoCards from "@/components/sections/product/ProductFleetBentoCards";
@@ -57,6 +58,10 @@ export default function HomePage() {
               }
             ]}
           />
+        </div>
+
+        <div id="carousel" data-webild-section="FeaturesLiquidGlassCarousel" data-webild-section-id="FeaturesLiquidGlassCarousel-1" data-section="features">
+          <FeaturesLiquidGlassCarousel />
         </div>
 
         <div id="about" data-webild-section="AboutScrollLitStats" data-webild-section-id="AboutScrollLitStats-1" data-section="about">
