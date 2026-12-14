@@ -65,7 +65,7 @@ locatifs"
                 label: "Partenaires qui nous font confiance"
               },
               {
-                value: "10 À 250",
+                value: "10 À 350",
                 unit: "portes",
                 label: "Les immeubles qu'on accompagne"
               }
@@ -87,7 +87,7 @@ locatifs"
         <FeaturesPlanWipe
           titleStart="CHAQUE PORTE"
           titleEnd="COMPTE"
-          subtitle="On optimise l'immeuble au complet, logement par logement"
+          subtitle="OPTIMISATION COMPLÈTE"
           brand="Subco"
           model="La démarche"
           specBrand="Logement type"
