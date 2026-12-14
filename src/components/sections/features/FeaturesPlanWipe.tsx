@@ -199,7 +199,7 @@ export default function FeaturesPlanWipe({
           <img ref={photoRef} src={localMediaSrc(imageSrc)} alt={imageAlt} loading="lazy" decoding="async" className="absolute inset-0 block size-full [--wipe:140%] [mask-image:linear-gradient(180deg,black_calc(var(--wipe)_-_40%),transparent_var(--wipe))]" />
         </div>
 
-        <div className="relative h-screen px-[var(--gutter)]">
+        <div className="relative h-svh md:h-screen px-[var(--gutter)]">
           <div className="absolute inset-x-[var(--gutter)] top-[16vh] flex flex-col gap-[6px] md:top-[42vh] md:flex-row md:justify-between md:gap-0">
             <SplitReveal as="h2" text={titleStart} className="text-[length:var(--text-h1)] leading-none font-[200] tracking-[0.05em] whitespace-nowrap text-foreground uppercase" />
             <SplitReveal as="h2" text={titleEnd} className="self-end text-right text-[length:var(--text-h1)] leading-none font-[200] tracking-[0.05em] whitespace-nowrap text-foreground uppercase md:self-auto" />
@@ -217,7 +217,7 @@ export default function FeaturesPlanWipe({
           </div>
         </div>
 
-        <div className="relative flex min-h-screen flex-col justify-center gap-[22px] px-[var(--gutter)] py-[8vh] lg:h-screen lg:flex-row lg:justify-between lg:gap-0">
+        <div className="relative flex min-h-svh md:min-h-screen flex-col justify-center gap-[22px] px-[var(--gutter)] py-[8vh] lg:h-svh lg:h-screen lg:flex-row lg:justify-between lg:gap-0">
           <div ref={leftRef} className="flex w-full flex-col rounded-[18px] bg-[color-mix(in_srgb,var(--background)_88%,transparent)] p-[18px] md:w-[min(460px,100%)] lg:w-[min(380px,28vw)] lg:rounded-none lg:bg-transparent lg:p-0">
             <BlurReveal y={0} blurAmount={14} duration={1} ease={EASE_OUT} delay={0.3} show={leftOn} className="h-px bg-border" />
             <BlurReveal as="p" y={0} blurAmount={14} duration={1} ease={EASE_OUT} delay={0.4} show={leftOn} className="mt-[14px] mb-[18px] text-[length:var(--text-body-lg)] leading-[1.5] font-normal tracking-[var(--lead-tracking)] text-foreground uppercase">

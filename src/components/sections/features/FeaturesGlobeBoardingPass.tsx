@@ -111,7 +111,7 @@ export default function FeaturesGlobeBoardingPass({
   return (
     <section ref={root} aria-label={title} className={`relative z-[1] bg-[linear-gradient(180deg,var(--sky-1)_0,var(--sky-4)_50vh,var(--sky-5)_130vh,var(--accent)_210vh,var(--sky-6)_280vh,var(--sky-7)_340vh,var(--deep)_100%)] text-deep-foreground in-data-[gl=on]:bg-transparent in-data-[gl=on]:bg-none ${className}`}>
       <div ref={area} className="relative">
-        <div ref={stage} className="sticky top-0 h-screen overflow-hidden [mask-image:linear-gradient(180deg,black_calc(100%_-_46vh),color-mix(in_srgb,black_calc((1_-_var(--gx-fade,0))*100%),transparent)_100%)]">
+        <div ref={stage} className="sticky top-0 h-svh md:h-screen overflow-hidden [mask-image:linear-gradient(180deg,black_calc(100%_-_46vh),color-mix(in_srgb,black_calc((1_-_var(--gx-fade,0))*100%),transparent)_100%)]">
           <div ref={city} className="absolute inset-x-0 top-[18vh] z-[2] flex flex-col items-center gap-[10px] md:top-[24vh] md:grid md:grid-cols-[1fr_70px_auto_70px_1fr] md:items-center md:gap-[18px]">
             <p className="text-[length:var(--text-body-lg)] leading-[1.5] font-normal tracking-[var(--lead-tracking)] uppercase md:justify-self-end md:text-[length:var(--text-city)]">{title}</p>
             <div className="hidden h-px bg-[color-mix(in_srgb,var(--deep-foreground)_30%,transparent)] md:block" />
@@ -186,7 +186,7 @@ export default function FeaturesGlobeBoardingPass({
           </article>
         </div>
 
-        <div ref={bot} className="relative z-[3] flex h-screen flex-col items-start justify-center gap-[40px] px-[var(--gutter)] lg:flex-row lg:items-center lg:justify-between lg:gap-0">
+        <div ref={bot} className="relative z-[3] flex h-svh md:h-screen flex-col items-start justify-center gap-[40px] px-[var(--gutter)] lg:flex-row lg:items-center lg:justify-between lg:gap-0">
           <SplitReveal text={description} mode="lines" as="h3" className="max-w-[460px] text-[length:var(--text-body-lg)] leading-[1.2] md:text-[length:var(--text-lead)] font-normal tracking-[var(--lead-tracking)] uppercase" />
           <div className="flex w-full flex-col gap-[6px] lg:w-[min(420px,30vw)]">
             {links.map((l) => (

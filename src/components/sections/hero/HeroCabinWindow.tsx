@@ -139,8 +139,8 @@ export default function HeroCabinWindow({
   return (
     <section ref={rootRef} aria-label="Hero" data-intro-scene className={`relative z-[1] overflow-clip ${className}`}>
       <div ref={areaRef} className="relative h-[300vh]">
-        <div className="sticky top-0 h-[100vh]">
-          <div ref={copyRef} className="relative z-[1] h-[100vh] px-[var(--gutter-tight)] will-change-transform">
+        <div className="sticky top-0 h-[100svh] md:h-[100vh]">
+          <div ref={copyRef} className="relative z-[1] h-[100svh] md:h-[100vh] px-[var(--gutter-tight)] will-change-transform">
             <div className="pt-[15.5vh]">
               <div data-half="left" className="will-change-transform">
                 <SplitReveal text={title} mode="chars" as="h1" className="w-min text-[length:var(--text-display)] font-[250] leading-[1.02] tracking-[0.04em] uppercase [text-shadow:0_0_0.5em_color-mix(in_srgb,var(--halo)_20%,transparent),0_0.03em_0.1em_color-mix(in_srgb,var(--halo)_16%,transparent)]" blur={36} delay={0.7} show={shown} />
