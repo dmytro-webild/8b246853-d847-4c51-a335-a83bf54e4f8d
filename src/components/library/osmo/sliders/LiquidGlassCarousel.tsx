@@ -27,13 +27,13 @@ export interface LiquidGlassCarouselProps {
 
 const defaultItems: LiquidGlassItem[] = [
   {
-    image: "https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797197482227-fnyr989s.png",
+    image: "https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797207209329-1m6os1at.png",
     title: "250M+ EN PORTEFEUILLE",
     subtitle: "SOCIÉTÉ MÈRE",
     alt: "250M+ EN PORTEFEUILLE — SOCIÉTÉ MÈRE",
   },
   {
-    image: "https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797197482228-5folpdz0.png",
+    image: "https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797207209330-zrcq4z6j.png",
     title: "IMMO ALLIANCES",
     subtitle: "NOUS FAIT CONFIANCE POUR AUGMENTER LA VALEUR DE SES IMMEUBLES",
     alt: "IMMO ALLIANCES — NOUS FAIT CONFIANCE POUR AUGMENTER LA VALEUR DE SES IMMEUBLES",
