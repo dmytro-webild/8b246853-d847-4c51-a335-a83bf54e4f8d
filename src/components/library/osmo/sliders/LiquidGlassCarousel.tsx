@@ -40,9 +40,9 @@ const defaultItems: LiquidGlassItem[] = [
   },
   {
     image: "https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797207073546-tu43g5y4.png",
-    title: "ELEV8",
+    title: "ELEVate",
     subtitle: "NOUS FAIT CONFIANCE POUR AUGMENTER LA VALEUR DE SES IMMEUBLES",
-    alt: "ELEV8 — NOUS FAIT CONFIANCE POUR AUGMENTER LA VALEUR DE SES IMMEUBLES",
+    alt: "ELEVate — NOUS FAIT CONFIANCE POUR AUGMENTER LA VALEUR DE SES IMMEUBLES",
   },
   {
     image: "https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797207073548-4i33evx0.png",
