@@ -289,7 +289,7 @@ export default function HomePage() {
               tag: "[RÔLE]",
               title: "Marc-André Pilon",
               description: "Direction et stratégie",
-              imageSrc: "https://img.b2bpic.net/free-photo/male-real-estate-agent-doing-business-showing-house-potential-buying-couple_23-2150164709.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797208289927-lvbbsgjt.png",
               imageAlt: "Marc-André Pilon - Direction et stratégie",
               focus: "50% 40%"
             },
@@ -297,7 +297,7 @@ export default function HomePage() {
               tag: "[RÔLE]",
               title: "Jacob Fradette",
               description: "Relations avec les partenaires",
-              imageSrc: "https://img.b2bpic.net/free-photo/group-engineers-discussing-project_23-2147704206.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797208318320-lmmt00m2.png",
               imageAlt: "Jacob Fradette - Relations avec les partenaires",
               focus: "72% 50%"
             },
@@ -305,7 +305,7 @@ export default function HomePage() {
               tag: "[RÔLE]",
               title: "Jean-Sebastien Bergeron",
               description: "Financement et points SCHL",
-              imageSrc: "https://img.b2bpic.net/free-photo/nobody-office-lobby-with-wooden-bench_1262-3579.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797207517283-4dbzevvk.png",
               imageAlt: "Jean-Sebastien Bergeron - Financement et points SCHL",
               focus: "45% 50%"
             },
@@ -313,7 +313,7 @@ export default function HomePage() {
               tag: "[RÔLE]",
               title: "Benjamin Bourdeau",
               description: "Direction",
-              imageSrc: "https://img.b2bpic.net/free-photo/female-realtor-handshaking-couple-congratulate-them-their-new-house_23-2148895484.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797208371489-c7ggyyhs.png",
               imageAlt: "Benjamin Bourdeau - Direction",
               focus: "50% 60%"
             }
