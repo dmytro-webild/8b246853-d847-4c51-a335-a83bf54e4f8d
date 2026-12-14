@@ -260,7 +260,8 @@ const VelocityBendCarousel = ({ items, title, mutedTitle, ariaLabel = "Photo car
       const stageRect = stage.getBoundingClientRect();
       const bendRoom = (stageRect.height * MOTION.maxBend) / (1 - MOTION.maxBend) / 2;
       const canvasTop = stageRect.top - bendRoom;
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      const isMobile = matchMedia("(pointer: coarse)").matches || innerWidth < 768;
+      const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 1.75);
       viewportWidth = Math.max(stageRect.width, 1);
       const viewportHeight = Math.max(stageRect.height + bendRoom * 2, 1);
       canvas.style.top = `${-bendRoom}px`;

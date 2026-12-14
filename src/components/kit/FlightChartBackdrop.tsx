@@ -285,7 +285,7 @@ export default function FlightChartBackdrop({ className = "" }: { className?: st
       return;
     }
     const lite = matchMedia("(pointer: coarse)").matches || innerWidth < 768;
-    const basePx = Math.min(devicePixelRatio, lite ? 1 : 1.25);
+    const basePx = Math.min(devicePixelRatio, lite ? 1.5 : 1.25);
     let px = basePx;
     renderer.setPixelRatio(px);
     renderer.setClearColor(0, 0);
@@ -426,13 +426,19 @@ export default function FlightChartBackdrop({ className = "" }: { className?: st
     const seen = new Set<Element>();
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
-      wake();
+      if (seen.size === 0 && raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      } else {
+        wake();
+      }
     });
     const measureRooms = () => {
-      const els = [...main.querySelectorAll<HTMLElement>("[data-bg]")];
+      const els = [...main.querySelectorAll<HTMLElement>("[data-bg], [data-section], section")];
       io.disconnect();
       seen.clear();
       els.forEach((el) => io.observe(el));
+      io.observe(canvas);
       rooms = els.map((el) => {
         const b = el.getBoundingClientRect();
         const stops = (el.dataset.bg ?? "")
