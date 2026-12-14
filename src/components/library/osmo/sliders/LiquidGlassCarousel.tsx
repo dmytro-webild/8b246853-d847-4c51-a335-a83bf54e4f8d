@@ -74,6 +74,12 @@ const defaultItems: LiquidGlassItem[] = [
     subtitle: "SOUTIEN FINANCIER",
     alt: "DESJARDINS — SOUTIEN FINANCIER",
   },
+  {
+    image: "https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797207073550-2e6pp1sl.png",
+    title: "BANQUE NATIONALE",
+    subtitle: "PARTENAIRE FINANCIER",
+    alt: "BANQUE NATIONALE — PARTENAIRE FINANCIER",
+  },
 ];
 
 const vertexShader = `
@@ -318,11 +324,23 @@ export default function LiquidGlassCarousel({
         totalWidth = acc;
       };
       recomputeTotal();
-      const slotCenter = (index: number) => offsets[index] + slotWidth(index) / 2 - panelGap / 2;
-      const centerForIndex = (index: number) => {
-        const loop = Math.floor(index / total);
+      const slotCenter = (index: number) => {
         const s = ((index % total) + total) % total;
-        return slotCenter(s) + loop * totalWidth;
+        return (offsets[s] ?? 0) + slotWidth(s) / 2 - panelGap / 2;
+      };
+      const centerForIndex = (index: number) => {
+        if (!totalWidth || !offsets.length) return 0;
+        const base = Math.floor(index);
+        const frac = index - base;
+        if (frac === 0) {
+          const loop = Math.floor(base / total);
+          return slotCenter(base) + loop * totalWidth;
+        }
+        const loop1 = Math.floor(base / total);
+        const loop2 = Math.floor((base + 1) / total);
+        const c1 = slotCenter(base) + loop1 * totalWidth;
+        const c2 = slotCenter(base + 1) + loop2 * totalWidth;
+        return c1 + (c2 - c1) * frac;
       };
       const nearestIndex = (value: number) => {
         if (!totalWidth) return 0;
@@ -637,9 +655,6 @@ export default function LiquidGlassCarousel({
         setHover(false);
       };
 
-      const animTarget = { progress: 0 };
-      let activeTween: gsap.core.Tween | null = null;
-
       goRef.current = (step) => {
         userInteracted = true;
         velocity = 0;
@@ -651,20 +666,7 @@ export default function LiquidGlassCarousel({
         userInteracted = true;
         velocity = 0;
         snapped = true;
-        const startScroll = scroll;
-        const endScroll = centerForIndex(idx);
-        if (startScroll === endScroll) return;
-        if (activeTween) activeTween.kill();
-        animTarget.progress = 0;
-        activeTween = gsap.to(animTarget, {
-          progress: 1,
-          duration: 0.6,
-          ease: "power2.out",
-          onUpdate: () => {
-            scroll = startScroll + (endScroll - startScroll) * animTarget.progress;
-            target = scroll;
-          },
-        });
+        target = centerForIndex(idx);
       };
 
       el.addEventListener("wheel", onWheel, { passive: false });
@@ -679,7 +681,7 @@ export default function LiquidGlassCarousel({
       let raf = 0;
       let visible = true;
       const tick = () => {
-        if (!dragging && (!activeTween || !activeTween.isActive())) {
+        if (!dragging) {
           target += velocity;
           velocity *= friction;
           if (Math.abs(velocity) < 0.05) velocity = 0;
@@ -688,10 +690,8 @@ export default function LiquidGlassCarousel({
             snapped = true;
           }
         }
-        if (!activeTween || !activeTween.isActive()) {
-          const follow = dragging && dragPointerType !== "mouse" ? touchEase : snapped ? snapEase : ease;
-          scroll += (target - scroll) * follow;
-        }
+        const follow = dragging && dragPointerType !== "mouse" ? touchEase : snapped ? snapEase : ease;
+        scroll += (target - scroll) * follow;
         const ci = sourceIndex(scroll);
         if (ci !== lastCenter) {
           lastCenter = ci;
@@ -738,7 +738,7 @@ export default function LiquidGlassCarousel({
 
       return () => {
         disposed = true;
-        if (activeTween) activeTween.kill();
+        cancelAnimationFrame(raf);
         cancelAnimationFrame(raf);
         resizeObserver.disconnect();
         viewObserver.disconnect();
