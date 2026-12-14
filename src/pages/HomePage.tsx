@@ -26,10 +26,12 @@ export default function HomePage() {
 
         <div id="hero" data-webild-section="HeroCabinWindow" data-webild-section-id="HeroCabinWindow-1" data-section="hero">
           <HeroCabinWindow
-            title="plus de valeur"
-            titleEnd="IMMEUBLE PAR IMMEUBLE"
-            subtitle="VALORISATION D'IMMEUBLES LOCATIFS"
-            description="On analyse votre immeuble, on va chercher les subventions éco-énergétiques et les points SCHL, puis on coordonne les travaux. Vous, vous voyez la valeur de votre bâtiment monter."
+            title="VOYEZ AU-DELÀ DES MURS "
+            titleEnd="VISEZ PLUS HAUT. "
+            subtitle="Optimisation
+d’immeubles 
+locatifs"
+            description="Analysez vos immeubles, maximisez vos subventions et vos points SCHL, puis coordonnez le projet."
             scrollLabel="DÉFILER"
             scrollNote="POUR DÉCOUVRIR LA DÉMARCHE"
             imageSrc="https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797136054463-rnl7h5ei.png"
@@ -40,8 +42,8 @@ export default function HomePage() {
 
         <div id="flight" data-webild-section="FeaturesJetFlyby" data-webild-section-id="FeaturesJetFlyby-1" data-section="features">
           <FeaturesJetFlyby
-            sloganLine1="COMMENÇONS NOTRE RELATION"
-            sloganLine2="EN CRÉANT DE LA VALEUR"
+            sloganLine1="ENSEMBLE, CRÉONS AUJOURD’HUI "
+            sloganLine2="LA VALEUR DE DEMAIN"
           />
         </div>
 
@@ -59,7 +61,7 @@ export default function HomePage() {
                 label: "Stratégies pour faire monter la valeur"
               },
               {
-                value: "07",
+                value: "8",
                 label: "Partenaires qui nous font confiance"
               },
               {
