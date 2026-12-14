@@ -18,7 +18,7 @@ export default function FeaturesLiquidGlassCarousel({
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             const blockNum = Number(entry.target.getAttribute("data-block-number"));
-            if (blockNum >= 1 && blockNum <= 7) {
+            if (blockNum >= 1 && blockNum <= 8) {
               setControlledIndex(blockNum - 1);
             }
           }
@@ -65,7 +65,7 @@ export default function FeaturesLiquidGlassCarousel({
       ref={rootRef}
       aria-label="Nos partenaires"
       data-nav-tone="light"
-      className={`relative z-[1] h-[800vh] bg-[#F6F4F0] ${className}`}
+      className={`relative z-[1] h-[900vh] bg-[#F6F4F0] ${className}`}
     >
       {/* Sticky container for the carousel */}
       <div className="sticky top-0 h-[100vh] w-full overflow-hidden bg-[#F6F4F0]">
@@ -81,9 +81,9 @@ export default function FeaturesLiquidGlassCarousel({
         </div>
       </div>
 
-      {/* 7 empty invisible blocks, each 100vh tall, numbered 1 to 7 */}
+      {/* 8 empty invisible blocks, each 100vh tall, numbered 1 to 8 */}
       <div className="pointer-events-none aria-hidden -mt-[50vh]">
-        {[1, 2, 3, 4, 5, 6, 7].map((num) => (
+        {[1, 2, 3, 4, 5, 6, 7, 8].map((num) => (
           <div
             key={num}
             data-block-number={num}
