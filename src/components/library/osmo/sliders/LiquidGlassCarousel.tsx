@@ -265,9 +265,7 @@ export default function LiquidGlassCarousel({
       } catch {
         return undefined;
       }
-      const isMobile = matchMedia("(pointer: coarse)").matches || innerWidth < 768;
-      const maxDpr = isMobile ? 1.5 : 2;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(W, H, false);
       const updateClearColor = () => {
         renderer.setClearColor(toColor("#F6F4F0", "#F6F4F0"), 1);
@@ -290,7 +288,7 @@ export default function LiquidGlassCarousel({
       measurePanel();
 
       const fitToPanel = (image: HTMLImageElement) => {
-        const cap = Math.round(panelH * Math.min(window.devicePixelRatio || 1, maxDpr) * textureDetail);
+        const cap = Math.round(panelH * Math.min(window.devicePixelRatio || 1, 2) * textureDetail);
         const height = image.naturalHeight || image.height;
         const width = image.naturalWidth || image.width;
         if (!height || height <= cap) return image;
@@ -698,10 +696,6 @@ export default function LiquidGlassCarousel({
         const norm = Math.min(1, Math.abs(rawSpeed) / Math.max(1, shrinkMax));
         const k = norm > scrollEnergy ? shrinkAttack : shrinkDecay;
         scrollEnergy += (norm - scrollEnergy) * k;
-        if (!visible) {
-          raf = 0;
-          return;
-        }
         layout();
         refreshHover();
         lensUniforms.uTime.value = performance.now() * 0.001;
@@ -714,12 +708,7 @@ export default function LiquidGlassCarousel({
 
       const viewObserver = new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;
-        if (visible) {
-          if (!raf) tick();
-        } else if (raf) {
-          cancelAnimationFrame(raf);
-          raf = 0;
-        }
+        if (visible && !raf) tick();
       });
       viewObserver.observe(mount);
 

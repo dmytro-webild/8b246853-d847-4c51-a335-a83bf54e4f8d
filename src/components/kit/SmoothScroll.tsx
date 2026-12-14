@@ -32,8 +32,7 @@ const SmoothScroll = ({ syncGsap = false, options }: SmoothScrollProps) => {
   const [on, setOn] = useState(false);
 
   useEffect(() => {
-    const isTouch = window.matchMedia("(pointer: coarse)").matches || "ontouchstart" in window || navigator.maxTouchPoints > 0;
-    setOn(!isTouch && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    setOn(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }, []);
 
   if (!on) return null;

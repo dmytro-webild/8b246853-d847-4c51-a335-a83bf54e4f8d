@@ -68,7 +68,7 @@ export default function FeaturesLiquidGlassCarousel({
       className={`relative z-[1] h-[800vh] bg-[#F6F4F0] ${className}`}
     >
       {/* Sticky container for the carousel */}
-      <div className="sticky top-0 h-[100svh] md:h-[100vh] w-full overflow-hidden bg-[#F6F4F0]">
+      <div className="sticky top-0 h-[100vh] w-full overflow-hidden bg-[#F6F4F0]">
         <div
           aria-hidden="false"
           className="absolute inset-0 z-20 flex h-full w-full items-center justify-center opacity-100 bg-[#F6F4F0]"
@@ -90,7 +90,7 @@ export default function FeaturesLiquidGlassCarousel({
             ref={(el) => {
               blocksRef.current[num - 1] = el;
             }}
-            className="h-[100svh] md:h-[100vh] w-full invisible"
+            className="h-[100vh] w-full invisible"
           />
         ))}
       </div>

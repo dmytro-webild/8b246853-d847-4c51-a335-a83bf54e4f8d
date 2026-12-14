@@ -85,7 +85,7 @@ export default function FeaturesJetFlyby({
     >
       {/* Scroll area for pinned sticky slogan section */}
       <div ref={areaRef} className="relative h-[250vh]">
-        <div ref={stageRef} data-flight className="sticky top-0 h-[100svh] md:h-[100vh] w-full overflow-hidden">
+        <div ref={stageRef} data-flight className="sticky top-0 h-[100vh] w-full overflow-hidden">
           {/* Centered Grand Slogan in Dark Navy #0F1B2F */}
           <div
             ref={sloganContainerRef}
