@@ -63,6 +63,12 @@ const defaultItems: LiquidGlassItem[] = [
     alt: "ORÉA — ÉVALUATION IMMOBILIÈRE",
   },
   {
+    image: "https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797267602824-736o4pe4.png",
+    title: "CONSTRUCTION BG",
+    subtitle: "ENTREPRENEUR PARTENAIRE",
+    alt: "CONSTRUCTION BG — ENTREPRENEUR PARTENAIRE",
+  },
+  {
     image: "https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797207073550-2e6pp1sl.png",
     title: "DESJARDINS",
     subtitle: "SOUTIEN FINANCIER",
