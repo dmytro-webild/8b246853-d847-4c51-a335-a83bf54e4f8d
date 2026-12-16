@@ -13,7 +13,7 @@ export default function FeaturesLiquidGlassCarousel({
   const rootRef = useRef<HTMLElement>(null);
   const [controlledIndex, setControlledIndex] = useState(0);
 
-  const itemsCount = items?.length ?? 9;
+  const itemsCount = items?.length ?? 8;
   const sectionHeightVh = (itemsCount + 1) * 100;
 
   useEffect(() => {
