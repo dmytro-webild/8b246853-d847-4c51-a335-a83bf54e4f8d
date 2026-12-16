@@ -27,10 +27,10 @@ export interface LiquidGlassCarouselProps {
 
 const defaultItems: LiquidGlassItem[] = [
   {
-    image: "photo://Maplestone real estate portfolio building",
+    image: "https://img.b2bpic.net/free-photo/beautiful-exterior-building-architecture-with-window-pattern_74190-2443.jpg",
     title: "MAPLESTONE",
     subtitle: "250M+ EN PORTEFEUILLE — SOCIÉTÉ MÈRE",
-    alt: "MAPLESTONE — SOCIÉTÉ MÈRE",
+    alt: "Beautiful exterior building and architecture with window pattern",
   },
   {
     image: "https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797207209330-zrcq4z6j.png",
@@ -75,10 +75,10 @@ const defaultItems: LiquidGlassItem[] = [
     alt: "DESJARDINS — SOUTIEN FINANCIER",
   },
   {
-    image: "photo://Banque Nationale logo",
+    image: "https://img.b2bpic.net/free-photo/smiling-korean-businesswoman-pointing-fingers-up-showing-advertisement-banner-logo-top-standing-suit-pink-background_1258-98092.jpg",
     title: "BANQUE NATIONALE",
     subtitle: "PARTENAIRE FINANCIER",
-    alt: "BANQUE NATIONALE — PARTENAIRE FINANCIER",
+    alt: "Smiling korean businesswoman pointing fingers up showing advertisement banner or logo on top standing in suit over pink ",
   },
 ];
 
