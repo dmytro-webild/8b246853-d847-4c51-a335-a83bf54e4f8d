@@ -27,10 +27,10 @@ export interface LiquidGlassCarouselProps {
 
 const defaultItems: LiquidGlassItem[] = [
   {
-    image: "https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797207209329-1m6os1at.png",
-    title: "250M+ EN PORTEFEUILLE",
-    subtitle: "SOCIÉTÉ MÈRE",
-    alt: "250M+ EN PORTEFEUILLE — SOCIÉTÉ MÈRE",
+    image: "https://img.b2bpic.net/free-photo/beautiful-exterior-building-architecture-with-window-pattern_74190-2443.jpg",
+    title: "MAPLESTONE",
+    subtitle: "250M+ EN PORTEFEUILLE — SOCIÉTÉ MÈRE",
+    alt: "Beautiful exterior building and architecture with window pattern",
   },
   {
     image: "https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797207209330-zrcq4z6j.png",
@@ -75,10 +75,10 @@ const defaultItems: LiquidGlassItem[] = [
     alt: "DESJARDINS — SOUTIEN FINANCIER",
   },
   {
-    image: "https://storage.googleapis.com/webild/users/user_3NOkOTcVBrjYIiNDJYu9p60M5HL/uploaded-1797207073550-2e6pp1sl.png",
+    image: "https://img.b2bpic.net/free-photo/smiling-korean-businesswoman-pointing-fingers-up-showing-advertisement-banner-logo-top-standing-suit-pink-background_1258-98092.jpg",
     title: "BANQUE NATIONALE",
     subtitle: "PARTENAIRE FINANCIER",
-    alt: "BANQUE NATIONALE — PARTENAIRE FINANCIER",
+    alt: "Smiling korean businesswoman pointing fingers up showing advertisement banner or logo on top standing in suit over pink ",
   },
 ];
 
@@ -231,6 +231,11 @@ export default function LiquidGlassCarousel({
   const goToIndexRef = useRef<(index: number) => void>(() => {});
   const [canvasOn, setCanvasOn] = useState(false);
   const [active, setActive] = useState(0);
+
+  const controlledIndexRef = useRef(controlledIndex);
+  useEffect(() => {
+    controlledIndexRef.current = controlledIndex;
+  }, [controlledIndex]);
 
   useEffect(() => {
     const wrapper = wrapperRef.current;
@@ -690,7 +695,8 @@ export default function LiquidGlassCarousel({
             snapped = true;
           }
         }
-        const follow = dragging && dragPointerType !== "mouse" ? touchEase : snapped ? snapEase : ease;
+        const isControlled = controlledIndexRef.current !== undefined;
+        const follow = dragging && dragPointerType !== "mouse" ? touchEase : snapped ? (isControlled ? 0.35 : snapEase) : ease;
         scroll += (target - scroll) * follow;
         const ci = sourceIndex(scroll);
         if (ci !== lastCenter) {
@@ -772,7 +778,11 @@ export default function LiquidGlassCarousel({
       goToIndexRef.current(controlledIndex);
       const total = items.length;
       if (total > 0) {
-        setActive(((controlledIndex % total) + total) % total);
+        const roundedIndex = Math.min(
+          total - 1,
+          Math.max(0, Math.round(controlledIndex))
+        );
+        setActive(roundedIndex);
       }
     }
   }, [controlledIndex, items.length]);
